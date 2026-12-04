@@ -493,7 +493,7 @@ class QingkongBlogApp {
     } else if (pathname === "/studio") {
       activeNavKey = "studio";
       isArticleDetail = true; // 写作预览时同样静默漂浮粒子，保证专注创作
-      pageTitle = `晴空写作台 · ${SITE_CONFIG.brand.title}`;
+      pageTitle = `写作台 · ${SITE_CONFIG.brand.title}`;
       this.renderStudioView();
     } else if (pathname === "/life") {
       activeNavKey = "life";
@@ -1599,8 +1599,8 @@ class QingkongBlogApp {
     this.appRoot.innerHTML = `
       ${this.renderSubpageBannerHtml({
         breadcrumb: "本地写作台",
-        title: "晴空写作台 · Markdown 实时创作",
-        desc: "左侧编写 YAML 元信息与 Markdown，右侧 1:1 实时预览晴空手记排版效果，草稿自动保存不丢失。",
+        title: `${SITE_CONFIG.brand.title} · Markdown 实时写作台`,
+        desc: `左侧编写 YAML 元信息与 Markdown，右侧 1:1 实时预览「${SITE_CONFIG.brand.title}」排版效果，草稿自动保存不丢失。`,
         cover: "./assets/images/cover-study-desk.jpg"
       })}
       <div id="studio-mount-root"></div>
