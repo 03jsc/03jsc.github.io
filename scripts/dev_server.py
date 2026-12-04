@@ -33,6 +33,48 @@ PLAYLIST_JS_FILE = ROOT_DIR / "js" / "data" / "playlist.js"
 
 ALLOWED_IMG_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg"}
 ALLOWED_AUDIO_EXTS = {".mp3", ".wav", ".ogg", ".m4a", ".flac"}
+PAGES_JS_FILE = ROOT_DIR / "js" / "data" / "pages.js"
+
+FRIEND_GRADIENTS = [
+    "linear-gradient(135deg, #49B1F5 0%, #6E8EF7 100%)",
+    "linear-gradient(135deg, #56C596 0%, #379B86 100%)",
+    "linear-gradient(135deg, #F08CAE 0%, #F5A97F 100%)",
+    "linear-gradient(135deg, #74B9FF 0%, #A29BFE 100%)",
+    "linear-gradient(135deg, #5B9BD5 0%, #2E6B9E 100%)",
+]
+
+
+def load_pages_sections() -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
+    src = PAGES_JS_FILE.read_text(encoding="utf-8")
+    m_life = re.search(r"export const LIFE_DATA\s*=\s*(\{[\s\S]*?\});\s*export const FRIENDS_DATA", src)
+    m_friends = re.search(r"export const FRIENDS_DATA\s*=\s*(\{[\s\S]*?\});\s*export const ABOUT_DATA", src)
+    m_about = re.search(r"export const ABOUT_DATA\s*=\s*(\{[\s\S]*?\});\s*$", src)
+    if not (m_life and m_friends and m_about):
+        raise ValueError("pages.js 结构解析失败")
+    return (
+        json.loads(m_life.group(1)),
+        json.loads(m_friends.group(1)),
+        json.loads(m_about.group(1)),
+    )
+
+
+def save_pages_sections(
+    life_obj: dict[str, Any], friends_obj: dict[str, Any], about_obj: dict[str, Any]
+) -> None:
+    header = (
+        "/**\n"
+        " * ============================================================================\n"
+        " * 忆宸手记 — 生活记录、友人帐与关于站主集中数据配置\n"
+        " * 支持在本地预览网页端直接可视化增删「说说」「日常相册」与「友链卡片」\n"
+        " * ============================================================================\n"
+        " */\n\n"
+    )
+    body = (
+        f"export const LIFE_DATA = {json.dumps(life_obj, ensure_ascii=False, indent=2)};\n\n"
+        f"export const FRIENDS_DATA = {json.dumps(friends_obj, ensure_ascii=False, indent=2)};\n\n"
+        f"export const ABOUT_DATA = {json.dumps(about_obj, ensure_ascii=False, indent=2)};\n"
+    )
+    PAGES_JS_FILE.write_text(header + body, encoding="utf-8")
 
 
 def read_playlist_items() -> list[dict[str, Any]]:
@@ -254,36 +296,160 @@ class QingkongDevHandler(http.server.SimpleHTTPRequestHandler):
                     self.send_json({"ok": False, "error": "说说内容不能为空"}, 400)
                     return
 
-                pages_file = ROOT_DIR / "js" / "data" / "pages.js"
-                src = pages_file.read_text(encoding="utf-8")
+                life_obj, friends_obj, about_obj = load_pages_sections()
                 now_str = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
                 moment_id = f"m-{dt.datetime.now().strftime('%Y%m%d%H%M%S')}"
+                entry: dict[str, Any] = {
+                    "id": moment_id,
+                    "time": now_str,
+                    "weather": weather,
+                    "text": text,
+                }
+                if image:
+                    entry["image"] = image
+                    entry["imageCaption"] = text[:32]
+                entry["likes"] = 1
 
-                img_lines = (
-                    f'      image: {json.dumps(image, ensure_ascii=False)},\n'
-                    f'      imageCaption: {json.dumps(text[:28], ensure_ascii=False)},\n'
-                    if image
-                    else ""
-                )
-                entry_js = (
-                    "    {\n"
-                    f"      id: {json.dumps(moment_id)},\n"
-                    f"      time: {json.dumps(now_str)},\n"
-                    f"      weather: {json.dumps(weather, ensure_ascii=False)},\n"
-                    f"      text: {json.dumps(text, ensure_ascii=False)},\n"
-                    f"{img_lines}"
-                    "      likes: 1\n"
-                    "    },\n"
-                )
+                life_obj.setdefault("moments", []).insert(0, entry)
+                save_pages_sections(life_obj, friends_obj, about_obj)
+                self.send_json({"ok": True, "id": moment_id, "time": now_str})
+            except Exception as exc:
+                self.send_json({"ok": False, "error": str(exc)}, 500)
+            return
 
-                marker = "moments: [\n"
-                if marker not in src:
-                    self.send_json({"ok": False, "error": "未定位到 moments 数组结构"}, 500)
+        if route == "/api/delete-moment":
+            try:
+                data = self.read_json_body()
+                target_id = str(data.get("id") or "").strip()
+                if not target_id:
+                    self.send_json({"ok": False, "error": "缺少说说 ID"}, 400)
+                    return
+                life_obj, friends_obj, about_obj = load_pages_sections()
+                before = len(life_obj.get("moments", []))
+                life_obj["moments"] = [
+                    m for m in life_obj.get("moments", []) if str(m.get("id")) != target_id
+                ]
+                if len(life_obj["moments"]) == before:
+                    self.send_json({"ok": False, "error": "未找到对应说说"}, 404)
+                    return
+                save_pages_sections(life_obj, friends_obj, about_obj)
+                self.send_json({"ok": True})
+            except Exception as exc:
+                self.send_json({"ok": False, "error": str(exc)}, 500)
+            return
+
+        if route == "/api/add-album":
+            try:
+                data = self.read_json_body()
+                title = str(data.get("title") or "").strip()
+                image = str(data.get("image") or "").strip()
+                category = str(data.get("category") or "天空与海").strip() or "天空与海"
+                location = str(data.get("location") or "日常随手拍").strip() or "日常随手拍"
+                exif = str(data.get("exif") or dt.date.today().isoformat()).strip()
+                if not title or not image:
+                    self.send_json({"ok": False, "error": "请填写照片标题并选择或上传图片"}, 400)
                     return
 
-                updated_src = src.replace(marker, marker + entry_js, 1)
-                pages_file.write_text(updated_src, encoding="utf-8")
-                self.send_json({"ok": True, "id": moment_id, "time": now_str})
+                life_obj, friends_obj, about_obj = load_pages_sections()
+                album_id = f"alb-{dt.datetime.now().strftime('%Y%m%d%H%M%S')}"
+                new_album = {
+                    "id": album_id,
+                    "category": category,
+                    "title": title,
+                    "image": image,
+                    "date": dt.date.today().isoformat(),
+                    "exif": exif or "日常记录",
+                    "location": location,
+                }
+                life_obj.setdefault("albums", []).insert(0, new_album)
+                save_pages_sections(life_obj, friends_obj, about_obj)
+                self.send_json({"ok": True, "album": new_album})
+            except Exception as exc:
+                self.send_json({"ok": False, "error": str(exc)}, 500)
+            return
+
+        if route == "/api/delete-album":
+            try:
+                data = self.read_json_body()
+                target_id = str(data.get("id") or "").strip()
+                if not target_id:
+                    self.send_json({"ok": False, "error": "缺少相册照片 ID"}, 400)
+                    return
+                life_obj, friends_obj, about_obj = load_pages_sections()
+                albums = life_obj.get("albums", [])
+                kept = [a for a in albums if str(a.get("id")) != target_id]
+                if len(kept) == len(albums):
+                    self.send_json({"ok": False, "error": "未找到对应相册记录"}, 404)
+                    return
+                life_obj["albums"] = kept
+                save_pages_sections(life_obj, friends_obj, about_obj)
+                self.send_json({"ok": True})
+            except Exception as exc:
+                self.send_json({"ok": False, "error": str(exc)}, 500)
+            return
+
+        if route == "/api/add-friend":
+            try:
+                data = self.read_json_body()
+                name = str(data.get("name") or "").strip()
+                url = str(data.get("url") or "").strip()
+                desc = str(data.get("desc") or "").strip() or "认真记录技术与生活的独立小站。"
+                tag = str(data.get("tag") or "独立博客").strip().lstrip("#") or "独立博客"
+                avatar_url = str(data.get("avatarUrl") or "").strip()
+
+                if not name or not url:
+                    self.send_json({"ok": False, "error": "友站名称与网址不能为空"}, 400)
+                    return
+                if not re.match(r"^https?://", url, flags=re.IGNORECASE):
+                    url = "https://" + url
+
+                life_obj, friends_obj, about_obj = load_pages_sections()
+                f_list = friends_obj.setdefault("list", [])
+                friend_id = f"f-{dt.datetime.now().strftime('%Y%m%d%H%M%S')}"
+                bg = FRIEND_GRADIENTS[len(f_list) % len(FRIEND_GRADIENTS)]
+                clean_initial = name[0].upper() if name else "友"
+
+                new_friend = {
+                    "id": friend_id,
+                    "name": name,
+                    "desc": desc,
+                    "url": url,
+                    "tag": tag,
+                    "avatarUrl": avatar_url,
+                    "bg": bg,
+                    "initial": clean_initial,
+                }
+                f_list.append(new_friend)
+                save_pages_sections(life_obj, friends_obj, about_obj)
+                self.send_json({"ok": True, "friend": new_friend})
+            except Exception as exc:
+                self.send_json({"ok": False, "error": str(exc)}, 500)
+            return
+
+        if route == "/api/delete-friend":
+            try:
+                data = self.read_json_body()
+                target_id = str(data.get("id") or "").strip()
+                target_url = str(data.get("url") or "").strip()
+                if not target_id and not target_url:
+                    self.send_json({"ok": False, "error": "缺少友链标识"}, 400)
+                    return
+                life_obj, friends_obj, about_obj = load_pages_sections()
+                f_list = friends_obj.get("list", [])
+                kept = [
+                    f
+                    for f in f_list
+                    if not (
+                        (target_id and str(f.get("id")) == target_id)
+                        or (not target_id and target_url and str(f.get("url")) == target_url)
+                    )
+                ]
+                if len(kept) == len(f_list):
+                    self.send_json({"ok": False, "error": "未找到对应友链"}, 404)
+                    return
+                friends_obj["list"] = kept
+                save_pages_sections(life_obj, friends_obj, about_obj)
+                self.send_json({"ok": True})
             except Exception as exc:
                 self.send_json({"ok": False, "error": str(exc)}, 500)
             return
@@ -394,6 +560,22 @@ class QingkongDevHandler(http.server.SimpleHTTPRequestHandler):
                     src = replace_js_field(src, "intro", str(data["intro"]).strip())
                 if "typewriterSubtitle" in data:
                     src = replace_js_field(src, "typewriterSubtitle", str(data["typewriterSubtitle"]).strip())
+                if "typewriterSubtitles" in data:
+                    raw_subs = data["typewriterSubtitles"]
+                    if isinstance(raw_subs, str):
+                        subs_list = [s.strip() for s in raw_subs.splitlines() if s.strip()]
+                    elif isinstance(raw_subs, list):
+                        subs_list = [str(s).strip() for s in raw_subs if str(s).strip()]
+                    else:
+                        subs_list = []
+                    if subs_list:
+                        subs_json = json.dumps(subs_list, ensure_ascii=False, indent=6).replace("\n]", "\n    ]")
+                        src = re.sub(
+                            r"(typewriterSubtitles\s*:\s*)\[[\s\S]*?\]",
+                            lambda m: m.group(1) + subs_json,
+                            src,
+                            count=1,
+                        )
                 if "authorName" in data and str(data["authorName"]).strip():
                     src = replace_js_field(src, "name", str(data["authorName"]).strip())
                 if "role" in data:

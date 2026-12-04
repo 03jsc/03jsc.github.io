@@ -1153,6 +1153,7 @@
 }
 
 .friend-card {
+  position: relative;
   background: var(--bg-card);
   border-radius: var(--radius-card);
   border: 1px solid var(--border-subtle);
@@ -1184,6 +1185,171 @@
   color: #ffffff;
   overflow: hidden;
   box-shadow: 0 4px 12px rgba(36, 76, 124, 0.14);
+}
+
+.friend-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 本地预览模式：友链、相册与说说可视化增删面板与角标按钮 */
+.local-action-chip {
+  color: var(--color-primary) !important;
+  border-color: var(--color-primary-border) !important;
+  background: var(--color-primary-soft) !important;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.local-action-chip:hover {
+  background: var(--color-primary) !important;
+  color: #ffffff !important;
+}
+
+.local-crud-panel {
+  background: var(--bg-card);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-primary-border);
+  box-shadow: var(--shadow-card);
+  padding: 18px 20px;
+  margin-bottom: 20px;
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.local-crud-panel.is-open {
+  display: flex;
+}
+
+.local-crud-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.local-crud-input {
+  flex: 1;
+  min-width: 170px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card-subtle);
+  color: var(--text-primary);
+  font-size: 0.88rem;
+  font-family: inherit;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.local-crud-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-soft);
+}
+
+.local-upload-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 8px;
+  border: 1px dashed var(--color-primary-border);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 160ms ease;
+}
+
+.local-upload-btn:hover {
+  background: var(--color-primary);
+  color: #ffffff;
+  border-style: solid;
+}
+
+.local-upload-thumb {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid var(--border-strong);
+  display: none;
+  flex-shrink: 0;
+}
+
+.local-card-del-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  background: rgba(18, 26, 38, 0.66);
+  color: #ffffff;
+  font-size: 0.76rem;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 4;
+  transition: background-color 160ms ease, transform 160ms ease, opacity 160ms ease;
+}
+
+.local-card-del-btn:hover {
+  background: #e2556b;
+  border-color: #e2556b;
+  transform: scale(1.08);
+}
+
+.local-card-del-btn.is-overlay {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+}
+
+.local-card-del-btn.is-friend {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  background: var(--bg-card-subtle);
+  color: var(--text-muted);
+}
+
+.local-card-del-btn.is-friend:hover {
+  background: #e2556b;
+  color: #ffffff;
+}
+
+.is-local-editable .local-card-del-btn {
+  display: inline-flex;
+}
+
+.local-moment-del-btn {
+  display: none;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  cursor: pointer;
+  transition: all 160ms ease;
+}
+
+.local-moment-del-btn:hover {
+  color: #e2556b;
+  border-color: rgba(226, 85, 107, 0.45);
+  background: rgba(226, 85, 107, 0.08);
+}
+
+.is-local-editable .local-moment-del-btn {
+  display: inline-flex;
 }
 
 .friend-info {

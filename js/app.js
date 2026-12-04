@@ -76,8 +76,8 @@ class QingkongBlogApp {
     this.currentRouteKey = "";
     this.scrollMemory = new Map();
     this.isProgrammaticNav = false;
-    this.hasPlayedTypewriter = false;
     this.typewriterTimer = null;
+    this.typewriterPhraseIndex = 0;
     this.revealObserver = null;
     this.activeAlbumFilter = "全部";
 
@@ -164,6 +164,9 @@ class QingkongBlogApp {
     localStorage.setItem(REDUCED_MOTION_KEY, String(next));
     this.particles?.syncLoopState();
     this.syncReducedMotionUI();
+    if (this.currentRouteKey === "#/" || this.currentRouteKey === "") {
+      this.startHeroTypewriter();
+    }
     this.showToast(next ? "已开启减少动态效果模式（关闭粒子与位移动画）" : "已恢复柔和动态效果");
   }
 
@@ -322,7 +325,10 @@ class QingkongBlogApp {
         }
       }
 
-      // 图片放大灯箱
+      // 图片放大灯箱（排除相册本地删除角标点击）
+      if (e.target.closest("[data-delete-album]")) {
+        return;
+      }
       const lightboxTarget = e.target.closest("[data-lightbox]");
       if (lightboxTarget) {
         const src = lightboxTarget.dataset.lightbox || lightboxTarget.getAttribute("src");
@@ -457,6 +463,7 @@ class QingkongBlogApp {
 
     const { fullKey, pathname, params } = this.parseHash();
     this.currentRouteKey = fullKey;
+    this.stopHeroTypewriter();
 
     let activeNavKey = "home";
     let pageTitle = SITE_CONFIG.brand.title;
@@ -826,9 +833,9 @@ class QingkongBlogApp {
           <div class="hero-ib-rule" aria-hidden="true"></div>
           <p class="hero-intro hero-entrance-delay-1">${escapeHtml(SITE_CONFIG.brand.intro)}</p>
 
-          <div class="hero-typewriter-wrap hero-entrance-delay-1" aria-label="${escapeHtml(subtitleFull)}">
-            <span id="typewriter-text">${this.hasPlayedTypewriter ? escapeHtml(subtitleFull) : ""}</span>
-            <span id="typewriter-cursor" class="typewriter-cursor ${this.hasPlayedTypewriter ? "is-done" : ""}" aria-hidden="true"></span>
+          <div class="hero-typewriter-wrap hero-entrance-delay-1" aria-label="${escapeHtml((SITE_CONFIG.brand.typewriterSubtitles || [subtitleFull]).join(" / "))}">
+            <span id="typewriter-text"></span>
+            <span id="typewriter-cursor" class="typewriter-cursor" aria-hidden="true"></span>
           </div>
 
           <div class="hero-socials hero-entrance-delay-2" aria-label="社交与订阅链接">
@@ -953,40 +960,97 @@ class QingkongBlogApp {
         this.showToast(nextAlt ? "已切换首屏为「午后窗边书桌」插画" : "已切换首屏为「晴空海岸步道」插画");
       });
 
-    this.runTypewriterOnce(subtitleFull);
+    this.startHeroTypewriter();
   }
 
-  runTypewriterOnce(text) {
-    if (this.hasPlayedTypewriter) return;
+  stopHeroTypewriter() {
+    if (this.typewriterTimer) {
+      window.clearTimeout(this.typewriterTimer);
+      this.typewriterTimer = null;
+    }
+  }
+
+  startHeroTypewriter() {
+    this.stopHeroTypewriter();
     const textEl = document.getElementById("typewriter-text");
     const cursorEl = document.getElementById("typewriter-cursor");
     if (!textEl || !cursorEl) return;
+
+    const rawList = Array.isArray(SITE_CONFIG.brand.typewriterSubtitles)
+      ? SITE_CONFIG.brand.typewriterSubtitles.filter((s) => String(s || "").trim())
+      : [];
+    const phrases =
+      rawList.length > 0
+        ? rawList
+        : [SITE_CONFIG.brand.typewriterSubtitle || "记录代码、学习与生活里的微小发现。"];
 
     const prefersReduced =
       window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
       document.documentElement.dataset.reducedMotion === "true";
 
     if (prefersReduced) {
-      textEl.textContent = text;
       cursorEl.classList.add("is-done");
-      this.hasPlayedTypewriter = true;
+      textEl.textContent = phrases[this.typewriterPhraseIndex % phrases.length];
+      if (phrases.length > 1) {
+        const swapStatic = () => {
+          if (!document.body.contains(textEl)) return;
+          this.typewriterPhraseIndex =
+            (this.typewriterPhraseIndex + 1) % phrases.length;
+          textEl.textContent = phrases[this.typewriterPhraseIndex];
+          this.typewriterTimer = window.setTimeout(swapStatic, 5200);
+        };
+        this.typewriterTimer = window.setTimeout(swapStatic, 5200);
+      }
       return;
     }
 
-    if (this.typewriterTimer) clearInterval(this.typewriterTimer);
-    let idx = 0;
-    this.typewriterTimer = window.setInterval(() => {
-      idx += 1;
-      textEl.textContent = text.slice(0, idx);
-      if (idx >= text.length) {
-        clearInterval(this.typewriterTimer);
-        this.typewriterTimer = null;
-        this.hasPlayedTypewriter = true;
-        setTimeout(() => {
-          cursorEl.classList.add("is-done");
-        }, 550);
+    cursorEl.classList.remove("is-done", "is-resting");
+    let charIdx = 0;
+    let isDeleting = false;
+
+    const step = () => {
+      if (!document.body.contains(textEl)) {
+        this.stopHeroTypewriter();
+        return;
       }
-    }, 75);
+      const currentPhrase = phrases[this.typewriterPhraseIndex % phrases.length];
+
+      if (!isDeleting) {
+        charIdx += 1;
+        textEl.textContent = currentPhrase.slice(0, charIdx);
+        cursorEl.classList.remove("is-resting");
+
+        if (charIdx >= currentPhrase.length) {
+          if (phrases.length === 1) {
+            this.typewriterTimer = window.setTimeout(() => {
+              cursorEl.classList.add("is-done");
+            }, 550);
+            return;
+          }
+          // 整句打完后安静停留阅读，光标半透静息不频闪
+          cursorEl.classList.add("is-resting");
+          isDeleting = true;
+          this.typewriterTimer = window.setTimeout(step, 3400);
+          return;
+        }
+        this.typewriterTimer = window.setTimeout(step, 72);
+      } else {
+        charIdx -= 1;
+        textEl.textContent = currentPhrase.slice(0, Math.max(0, charIdx));
+        cursorEl.classList.remove("is-resting");
+
+        if (charIdx <= 0) {
+          isDeleting = false;
+          this.typewriterPhraseIndex =
+            (this.typewriterPhraseIndex + 1) % phrases.length;
+          this.typewriterTimer = window.setTimeout(step, 380);
+          return;
+        }
+        this.typewriterTimer = window.setTimeout(step, 34);
+      }
+    };
+
+    this.typewriterTimer = window.setTimeout(step, 180);
   }
 
   /* ------------------------------ 2. 文章列表视图 (Posts) ------------------------------ */
@@ -1550,6 +1614,45 @@ class QingkongBlogApp {
     }
   }
 
+  /* ------------------------------ 本地预览 API 辅助（检测与上传图片） ------------------------------ */
+
+  checkIsLocalStudio() {
+    const isLocalHost =
+      window.location.hostname === "127.0.0.1" ||
+      window.location.hostname === "localhost";
+    if (!isLocalHost) return Promise.resolve(false);
+    if (!this._localStudioPromise) {
+      this._localStudioPromise = fetch("/api/local-status")
+        .then((r) => (r.ok ? r.json() : null))
+        .then((res) => Boolean(res?.ok))
+        .catch(() => false);
+    }
+    return this._localStudioPromise;
+  }
+
+  async uploadLocalImageFile(file) {
+    if (!file) return null;
+    const base64Data = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result || ""));
+      reader.onerror = () => reject(new Error("读取本地图片失败"));
+      reader.readAsDataURL(file);
+    });
+    const resp = await fetch("/api/upload-image", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        filename: file.name || "photo.jpg",
+        base64Data
+      })
+    });
+    const out = await resp.json();
+    if (!out?.ok || !out.url) {
+      throw new Error(out?.error || "图片上传失败");
+    }
+    return out.url;
+  }
+
   /* ------------------------------ 4. 生活记录视图 (Life) ------------------------------ */
 
   renderLifeView() {
@@ -1607,30 +1710,35 @@ class QingkongBlogApp {
                 <h2 class="section-title" id="moments-heading">晴空碎碎念</h2>
                 <span class="section-badge">${LIFE_DATA.moments.length} 条瞬间</span>
               </div>
-              <button type="button" class="tag-chip" id="toggle-moment-composer" style="display:none; color:var(--color-primary); border-color:var(--color-primary-border);">
+              <button type="button" class="tag-chip local-action-chip" id="toggle-moment-composer" style="display:none;">
                 ＋ 发一条日常说说
               </button>
             </div>
 
             <!-- 本地直连模式下可用的快捷发说说卡片 -->
-            <form id="local-moment-form" class="side-card" style="display:none; margin-bottom:18px; padding:16px 18px; gap:10px; flex-direction:column;">
-              <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <input type="text" id="moment-weather-input" value="☀️ 晴朗 · 好心情" placeholder="天气与状态（如 ☀️ 晴朗 · 18℃）" style="flex:1; min-width:160px; padding:7px 11px; border-radius:8px; border:1px solid var(--border-strong); background:var(--bg-card-subtle); font-size:0.86rem;" />
-                <select id="moment-img-select" style="flex:1; min-width:180px; padding:7px 11px; border-radius:8px; border:1px solid var(--border-strong); background:var(--bg-card-subtle); font-size:0.86rem;">
+            <form id="local-moment-form" class="local-crud-panel">
+              <div class="local-crud-row">
+                <input type="text" id="moment-weather-input" class="local-crud-input" value="☀️ 晴朗 · 好心情" placeholder="天气与状态（如 ☀️ 晴朗 · 18℃）" />
+                <select id="moment-img-select" class="local-crud-input">
                   <option value="">不附带配图</option>
-                  <option value="./assets/images/hero-coastal-sky.jpg">配图：晴空海岸步道</option>
-                  <option value="./assets/images/cover-study-desk.jpg">配图：午后窗边书桌</option>
-                  <option value="./assets/images/cover-coastal-train.jpg">配图：海边慢车月台</option>
-                  <option value="./assets/images/cover-sunset-town.jpg">配图：薄暮街角书店</option>
+                  <option value="./assets/images/hero-coastal-sky.jpg">内置插画：晴空海岸步道</option>
+                  <option value="./assets/images/cover-study-desk.jpg">内置插画：午后窗边书桌</option>
+                  <option value="./assets/images/cover-coastal-train.jpg">内置插画：海边慢车月台</option>
+                  <option value="./assets/images/cover-sunset-town.jpg">内置插画：薄暮街角书店</option>
                 </select>
+                <label class="local-upload-btn" title="从电脑选择配图并自动存入 assets/images/uploads/">
+                  <span>📷 上传配图</span>
+                  <input type="file" id="moment-file-input" accept="image/*" hidden />
+                </label>
               </div>
-              <textarea id="moment-text-input" rows="3" placeholder="记录此刻的一句想法、追番进度或生活碎片…" style="width:100%; padding:10px 12px; border-radius:8px; border:1px solid var(--border-strong); background:var(--bg-card-subtle); font-size:0.9rem; resize:vertical;"></textarea>
+              <textarea id="moment-text-input" class="local-crud-input" rows="3" placeholder="记录此刻的一句想法、追番进度或生活碎片…" style="width:100%; resize:vertical;"></textarea>
               <div style="display:flex; justify-content:flex-end; gap:8px;">
+                <button type="button" class="tag-chip" id="cancel-moment-btn">收起</button>
                 <button type="button" class="profile-btn-primary" id="submit-moment-btn" style="width:auto; padding:7px 18px;">发布到时间线</button>
               </div>
             </form>
 
-            <div class="moments-timeline">
+            <div class="moments-timeline" id="moments-timeline-wrap">
               ${LIFE_DATA.moments
                 .map((m) => {
                   const isLiked = this.likedMoments.has(m.id);
@@ -1657,15 +1765,25 @@ class QingkongBlogApp {
                     }
                     <div class="moment-footer">
                       <span>来自 ${escapeHtml(SITE_CONFIG.brand.title)} · 日常速记</span>
-                      <button
-                        type="button"
-                        class="moment-like-btn ${isLiked ? "is-liked" : ""}"
-                        data-like-moment="${m.id}"
-                        aria-pressed="${isLiked}"
-                      >
-                        <span>${isLiked ? "♥ 已喜欢" : "♡ 喜欢"}</span>
-                        <span>${count}</span>
-                      </button>
+                      <div style="display:flex; align-items:center; gap:8px;">
+                        <button
+                          type="button"
+                          class="local-moment-del-btn"
+                          data-delete-moment="${escapeHtml(m.id)}"
+                          title="删除这条日常说说"
+                        >
+                          删除
+                        </button>
+                        <button
+                          type="button"
+                          class="moment-like-btn ${isLiked ? "is-liked" : ""}"
+                          data-like-moment="${m.id}"
+                          aria-pressed="${isLiked}"
+                        >
+                          <span>${isLiked ? "♥ 已喜欢" : "♡ 喜欢"}</span>
+                          <span>${count}</span>
+                        </button>
+                      </div>
                     </div>
                   </article>
                 `;
@@ -1675,11 +1793,12 @@ class QingkongBlogApp {
           </section>
 
           <section aria-labelledby="album-heading">
-            <div class="section-header" style="flex-wrap:wrap;">
+            <div class="section-header" style="flex-wrap:wrap; gap:10px;">
               <div class="section-title-group">
                 <h2 class="section-title" id="album-heading">日常光影相册</h2>
+                <span class="section-badge">${LIFE_DATA.albums.length} 张</span>
               </div>
-              <div style="display:flex; flex-wrap:wrap; gap:6px;" role="tablist" aria-label="相册主题筛选">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;" role="tablist" aria-label="相册主题筛选">
                 ${albumCategories
                   .map(
                     (cat) => `
@@ -1693,14 +1812,86 @@ class QingkongBlogApp {
                 `
                   )
                   .join("")}
+                <button type="button" class="tag-chip local-action-chip" id="toggle-album-composer" style="display:none;">
+                  ＋ 上传相册照片
+                </button>
               </div>
             </div>
 
-            <div class="album-grid">
+            <!-- 本地直连模式下可用的相册照片上传面板 -->
+            <form id="local-album-form" class="local-crud-panel">
+              <div style="font-size:0.86rem; font-weight:650; color:var(--text-heading);">
+                📷 添加照片至「日常光影相册」（自动存入本地并写入 pages.js）
+              </div>
+              <div class="local-crud-row">
+                <label class="local-upload-btn">
+                  <span>📁 选择电脑照片</span>
+                  <input type="file" id="album-file-input" accept="image/*" hidden />
+                </label>
+                <img id="album-upload-preview" class="local-upload-thumb" alt="上传预览" />
+                <input
+                  type="text"
+                  id="album-img-input"
+                  class="local-crud-input"
+                  placeholder="上传后自动填入路径，也可直接粘贴图片路径/URL *"
+                />
+              </div>
+              <div class="local-crud-row">
+                <input
+                  type="text"
+                  id="album-title-input"
+                  class="local-crud-input"
+                  placeholder="照片标题 *（如：雨后晴空的阳台积云）"
+                />
+                <input
+                  type="text"
+                  id="album-cat-input"
+                  class="local-crud-input"
+                  list="album-cat-suggestions"
+                  value="${this.activeAlbumFilter !== "全部" ? escapeHtml(this.activeAlbumFilter) : "天空与海"}"
+                  placeholder="相册分类（可选已有或输入新分类）"
+                  style="max-width:180px;"
+                />
+                <datalist id="album-cat-suggestions">
+                  <option value="天空与海"></option>
+                  <option value="书桌日常"></option>
+                  <option value="旅途风景"></option>
+                  <option value="二次元与周边"></option>
+                </datalist>
+              </div>
+              <div class="local-crud-row">
+                <input
+                  type="text"
+                  id="album-loc-input"
+                  class="local-crud-input"
+                  placeholder="拍摄地点（如：校园窗边 / 海湾步道）"
+                />
+                <input
+                  type="text"
+                  id="album-exif-input"
+                  class="local-crud-input"
+                  placeholder="镜头参数或小记（如：35mm · f/2.0 或 周末随手拍）"
+                />
+              </div>
+              <div style="display:flex; justify-content:flex-end; gap:8px;">
+                <button type="button" class="tag-chip" id="cancel-album-btn">收起</button>
+                <button type="button" class="profile-btn-primary" id="submit-album-btn" style="width:auto; padding:7px 18px;">保存到相册</button>
+              </div>
+            </form>
+
+            <div class="album-grid" id="album-grid-wrap">
               ${filteredAlbums
                 .map(
                   (alb) => `
                 <figure class="album-item reveal-item" style="margin:0;" data-lightbox="${alb.image}" data-caption="${escapeHtml(`${alb.title} · ${alb.location} (${alb.exif})`)}">
+                  <button
+                    type="button"
+                    class="local-card-del-btn is-overlay"
+                    data-delete-album="${escapeHtml(alb.id)}"
+                    data-album-title="${escapeHtml(alb.title)}"
+                    title="从相册移除此照片"
+                    aria-label="删除照片 ${escapeHtml(alb.title)}"
+                  >✕</button>
                   <img src="${alb.image}" alt="${escapeHtml(alb.title)}" loading="lazy" />
                   <figcaption class="album-caption">
                     <h3 class="album-title">${escapeHtml(alb.title)}</h3>
@@ -1745,39 +1936,56 @@ class QingkongBlogApp {
       });
     });
 
-    // 若本地 dev_server.py 在线，启用「＋ 发一条日常说说」快捷发布框
-    const toggleComposerBtn = document.getElementById("toggle-moment-composer");
-    const momentForm = document.getElementById("local-moment-form");
-    if (
-      toggleComposerBtn &&
-      momentForm &&
-      (window.location.hostname === "127.0.0.1" ||
-        window.location.hostname === "localhost")
-    ) {
-      fetch("/api/local-status")
-        .then((r) => (r.ok ? r.json() : null))
-        .then((res) => {
-          if (res?.ok) {
-            toggleComposerBtn.style.display = "inline-flex";
-          }
-        })
-        .catch(() => {});
+    // 若本地 dev_server.py 在线，启用说说与日常相册的可视化增删
+    this.checkIsLocalStudio().then((isLocalOk) => {
+      if (!isLocalOk) return;
+      const toggleMomentBtn = document.getElementById("toggle-moment-composer");
+      const momentForm = document.getElementById("local-moment-form");
+      const toggleAlbumBtn = document.getElementById("toggle-album-composer");
+      const albumForm = document.getElementById("local-album-form");
+      const momentsWrap = document.getElementById("moments-timeline-wrap");
+      const albumWrap = document.getElementById("album-grid-wrap");
 
-      toggleComposerBtn.addEventListener("click", () => {
-        const isHidden = momentForm.style.display === "none";
-        momentForm.style.display = isHidden ? "flex" : "none";
+      if (toggleMomentBtn) toggleMomentBtn.style.display = "inline-flex";
+      if (toggleAlbumBtn) toggleAlbumBtn.style.display = "inline-flex";
+      momentsWrap?.classList.add("is-local-editable");
+      albumWrap?.classList.add("is-local-editable");
+
+      // 1) 说说展开/收起、配图上传、发布与删除
+      toggleMomentBtn?.addEventListener("click", () => {
+        momentForm?.classList.toggle("is-open");
       });
+      document.getElementById("cancel-moment-btn")?.addEventListener("click", () => {
+        momentForm?.classList.remove("is-open");
+      });
+      document
+        .getElementById("moment-file-input")
+        ?.addEventListener("change", async (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          try {
+            this.showToast("正在上传说说配图…");
+            const url = await this.uploadLocalImageFile(file);
+            const sel = document.getElementById("moment-img-select");
+            if (sel && url) {
+              const opt = document.createElement("option");
+              opt.value = url;
+              opt.textContent = `已上传：${file.name}`;
+              opt.selected = true;
+              sel.appendChild(opt);
+            }
+            this.showToast("✨ 配图已上传并选中！");
+          } catch (err) {
+            this.showToast(err.message || "图片上传失败");
+          }
+        });
 
       document
         .getElementById("submit-moment-btn")
         ?.addEventListener("click", async () => {
-          const textVal = document
-            .getElementById("moment-text-input")
-            ?.value.trim();
-          const weatherVal = document
-            .getElementById("moment-weather-input")
-            ?.value.trim();
-          const imgVal = document.getElementById("moment-img-select")?.value;
+          const textVal = document.getElementById("moment-text-input")?.value.trim();
+          const weatherVal = document.getElementById("moment-weather-input")?.value.trim();
+          const imgVal = document.getElementById("moment-img-select")?.value || "";
           if (!textVal) {
             this.showToast("请先输入说说内容");
             return;
@@ -1786,22 +1994,157 @@ class QingkongBlogApp {
             const resp = await fetch("/api/add-moment", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                text: textVal,
-                weather: weatherVal,
-                image: imgVal
-              })
+              body: JSON.stringify({ text: textVal, weather: weatherVal, image: imgVal })
             });
             const out = await resp.json();
             if (out?.ok) {
-              this.showToast("✨ 已发布新说说并写入 js/data/pages.js！");
-              setTimeout(() => window.location.reload(), 500);
+              LIFE_DATA.moments.unshift({
+                id: out.id,
+                time: out.time,
+                weather: weatherVal || "☀️ 晴朗",
+                text: textVal,
+                ...(imgVal ? { image: imgVal, imageCaption: textVal.slice(0, 32) } : {}),
+                likes: 1
+              });
+              this.showToast("✨ 已发布新说说并同步写入 pages.js！");
+              this.renderLifeView();
+              this.setupScrollReveal();
+            } else {
+              this.showToast(out?.error || "发布失败");
             }
           } catch {
-            this.showToast("发布失败，请确认已通过 dev_server.py 启动服务");
+            this.showToast("发布失败，请确认已启动本地预览服务");
           }
         });
-    }
+
+      this.appRoot.querySelectorAll("[data-delete-moment]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const mid = btn.dataset.deleteMoment;
+          if (!mid || !window.confirm("确定要删除这条日常说说吗？")) return;
+          try {
+            const resp = await fetch("/api/delete-moment", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ id: mid })
+            });
+            const out = await resp.json();
+            if (out?.ok) {
+              const idx = LIFE_DATA.moments.findIndex((m) => m.id === mid);
+              if (idx >= 0) LIFE_DATA.moments.splice(idx, 1);
+              this.showToast("已删除该条说说");
+              this.renderLifeView();
+              this.setupScrollReveal();
+            }
+          } catch {
+            this.showToast("删除失败，请检查本地预览服务");
+          }
+        });
+      });
+
+      // 2) 相册展开/收起、本地照片上传、保存与删除
+      toggleAlbumBtn?.addEventListener("click", () => {
+        albumForm?.classList.toggle("is-open");
+      });
+      document.getElementById("cancel-album-btn")?.addEventListener("click", () => {
+        albumForm?.classList.remove("is-open");
+      });
+      document
+        .getElementById("album-file-input")
+        ?.addEventListener("change", async (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          try {
+            this.showToast("正在上传相册图片…");
+            const url = await this.uploadLocalImageFile(file);
+            const imgInput = document.getElementById("album-img-input");
+            const previewEl = document.getElementById("album-upload-preview");
+            const titleInput = document.getElementById("album-title-input");
+            if (imgInput && url) imgInput.value = url;
+            if (previewEl && url) {
+              previewEl.src = url;
+              previewEl.style.display = "block";
+            }
+            if (titleInput && !titleInput.value.trim()) {
+              titleInput.value = file.name.replace(/\.[^.]+$/, "");
+            }
+            this.showToast("📷 照片已上传，填写标题后点击「保存到相册」即可！");
+          } catch (err) {
+            this.showToast(err.message || "照片上传失败");
+          }
+        });
+
+      document
+        .getElementById("submit-album-btn")
+        ?.addEventListener("click", async () => {
+          const image = document.getElementById("album-img-input")?.value.trim();
+          const title = document.getElementById("album-title-input")?.value.trim();
+          const category =
+            document.getElementById("album-cat-input")?.value.trim() || "天空与海";
+          const location =
+            document.getElementById("album-loc-input")?.value.trim() || "日常随手拍";
+          const exif =
+            document.getElementById("album-exif-input")?.value.trim() ||
+            new Date().toISOString().slice(0, 10);
+
+          if (!image || !title) {
+            this.showToast("请先上传或填入图片路径，并填写照片标题");
+            return;
+          }
+          try {
+            const resp = await fetch("/api/add-album", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ title, image, category, location, exif })
+            });
+            const out = await resp.json();
+            if (out?.ok && out.album) {
+              LIFE_DATA.albums.unshift(out.album);
+              if (
+                this.activeAlbumFilter !== "全部" &&
+                this.activeAlbumFilter !== out.album.category
+              ) {
+                this.activeAlbumFilter = "全部";
+              }
+              this.showToast("✨ 新照片已收入相册并同步写入 pages.js！");
+              this.renderLifeView();
+              this.setupScrollReveal();
+            } else {
+              this.showToast(out?.error || "保存失败");
+            }
+          } catch {
+            this.showToast("保存失败，请确认本地预览服务正在运行");
+          }
+        });
+
+      this.appRoot.querySelectorAll("[data-delete-album]").forEach((btn) => {
+        btn.addEventListener("click", async (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const aid = btn.dataset.deleteAlbum;
+          const aTitle = btn.dataset.albumTitle || "这张照片";
+          if (!aid || !window.confirm(`确定要从相册移除「${aTitle}」吗？`)) return;
+          try {
+            const resp = await fetch("/api/delete-album", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ id: aid })
+            });
+            const out = await resp.json();
+            if (out?.ok) {
+              const idx = LIFE_DATA.albums.findIndex((a) => a.id === aid);
+              if (idx >= 0) LIFE_DATA.albums.splice(idx, 1);
+              this.showToast(`已从相册移除「${aTitle}」`);
+              this.renderLifeView();
+              this.setupScrollReveal();
+            } else {
+              this.showToast(out?.error || "删除失败");
+            }
+          } catch {
+            this.showToast("删除失败，请检查本地预览服务");
+          }
+        });
+      });
+    });
   }
 
   /* ------------------------------ 5. 归档视图 (Archives) ------------------------------ */
@@ -1941,31 +2284,103 @@ class QingkongBlogApp {
       <div class="page-container">
         <div class="about-card reveal-item" style="padding: 16px 22px; background: var(--color-primary-soft); border-color: var(--color-primary-border);">
           <p style="margin:0; font-size:0.9rem; color:var(--text-primary);">
-            <strong>📌 演示标注：</strong>${escapeHtml(FRIENDS_DATA.notice)}
+            <strong>📌 友人帐提示：</strong>${escapeHtml(FRIENDS_DATA.notice)}
           </p>
         </div>
 
         <section aria-labelledby="friends-list-heading" style="margin-bottom:28px;">
-          <div class="section-header">
-            <h2 class="section-title" id="friends-list-heading">友站卡片（${FRIENDS_DATA.list.length}）</h2>
+          <div class="section-header" style="flex-wrap:wrap; gap:10px;">
+            <div class="section-title-group">
+              <h2 class="section-title" id="friends-list-heading">友站卡片（${FRIENDS_DATA.list.length}）</h2>
+            </div>
+            <button type="button" class="tag-chip local-action-chip" id="toggle-friend-composer" style="display:none;">
+              ＋ 添加新友链
+            </button>
           </div>
-          <div class="friends-grid">
+
+          <!-- 本地直连模式下可用的可视化添加友链面板 -->
+          <form id="local-friend-form" class="local-crud-panel">
+            <div style="font-size:0.86rem; font-weight:650; color:var(--text-heading);">
+              🤝 添加新的友站卡片（保存后实时写入 js/data/pages.js）
+            </div>
+            <div class="local-crud-row">
+              <input
+                type="text"
+                id="friend-name-input"
+                class="local-crud-input"
+                placeholder="友站名称 *（如：某某的手记）"
+              />
+              <input
+                type="url"
+                id="friend-url-input"
+                class="local-crud-input"
+                placeholder="友站网址 *（如：https://example.github.io）"
+              />
+              <input
+                type="text"
+                id="friend-tag-input"
+                class="local-crud-input"
+                placeholder="分类标签（如：技术与日常）"
+                style="max-width:190px;"
+              />
+            </div>
+            <div class="local-crud-row">
+              <label class="local-upload-btn" title="可上传本地头像图片，也可直接粘贴对方 GitHub/站点头像链接">
+                <span>🖼️ 上传头像</span>
+                <input type="file" id="friend-avatar-file" accept="image/*" hidden />
+              </label>
+              <img id="friend-avatar-preview" class="local-upload-thumb" style="border-radius:50%;" alt="友站头像预览" />
+              <input
+                type="text"
+                id="friend-avatar-input"
+                class="local-crud-input"
+                placeholder="头像图片 URL（选填，留空则自动生成晴空渐变首字头像）"
+              />
+            </div>
+            <div class="local-crud-row">
+              <input
+                type="text"
+                id="friend-desc-input"
+                class="local-crud-input"
+                placeholder="一句话站点简介（如：专注前后端实践与日常阅读手记的独立博客）"
+              />
+            </div>
+            <div style="display:flex; justify-content:flex-end; gap:8px;">
+              <button type="button" class="tag-chip" id="cancel-friend-btn">收起</button>
+              <button type="button" class="profile-btn-primary" id="submit-friend-btn" style="width:auto; padding:7px 18px;">添加到友人帐</button>
+            </div>
+          </form>
+
+          <div class="friends-grid" id="friends-grid-wrap">
             ${FRIENDS_DATA.list
               .map(
                 (f) => `
               <a
-                href="${f.url}"
+                href="${escapeHtml(f.url)}"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="friend-card reveal-item"
               >
-                <div class="friend-avatar" style="background: ${f.bg};" aria-hidden="true">
-                  ${escapeHtml(f.initial)}
+                <button
+                  type="button"
+                  class="local-card-del-btn is-friend"
+                  data-delete-friend="${escapeHtml(f.id || "")}"
+                  data-friend-url="${escapeHtml(f.url)}"
+                  data-friend-name="${escapeHtml(f.name)}"
+                  title="从友人帐移除「${escapeHtml(f.name)}」"
+                  aria-label="移除友链 ${escapeHtml(f.name)}"
+                >✕</button>
+                <div class="friend-avatar" style="background: ${f.bg || "linear-gradient(135deg, #49B1F5 0%, #6E8EF7 100%)"};" aria-hidden="true">
+                  ${
+                    f.avatarUrl
+                      ? `<img src="${escapeHtml(f.avatarUrl)}" alt="" class="friend-avatar-img" loading="lazy" />`
+                      : escapeHtml(f.initial || f.name.slice(0, 1))
+                  }
                 </div>
                 <div class="friend-info">
                   <div class="friend-name-row">
                     <span class="friend-name">${escapeHtml(f.name)}</span>
-                    <span class="friend-visit-tag">访问 ↗</span>
+                    <span class="friend-visit-tag" style="margin-right:18px;">访问 ↗</span>
                   </div>
                   <p class="friend-desc">${escapeHtml(f.desc)}</p>
                   <span style="font-size:0.74rem; color:var(--text-muted); margin-top:2px;">#${escapeHtml(f.tag)}</span>
@@ -1998,11 +2413,117 @@ class QingkongBlogApp {
       </div>
     `;
 
+    document
+      .getElementById("copy-my-friend-info")
+      ?.addEventListener("click", () => {
+        this.copyText(infoSnippet, `已复制「${SITE_CONFIG.brand.title}」友链四要素信息`);
+      });
+
+    // 若本地 dev_server.py 在线，启用友链卡片可视化添加与删除
+    this.checkIsLocalStudio().then((isLocalOk) => {
+      if (!isLocalOk) return;
+      const toggleBtn = document.getElementById("toggle-friend-composer");
+      const friendForm = document.getElementById("local-friend-form");
+      const gridWrap = document.getElementById("friends-grid-wrap");
+
+      if (toggleBtn) toggleBtn.style.display = "inline-flex";
+      gridWrap?.classList.add("is-local-editable");
+
+      toggleBtn?.addEventListener("click", () => {
+        friendForm?.classList.toggle("is-open");
+      });
+      document.getElementById("cancel-friend-btn")?.addEventListener("click", () => {
+        friendForm?.classList.remove("is-open");
+      });
+
       document
-        .getElementById("copy-my-friend-info")
-        ?.addEventListener("click", () => {
-          this.copyText(infoSnippet, `已复制「${SITE_CONFIG.brand.title}」友链四要素信息`);
+        .getElementById("friend-avatar-file")
+        ?.addEventListener("change", async (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          try {
+            this.showToast("正在上传友站头像…");
+            const url = await this.uploadLocalImageFile(file);
+            const avatarInput = document.getElementById("friend-avatar-input");
+            const previewEl = document.getElementById("friend-avatar-preview");
+            if (avatarInput && url) avatarInput.value = url;
+            if (previewEl && url) {
+              previewEl.src = url;
+              previewEl.style.display = "block";
+            }
+            this.showToast("✨ 头像已上传并填入！");
+          } catch (err) {
+            this.showToast(err.message || "头像上传失败");
+          }
         });
+
+      document
+        .getElementById("submit-friend-btn")
+        ?.addEventListener("click", async () => {
+          const name = document.getElementById("friend-name-input")?.value.trim();
+          const url = document.getElementById("friend-url-input")?.value.trim();
+          const tag = document.getElementById("friend-tag-input")?.value.trim() || "独立博客";
+          const avatarUrl = document.getElementById("friend-avatar-input")?.value.trim() || "";
+          const desc =
+            document.getElementById("friend-desc-input")?.value.trim() ||
+            "认真记录技术与生活的独立小站。";
+
+          if (!name || !url) {
+            this.showToast("请填写友站名称与网址");
+            return;
+          }
+          try {
+            const resp = await fetch("/api/add-friend", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ name, url, tag, avatarUrl, desc })
+            });
+            const out = await resp.json();
+            if (out?.ok && out.friend) {
+              FRIENDS_DATA.list.push(out.friend);
+              this.showToast(`✨ 已将「${out.friend.name}」添加至友人帐并写入 pages.js！`);
+              this.renderFriendsView();
+              this.setupScrollReveal();
+            } else {
+              this.showToast(out?.error || "添加友链失败");
+            }
+          } catch {
+            this.showToast("添加失败，请确认本地预览服务正在运行");
+          }
+        });
+
+      this.appRoot.querySelectorAll("[data-delete-friend]").forEach((btn) => {
+        btn.addEventListener("click", async (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const fid = btn.dataset.deleteFriend;
+          const furl = btn.dataset.friendUrl;
+          const fname = btn.dataset.friendName || "该友链";
+          if (!window.confirm(`确定要从友人帐移除「${fname}」吗？`)) return;
+          try {
+            const resp = await fetch("/api/delete-friend", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ id: fid, url: furl })
+            });
+            const out = await resp.json();
+            if (out?.ok) {
+              const idx = FRIENDS_DATA.list.findIndex((item) =>
+                fid ? item.id === fid : item.url === furl
+              );
+              if (idx >= 0) FRIENDS_DATA.list.splice(idx, 1);
+              this.showToast(`已从友人帐移除「${fname}」`);
+              this.renderFriendsView();
+              this.setupScrollReveal();
+            } else {
+              this.showToast(out?.error || "移除友链失败");
+            }
+          } catch {
+            this.showToast("移除失败，请检查本地预览服务");
+          }
+        });
+      });
+    });
   }
 
   /* ------------------------------ 7. 关于站主视图 (About) ------------------------------ */

@@ -12,8 +12,12 @@ export const SITE_CONFIG = {
     enTitle: "Yichen Notes",
     kicker: "CLEAR SKY · YICHEN'S NOTES",
     intro: "晴空之下，拾起代码、学习与生活里的微光与星辰。",
-    // 打字机副标题（首次完成后停留，避免持续闪烁干扰）
+    // 打字机副标题（支持多句温和轮流切换；每句展示停留充足时间，避免急促闪烁）
     typewriterSubtitle: "记录代码、学习与生活里的微小发现。",
+    typewriterSubtitles: [
+      "记录代码、学习与生活里的微小发现。",
+      "得之坦然，失之淡然。争其必然，顺其自然。"
+    ],
     heroBannerImage: "./assets/images/hero-coastal-sky.jpg",
     heroBannerAltImage: "./assets/images/cover-study-desk.jpg",
     heroBannerDarkImage: "./assets/images/cover-sunset-town.jpg",

@@ -533,6 +533,10 @@
   transition: opacity 420ms ease;
 }
 
+.typewriter-cursor.is-resting {
+  opacity: 0.36;
+}
+
 .typewriter-cursor.is-done {
   opacity: 0;
 }

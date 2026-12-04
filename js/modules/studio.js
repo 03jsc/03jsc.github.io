@@ -388,9 +388,9 @@ export function mountStudioView(containerEl, { showToast, copyText }) {
             <span>首屏一句导语</span>
             <input type="text" id="cfg-intro" value="${escapeHtml(SITE_CONFIG.brand.intro)}" />
           </label>
-          <label class="studio-field">
-            <span>打字机副标题</span>
-            <input type="text" id="cfg-subtitle" value="${escapeHtml(SITE_CONFIG.brand.typewriterSubtitle)}" />
+          <label class="studio-field" style="grid-column: 1 / -1;">
+            <span>打字机轮播副标题（每行一句，首页将温和轮流展示）</span>
+            <textarea id="cfg-subtitle" rows="2">${escapeHtml((SITE_CONFIG.brand.typewriterSubtitles || [SITE_CONFIG.brand.typewriterSubtitle]).join("\n"))}</textarea>
           </label>
           <label class="studio-field" style="grid-column: 1 / -1;">
             <span>个人身份标签</span>
@@ -1057,13 +1057,18 @@ export function mountStudioView(containerEl, { showToast, copyText }) {
 
   containerEl.querySelector("#cfg-save-btn")?.addEventListener("click", async () => {
     if (!localServerActive) return;
+    const rawSubLines = (containerEl.querySelector("#cfg-subtitle")?.value || "")
+      .split(/\r?\n/)
+      .map((s) => s.trim())
+      .filter(Boolean);
     const payload = {
       siteTitle: containerEl.querySelector("#cfg-site-title")?.value || "",
       authorName: containerEl.querySelector("#cfg-author-name")?.value || "",
       bilibiliUid: containerEl.querySelector("#cfg-bili-uid")?.value || "",
       email: containerEl.querySelector("#cfg-email")?.value || "",
       intro: containerEl.querySelector("#cfg-intro")?.value || "",
-      typewriterSubtitle: containerEl.querySelector("#cfg-subtitle")?.value || "",
+      typewriterSubtitle: rawSubLines[0] || "",
+      typewriterSubtitles: rawSubLines,
       role: containerEl.querySelector("#cfg-role")?.value || "",
       bio: containerEl.querySelector("#cfg-bio")?.value || "",
       noticeContent: containerEl.querySelector("#cfg-notice")?.value || ""
