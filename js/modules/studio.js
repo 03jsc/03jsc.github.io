@@ -73,21 +73,79 @@ function escapeHtml(str = "") {
 }
 
 function formatMathInline(expr) {
-  return escapeHtml(expr.trim())
-    .replace(/\\ge/g, "&ge;")
-    .replace(/\\le/g, "&le;")
-    .replace(/\\times/g, "&times;")
-    .replace(/\\cdot/g, "&middot;")
-    .replace(/\\approx/g, "&approx;")
-    .replace(/\\Rightarrow/g, "&rArr;")
-    .replace(/\\rightarrow/g, "&rarr;")
-    .replace(/\\Sigma/g, "&Sigma;")
-    .replace(/\\sqrt\{([^}]+)\}/g, "&radic;($1)")
-    .replace(/\\sqrt/g, "&radic;")
-    .replace(/_\{([^}]+)\}/g, "<sub>$1</sub>")
-    .replace(/\^\{([^}]+)\}/g, "<sup>$1</sup>")
+  let s = escapeHtml(expr.trim())
+    .replace(/\\left/g, "")
+    .replace(/\\right/g, "")
+    .replace(/\\(?:text|mathrm|operatorname|mathbf)\{([^{}]*)\}/g, '<span class="math-rm">$1</span>')
+    .replace(/\\overline\{([^{}]+)\}/g, '<span class="math-overline">$1</span>')
+    .replace(/\\underline\{([^{}]+)\}/g, '<span class="math-underline">$1</span>')
+    .replace(/\\hat\{([^{}]+)\}/g, "$1&#770;")
+    .replace(/\\sqrt\{([^{}]+)\}/g, "&radic;($1)");
+  for (let pass = 0; pass < 2; pass++) {
+    s = s.replace(
+      /\\frac\{([^{}]+)\}\{([^{}]+)\}/g,
+      '<span class="math-frac"><span class="math-num">$1</span><span class="math-den">$2</span></span>'
+    );
+  }
+  s = s
+    .replace(/\\Longleftrightarrow|\\iff/g, "⟺")
+    .replace(/\\Leftrightarrow/g, "⇔")
+    .replace(/\\Rightarrow/g, "⇒")
+    .replace(/\\rightarrow|\\to/g, "→")
+    .replace(/\\mapsto/g, "↦")
+    .replace(/\\subseteq/g, "⊆")
+    .replace(/\\supseteq/g, "⊇")
+    .replace(/\\subset/g, "⊂")
+    .replace(/\\bigcup/g, "⋃")
+    .replace(/\\bigcap/g, "⋂")
+    .replace(/\\cup/g, "∪")
+    .replace(/\\cap/g, "∩")
+    .replace(/\\notin/g, "∉")
+    .replace(/\\in/g, "∈")
+    .replace(/\\forall/g, "∀")
+    .replace(/\\exists/g, "∃")
+    .replace(/\\emptyset/g, "∅")
+    .replace(/\\preceq/g, "≼")
+    .replace(/\\succeq/g, "≽")
+    .replace(/\\leq|\\le/g, "≤")
+    .replace(/\\geq|\\ge/g, "≥")
+    .replace(/\\neq|\\ne/g, "≠")
+    .replace(/\\approx/g, "≈")
+    .replace(/\\equiv/g, "≡")
+    .replace(/\\vee/g, "∨")
+    .replace(/\\wedge/g, "∧")
+    .replace(/\\times/g, "×")
+    .replace(/\\cdot/g, "·")
+    .replace(/\\partial/g, "∂")
+    .replace(/\\nabla/g, "∇")
+    .replace(/\\top/g, "⊤")
+    .replace(/\\sum/g, "∑")
+    .replace(/\\prod/g, "∏")
+    .replace(/\\Sigma/g, "Σ")
+    .replace(/\\alpha/g, "α")
+    .replace(/\\beta/g, "β")
+    .replace(/\\gamma/g, "γ")
+    .replace(/\\theta/g, "θ")
+    .replace(/\\lambda/g, "λ")
+    .replace(/\\mu/g, "μ")
+    .replace(/\\sigma/g, "σ")
+    .replace(/\\mathbb\{R\}/g, "ℝ")
+    .replace(/\\mathbb\{K\}/g, "𝕂")
+    .replace(/\\mathcal\{P\}/g, "𝒫")
+    .replace(/\\mathcal\{L\}/g, "ℒ")
+    .replace(/\\mathcal\{B\}/g, "ℬ")
+    .replace(/\\mid/g, " | ")
+    .replace(/\\\{/g, "{")
+    .replace(/\\\}/g, "}")
+    .replace(/\\sqrt/g, "&radic;");
+  for (let pass = 0; pass < 2; pass++) {
+    s = s
+      .replace(/_\{([^{}]+)\}/g, "<sub>$1</sub>")
+      .replace(/\^\{([^{}]+)\}/g, "<sup>$1</sup>");
+  }
+  return s
     .replace(/_([a-zA-Z0-9])/g, "<sub>$1</sub>")
-    .replace(/\^([a-zA-Z0-9])/g, "<sup>$1</sup>");
+    .replace(/\^([a-zA-Z0-9'′⊤+-])/g, "<sup>$1</sup>");
 }
 
 function renderInlineMd(text) {
@@ -96,7 +154,13 @@ function renderInlineMd(text) {
     const idx = stash.length;
     const cleaned = ticks.length > 1 ? code.trim() : code;
     stash.push(`<code>${escapeHtml(cleaned)}</code>`);
-    return `\x00CODE${idx}\x00`;
+    return `\x00INL${idx}\x00`;
+  });
+
+  s = s.replace(/(?<!\$)\$(?!\$)([^\$\n]+?)(?<!\$)\$(?!\$)/g, (_, expr) => {
+    const idx = stash.length;
+    stash.push(`<span class="math-inline">${formatMathInline(expr)}</span>`);
+    return `\x00INL${idx}\x00`;
   });
 
   s = escapeHtml(s)
@@ -105,7 +169,7 @@ function renderInlineMd(text) {
     .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
 
   stash.forEach((htmlFrag, idx) => {
-    s = s.replace(`\x00CODE${idx}\x00`, htmlFrag);
+    s = s.replace(`\x00INL${idx}\x00`, htmlFrag);
   });
   return s;
 }
@@ -148,21 +212,33 @@ export function compileMarkdownPreview(mdBody = "") {
     }
 
     if (trimmed.startsWith("$$")) {
-      i += 1;
-      const buf = [];
-      while (i < lines.length && !lines[i].trim().startsWith("$$")) {
-        buf.push(lines[i].trim());
+      let joined = "";
+      if (trimmed.endsWith("$$") && trimmed.length > 4) {
+        joined = trimmed.slice(2, -2).trim();
         i += 1;
+      } else {
+        i += 1;
+        const buf = [];
+        while (i < lines.length && !lines[i].trim().startsWith("$$")) {
+          buf.push(lines[i].trim());
+          i += 1;
+        }
+        i += 1;
+        joined = buf.join(" ");
       }
-      i += 1;
-      const joined = buf.join(" ");
-      const [formula, cap = ""] = joined.split("|");
+      const [formula, cap = ""] = joined.split(/\s+\|\|\s+|\s+\|\s+(?=(?:式|注|图|表|公式)\s*\d*)/);
       out.push(`
         <div class="math-block" role="math">
           <span>${formatMathInline(formula || "")}</span>
           ${cap.trim() ? `<span class="math-block-caption">${escapeHtml(cap.trim())}</span>` : ""}
         </div>
       `);
+      continue;
+    }
+
+    if (/^(-{3,}|\*{3,})$/.test(trimmed)) {
+      out.push("<hr />");
+      i += 1;
       continue;
     }
 

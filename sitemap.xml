@@ -1,14 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://03jsc.github.io/</loc></url>
-  <url><loc>https://03jsc.github.io/#/post/markdown-workflow-and-rss</loc></url>
-  <url><loc>https://03jsc.github.io/#/post/css-typography-and-longform-reading</loc></url>
-  <url><loc>https://03jsc.github.io/#/post/zero-build-es-modules-blog-architecture</loc></url>
-  <url><loc>https://03jsc.github.io/#/post/attention-mechanism-dimension-walkthrough</loc></url>
-  <url><loc>https://03jsc.github.io/#/post/late-autumn-coastal-slow-train</loc></url>
-  <url><loc>https://03jsc.github.io/#/post/web-animation-reduced-motion-practice</loc></url>
-  <url><loc>https://03jsc.github.io/#/post/rust-ownership-mental-model-notes</loc></url>
-  <url><loc>https://03jsc.github.io/#/post/cli-note-sync-tool-with-rust</loc></url>
-  <url><loc>https://03jsc.github.io/#/post/browser-rendering-pipeline-and-cls</loc></url>
-  <url><loc>https://03jsc.github.io/#/post/sunday-morning-desk-and-pour-over</loc></url>
+  <url><loc>https://03jsc.github.io/#/post/hello-yichen-notes-and-study-journey</loc></url>
+  <url><loc>https://03jsc.github.io/#/post/fca-implications-and-concept-algorithms</loc></url>
+  <url><loc>https://03jsc.github.io/#/post/lattice-theory-and-fca-basics</loc></url>
+  <url><loc>https://03jsc.github.io/#/post/optimal-scale-selection-lattice-model</loc></url>
+  <url><loc>https://03jsc.github.io/#/post/wu-leung-multiscale-information-systems</loc></url>
+  <url><loc>https://03jsc.github.io/#/post/attribute-reduction-survey-notes</loc></url>
+  <url><loc>https://03jsc.github.io/#/post/granular-computing-foundations</loc></url>
+  <url><loc>https://03jsc.github.io/#/post/neural-network-backprop-derivation</loc></url>
+  <url><loc>https://03jsc.github.io/#/post/trees-ensemble-naive-bayes-svm</loc></url>
+  <url><loc>https://03jsc.github.io/#/post/unsupervised-learning-and-metrics</loc></url>
+  <url><loc>https://03jsc.github.io/#/post/regression-and-gradient-descent</loc></url>
+  <url><loc>https://03jsc.github.io/#/post/pytorch-dataset-transforms-tensorboard</loc></url>
+  <url><loc>https://03jsc.github.io/#/post/numpy-tensor-and-jupyter-workflow</loc></url>
+  <url><loc>https://03jsc.github.io/#/post/sql-and-chart-visualization</loc></url>
+  <url><loc>https://03jsc.github.io/#/post/javascript-vue-and-axios-notes</loc></url>
+  <url><loc>https://03jsc.github.io/#/post/html-css-layout-essentials</loc></url>
+  <url><loc>https://03jsc.github.io/#/post/python-functions-io-and-exceptions</loc></url>
+  <url><loc>https://03jsc.github.io/#/post/python-data-containers-guide</loc></url>
+  <url><loc>https://03jsc.github.io/#/post/python-syntax-and-control-flow</loc></url>
 </urlset>

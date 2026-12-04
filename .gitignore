@@ -9,3 +9,4 @@ desktop.ini
 __pycache__/
 *.py[cod]
 content/.trash/
+content/.demo_backup/

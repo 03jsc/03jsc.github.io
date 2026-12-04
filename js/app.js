@@ -2686,7 +2686,7 @@ class QingkongBlogApp {
         <section class="about-card reveal-item" aria-labelledby="contact-heading">
           <h2 class="section-title" id="contact-heading" style="margin-bottom:12px;">联系方式与订阅接入</h2>
           <p style="margin:0 0 16px; color:var(--text-secondary); font-size:0.93rem; line-height:1.72;">
-            无论是文章勘误、前端与 Rust 学习交流，还是单纯想分享一张你今天拍到的晴空照片，都很欢迎随时来信。
+            无论是文章勘误、机器学习与粒计算论文交流，还是单纯想分享一张你今天拍到的晴空照片，都很欢迎随时来信。
           </p>
           <div style="display:flex; flex-wrap:wrap; gap:12px;">
             <a href="${escapeHtml(SITE_CONFIG.author.githubUrl || "https://github.com/03jsc")}" target="_blank" rel="noopener noreferrer" class="btn-outline-sky">

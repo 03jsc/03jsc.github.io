@@ -9,10 +9,10 @@ export const LIFE_DATA = {
   "mediaNow": [
     {
       "type": "最近在读",
-      "status": "阅读中 · 68%",
-      "title": "《深入浅出 Rust》",
-      "creator": "范长春 著 · 机械工业出版社",
-      "note": "配合小工具实战重读生命周期与 Trait 对象章节，纸质书空白处记满了内存草图。"
+      "status": "文献精读 · 持续推进",
+      "title": "多尺度决策表与形式概念分析（FCA）系列论文",
+      "creator": "Information Sciences & IJCAI Tutorials",
+      "note": "围绕 Wu–Leung 多尺度信息系统、尺度偏序格与伽罗瓦概念格生成算法（NextClosure / CbO）做手算推导与笔记沉淀。"
     },
     {
       "type": "最近在看",
@@ -172,87 +172,89 @@ export const FRIENDS_DATA = {
 export const ABOUT_DATA = {
   "storyParagraphs": [
     "你好，我是忆宸（GitHub @03jsc ｜ B站 UID: 29051294）。欢迎来到「忆宸手记」——这是我在互联网上为自己保留的一间朝南靠窗的小书房。",
-    "起初建站只是为了把平时折腾代码、课程实验、读书推导时的思考沉淀下来，避免零散记在备忘录里的经验慢慢遗忘。写着写着发现，除了技术本身，追过的番剧、周末拍到的晴空云层与日常里的微小感悟，同样值得被认真收藏。",
-    "因此这个博客保持了「晴空蓝 + 雾白实色卡片」的清透面貌，同时融入了我喜欢的二次元氛围：技术与学习笔记力求清晰可复现，生活模块则忠于当下的热爱与心情。"
+    "从初学 Python 语法、动手搭建 HTML/CSS/Vue 与 ECharts 界面，到在草稿纸上手推机器学习、支持向量机对偶与神经网络正反向传播，再到近期围绕粒计算、多尺度决策表与形式概念分析（FCA）展开文献精读，这里收纳了我一路走来的真实思考与笔记沉淀。",
+    "在这座保持「晴空蓝 + 雾白实色卡片」清透质感的小站里，我希望技术与科研笔记做到脉络清晰、可复现、没有生硬的套话；而在代码与公式之外，也留存喜欢的二次元番剧、音乐与生活里的温柔瞬间。"
   ],
   "skillGroups": [
     {
-      "title": "前端与界面工程",
+      "title": "人工智能与机器学习",
       "items": [
-        "HTML5 语义化与 WCAG 无障碍体验",
-        "现代 CSS（Grid / Tokens / 响应式排版）",
-        "TypeScript / 原生 ES Modules / React / Astro",
-        "Web 渲染性能优化与克制微交互"
+        "Python 科学计算与 NumPy 矩阵矢量化",
+        "PyTorch 数据流水线（Dataset / Transforms / TensorBoard）",
+        "统计学习（回归、决策树、随机森林、XGBoost、SVM、PCA）",
+        "多层神经网络正反向传播推导与泛化调优"
       ]
     },
     {
-      "title": "系统工具与工程化",
+      "title": "科研阅读与理论方向",
       "items": [
-        "Rust 命令行工具与文本处理",
-        "Node.js 构建脚本与静态站点生成",
-        "Git 工作流与 GitHub Actions 自动化",
-        "Linux 基础运维与容器化部署"
+        "粒计算（粗糙集、商空间保真/保假原理、序贯三支决策）",
+        "属性约简与 Wu–Leung 多尺度信息系统最优尺度选择",
+        "偏序完备格、模糊三角模与重叠函数算子",
+        "形式概念分析（FCA 概念格、属性蕴涵、NextClosure / CbO）"
       ]
     },
     {
-      "title": "长期关注与爱好",
+      "title": "前端开发与数据工具",
       "items": [
-        "机器学习基础数学推导与可视化",
-        "技术文档信息架构与中文排版美学",
-        "35mm 定焦街拍与海岸线慢车旅行",
-        "手冲浅烘咖啡与方格笔记本手账"
+        "HTML5 / CSS3（盒模型、Flex 布局与响应式主题）",
+        "JavaScript / ES Modules / Vue 基础与 Axios 异步交互",
+        "SQL 聚合查询与 ECharts / Pyecharts 交互图表可视化",
+        "Markdown 数学公式排版、Git 工作流与 GitHub Pages"
       ]
     }
   ],
   "learningFocus": [
     {
-      "period": "2026 Q4 — 正在推进",
-      "topic": "Rust 系统编程与本地优先（Local-First）知识库工具链",
-      "detail": "结合《深入浅出 Rust》完成 Markdown 双链解析、图片无损压缩巡检与静态索引生成。"
+      "period": "2026 秋冬 — 正在推进",
+      "topic": "多尺度决策信息系统与形式概念分析（FCA）交叉探索",
+      "detail": "精读 Information Sciences 多尺度格模型与 FCA 教程文献，对比粗糙集不可分辨划分与伽罗瓦概念闭合之间的内在关联。"
     },
     {
-      "period": "长期持续",
-      "topic": "高可读性 Web 排版系统与无障碍动效规范",
-      "detail": "探索中英文混排间距、暗色模式视觉疲劳控制以及零框架损耗的微交互模式。"
+      "period": "2026 春夏 — 体系沉淀",
+      "topic": "机器学习经典模型推导与 PyTorch 视觉实验管线",
+      "detail": "系统梳理从线性/逻辑回归、树集成（RF/XGBoost）、SVM 拉格朗日对偶到反向传播链式求导的底层数学逻辑。"
     }
   ],
   "projects": [
     {
-      "name": "Yichen Notes（忆宸手记博客主题）",
-      "role": "独立定制与前端工程",
+      "name": "粒计算与 FCA 科研精读专栏",
+      "role": "六篇连贯文献推导手记",
+      "tech": [
+        "Rough Sets",
+        "Multi-Scale",
+        "Concept Lattice",
+        "CbO Python"
+      ],
+      "desc": "涵盖三大经典粒计算模型、属性约简综述、Wu–Leung 与尺度偏序格模型，以及 FCA 属性蕴涵和 CbO 无重概念生成算法实现。",
+      "linkText": "阅读专栏首篇",
+      "url": "#/post/granular-computing-foundations"
+    },
+    {
+      "name": "机器学习与深度学习手推系列",
+      "role": "六篇算法与 PyTorch 笔记",
+      "tech": [
+        "PyTorch",
+        "NumPy",
+        "SVM & Trees",
+        "Backprop"
+      ],
+      "desc": "串联张量矢量化、Dataset/TensorBoard 实战、回归与梯度下降、PCA/异常检测、RF/XGBoost/SVM 对偶及神经网络反向传播推导。",
+      "linkText": "查看推导手记",
+      "url": "#/post/trees-ensemble-naive-bayes-svm"
+    },
+    {
+      "name": "Yichen Notes（忆宸手记博客系统）",
+      "role": "个人独立博客与本地创作台",
       "tech": [
         "ES Modules",
-        "CSS Tokens",
+        "Python DevServer",
         "Web Audio",
-        "GitHub Pages"
+        "Giscus"
       ],
-      "desc": "即本站源码：零构建依赖、支持昼夜对比度自适应、目录联动、全文检索与可收起频谱音乐盒的中文个人博客。",
-      "linkText": "查看架构文章",
-      "url": "#/post/zero-build-es-modules-blog-architecture"
-    },
-    {
-      "name": "note-doctor CLI",
-      "role": "个人开源小工具",
-      "tech": [
-        "Rust",
-        "Rayon",
-        "Markdown AST"
-      ],
-      "desc": "毫秒级扫描本地数百篇 Markdown 笔记中的失效双链、断链配图与超标大图体积，适合接入博客发布前检查。",
-      "linkText": "阅读开发实录",
-      "url": "#/post/cli-note-sync-tool-with-rust"
-    },
-    {
-      "name": "Attention Visualizer Notebook",
-      "role": "学习笔记配套实验",
-      "tech": [
-        "Python",
-        "PyTorch",
-        "Math Notes"
-      ],
-      "desc": "将 Transformer 缩放点积注意力的方差变化、Softmax 饱和现象与梯度衰减做成直观可交互的实验脚本。",
-      "linkText": "查看推导手记",
-      "url": "#/post/attention-mechanism-dimension-walkthrough"
+      "desc": "零外部前端框架依赖，内置 Markdown 实时双栏写作台、频谱音乐盒、友链与相册本地可视化管理及 Giscus 自动探测向导。",
+      "linkText": "阅读建站开篇",
+      "url": "#/post/hello-yichen-notes-and-study-journey"
     }
   ]
 };

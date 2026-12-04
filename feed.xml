@@ -5,86 +5,158 @@
     <link>https://03jsc.github.io/</link>
     <description>晴空之下，拾起代码、学习与生活里的微光与星辰。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Fri, 04 Dec 2026 15:42:21 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 18:43:37 GMT</lastBuildDate>
     <item>
-      <title>给静态博客装上轻量写作引擎：用百行脚本串联 Markdown、公式排版与 RSS 订阅</title>
-      <link>https://03jsc.github.io/#/post/markdown-workflow-and-rss</link>
-      <guid>https://03jsc.github.io/#/post/markdown-workflow-and-rss</guid>
-      <category>技术实践</category>
+      <title>写在「忆宸手记」开篇：把散落在语雀里的本科学习足迹重新拾起</title>
+      <link>https://03jsc.github.io/#/post/hello-yichen-notes-and-study-journey</link>
+      <guid>https://03jsc.github.io/#/post/hello-yichen-notes-and-study-journey</guid>
+      <category>生活随记</category>
       <pubDate>2026-12-04T08:00:00+08:00</pubDate>
-      <description><![CDATA[真正适合长期写作的个人博客，不该让作者每次发文都去手写 HTML 标签或等待臃肿的打包器。记录本站零第三方依赖的 Markdown 编译与 Atom/RSS 自动化方案。]]></description>
+      <description><![CDATA[搭好这座晴空风格个人小站的第一件事，是把过去三年散落在语雀里的七十多篇课堂速记、算法推导与论文精读重新梳理成册。得之坦然，失之淡然；争其必然，顺其自然。]]></description>
     </item>
     <item>
-      <title>为长期阅读做减法：中文个人博客的排版尺度、对比度与动效克制</title>
-      <link>https://03jsc.github.io/#/post/css-typography-and-longform-reading</link>
-      <guid>https://03jsc.github.io/#/post/css-typography-and-longform-reading</guid>
-      <category>技术实践</category>
-      <pubDate>2026-12-01T08:00:00+08:00</pubDate>
-      <description><![CDATA[很多个人博客在搭建初期容易陷入特效堆砌，却忽略了写作者和读者停留最久的地方其实是正文容器。本文复盘忆宸手记在字号、行高、毛玻璃边界与昼夜对比度上的具体取舍。]]></description>
-    </item>
-    <item>
-      <title>不捆绑重型构建链：用原生 ES Modules 与集中配置搭建可维护静态博客</title>
-      <link>https://03jsc.github.io/#/post/zero-build-es-modules-blog-architecture</link>
-      <guid>https://03jsc.github.io/#/post/zero-build-es-modules-blog-architecture</guid>
-      <category>技术实践</category>
-      <pubDate>2026-11-26T08:00:00+08:00</pubDate>
-      <description><![CDATA[两年没更新博客，回来发现 Node 版本不兼容、几十个依赖报警构建失败——这是无数静态博客断更的真实原因。试试回归原生 ES Modules 与单点配置文件的轻量化方案。]]></description>
-    </item>
-    <item>
-      <title>Transformer 自注意力机制手推笔记：缩放点积为什么一定要除以 √d_k？</title>
-      <link>https://03jsc.github.io/#/post/attention-mechanism-dimension-walkthrough</link>
-      <guid>https://03jsc.github.io/#/post/attention-mechanism-dimension-walkthrough</guid>
+      <title>形式概念分析笔记（二）：概念标度化、属性蕴涵规则与 NextClosure / CbO 生成算法</title>
+      <link>https://03jsc.github.io/#/post/fca-implications-and-concept-algorithms</link>
+      <guid>https://03jsc.github.io/#/post/fca-implications-and-concept-algorithms</guid>
       <category>学习笔记</category>
-      <pubDate>2026-11-19T08:00:00+08:00</pubDate>
-      <description><![CDATA[重读《Attention Is All You Need》时顺手把方差推导抄在了方格本上：当特征维度 d_k 变大时，不加缩放的点积如何把 Softmax 推向梯度消失的饱和区。]]></description>
+      <pubDate>2026-11-28T08:00:00+08:00</pubDate>
+      <description><![CDATA[精读 Ignatov (2017) 与 Kuznetsov & Napoli (IJCAI 2015) 两部经典 FCA 教程：打通多值背景概念标度化、严格属性蕴涵 vs 关联规则支持度/置信度，并用 Python 实现高效无重生成的 Close-by-One (CbO) 算法。]]></description>
     </item>
     <item>
-      <title>十一月末的海边慢车：带着旧相机与半本诗集去吹晴天的风</title>
-      <link>https://03jsc.github.io/#/post/late-autumn-coastal-slow-train</link>
-      <guid>https://03jsc.github.io/#/post/late-autumn-coastal-slow-train</guid>
-      <category>生活随记</category>
-      <pubDate>2026-11-12T08:00:00+08:00</pubDate>
-      <description><![CDATA[把手机调成勿扰模式，买一张早上八点半的单节海岸慢车票。当列车驶出隧道、整片晴空与反光的海面同时撞进车窗时，攒了一整周的疲惫忽然就轻了下来。]]></description>
-    </item>
-    <item>
-      <title>前端微交互的边界：从 IntersectionObserver 到 prefers-reduced-motion 无障碍实践</title>
-      <link>https://03jsc.github.io/#/post/web-animation-reduced-motion-practice</link>
-      <guid>https://03jsc.github.io/#/post/web-animation-reduced-motion-practice</guid>
-      <category>技术实践</category>
-      <pubDate>2026-11-04T08:00:00+08:00</pubDate>
-      <description><![CDATA[好的博客动效应当像推开一扇顺滑的木窗：有恰到好处的阻尼反馈，却从不喧宾夺主。本文分享卡片微悬停、单次滚动浮现与减少动态效果的工程实现。]]></description>
-    </item>
-    <item>
-      <title>《深入浅出 Rust》读书笔记（一）：把所有权、借用与生命周期画成内存草图</title>
-      <link>https://03jsc.github.io/#/post/rust-ownership-mental-model-notes</link>
-      <guid>https://03jsc.github.io/#/post/rust-ownership-mental-model-notes</guid>
+      <title>形式概念分析笔记（一）：偏序完备格、模糊逻辑算子与伽罗瓦双向导出</title>
+      <link>https://03jsc.github.io/#/post/lattice-theory-and-fca-basics</link>
+      <guid>https://03jsc.github.io/#/post/lattice-theory-and-fca-basics</guid>
       <category>学习笔记</category>
-      <pubDate>2026-10-27T08:00:00+08:00</pubDate>
-      <description><![CDATA[初学 Rust 最容易和借用检查器（Borrow Checker）较劲。换一个视角，把 &T 与 &mut T 理解成编译期静态验证的「读写锁契约」，很多报错信息一下子就变得通情达理了。]]></description>
+      <pubDate>2026-11-18T08:00:00+08:00</pubDate>
+      <description><![CDATA[梳理进入形式概念分析（FCA）所需的代数与序结构工具：从偏序集、完备格与模糊三角模算子出发，建立形式背景上的双向导出算子、闭包性质与概念格基本定理。]]></description>
     </item>
     <item>
-      <title>周末造轮子：用 Rust 写一个本地 Markdown 双链与图片体积巡检小工具</title>
-      <link>https://03jsc.github.io/#/post/cli-note-sync-tool-with-rust</link>
-      <guid>https://03jsc.github.io/#/post/cli-note-sync-tool-with-rust</guid>
-      <category>技术实践</category>
+      <title>多尺度信息系统精读（二）：异步多尺度决策表的最优尺度选择与尺度格模型</title>
+      <link>https://03jsc.github.io/#/post/optimal-scale-selection-lattice-model</link>
+      <guid>https://03jsc.github.io/#/post/optimal-scale-selection-lattice-model</guid>
+      <category>学习笔记</category>
+      <pubDate>2026-11-08T08:00:00+08:00</pubDate>
+      <description><![CDATA[精读 Feng Li & Bao Qing Hu (Information Sciences, 2017)：突破属性尺度层数相同且同步切换的限制，辨析尺度向量 K 与尺度集偏序格，剖析极小最优尺度组合的剪枝搜索逻辑。]]></description>
+    </item>
+    <item>
+      <title>多尺度信息系统精读（一）：标记块粗糙集近似与 Wu–Leung 多尺度决策模型</title>
+      <link>https://03jsc.github.io/#/post/wu-leung-multiscale-information-systems</link>
+      <guid>https://03jsc.github.io/#/post/wu-leung-multiscale-information-systems</guid>
+      <category>学习笔记</category>
+      <pubDate>2026-10-31T08:00:00+08:00</pubDate>
+      <description><![CDATA[精读 Wu & Leung (Information Sciences, 2011) 奠基论文与多尺度综述：从标记划分块出发构建多尺度粒度变换函数，剖析协调系统最优尺度判定及其在不协调系统下引入“广义决策值”的改进路径。]]></description>
+    </item>
+    <item>
+      <title>属性约简方法综述精读：不可分辨关系、上下近似、核属性与四条研究路线</title>
+      <link>https://03jsc.github.io/#/post/attribute-reduction-survey-notes</link>
+      <guid>https://03jsc.github.io/#/post/attribute-reduction-survey-notes</guid>
+      <category>学习笔记</category>
+      <pubDate>2026-10-18T08:00:00+08:00</pubDate>
+      <description><![CDATA[精读《属性约简方法研究综述》（马捷等，2020）：厘清极小约简与最小约简、核属性的判定逻辑，对比正域保持、信息熵保持、概念格结构保持与启发式搜索四条主流路线。]]></description>
+    </item>
+    <item>
+      <title>粒计算导论笔记：集合关系基础、三大经典模型（词计算 / 粗糙集 / 商空间）与序贯三支决策</title>
+      <link>https://03jsc.github.io/#/post/granular-computing-foundations</link>
+      <guid>https://03jsc.github.io/#/post/granular-computing-foundations</guid>
+      <category>学习笔记</category>
       <pubDate>2026-10-15T08:00:00+08:00</pubDate>
-      <description><![CDATA[当博客与本地知识库积累到两百多篇笔记后，失效的相对路径插图和超过 2MB 的未压缩截图开始拖慢加载。花一个周日下午写了个毫秒级巡检 CLI。]]></description>
+      <description><![CDATA[梳理进入多粒度数据分析课题前的数学准备与理论全景：从等价关系与商集出发，串起 Zadeh 词计算、Pawlak 粗糙集、张钹与张铃商空间保真/保假原理，以及姚一豫序贯三支决策与多粒度粗糙集。]]></description>
     </item>
     <item>
-      <title>浏览器渲染流水线重读笔记：为什么一张未声明尺寸的插画会毁掉阅读体验</title>
-      <link>https://03jsc.github.io/#/post/browser-rendering-pipeline-and-cls</link>
-      <guid>https://03jsc.github.io/#/post/browser-rendering-pipeline-and-cls</guid>
+      <title>神经网络底层手推笔记：激活函数选型、随机初始化与正反向传播链式求导</title>
+      <link>https://03jsc.github.io/#/post/neural-network-backprop-derivation</link>
+      <guid>https://03jsc.github.io/#/post/neural-network-backprop-derivation</guid>
       <category>学习笔记</category>
-      <pubDate>2026-09-28T08:00:00+08:00</pubDate>
-      <description><![CDATA[正读到关键段落，上方一张慢悠悠加载出来的配图突然把文字往下顶开三百像素——复盘累积布局偏移（CLS）的成因与现代响应式图片加载策略。]]></description>
+      <pubDate>2026-08-25T08:00:00+08:00</pubDate>
+      <description><![CDATA[从计算图与微积分链式法则出发，完整手推双层神经网络的正向传播与反向梯度回传方程，并对比 Sigmoid、Tanh、ReLU 家族及对称性破缺初始化。]]></description>
     </item>
     <item>
-      <title>周日清晨的书桌整理术：浅烘埃塞手冲、方格笔记本与安静的两小时</title>
-      <link>https://03jsc.github.io/#/post/sunday-morning-desk-and-pour-over</link>
-      <guid>https://03jsc.github.io/#/post/sunday-morning-desk-and-pour-over</guid>
-      <category>生活随记</category>
-      <pubDate>2026-09-14T08:00:00+08:00</pubDate>
-      <description><![CDATA[把桌面上散落了一周的数据线收进木盒，烧一壶 92℃ 的水冲一杯柑橘调的耶加雪菲。在打开编辑器之前，先用纸笔把下周想做的事慢慢写下来。]]></description>
+      <title>监督学习推导（二）：朴素贝叶斯、决策树与集成学习（RF / XGBoost）及支持向量机对偶</title>
+      <link>https://03jsc.github.io/#/post/trees-ensemble-naive-bayes-svm</link>
+      <guid>https://03jsc.github.io/#/post/trees-ensemble-naive-bayes-svm</guid>
+      <category>学习笔记</category>
+      <pubDate>2026-08-24T08:00:00+08:00</pubDate>
+      <description><![CDATA[串联三类极具代表性的经典分类器：带拉普拉斯平滑的朴素贝叶斯、从信息熵/方差减少量走向随机森林与 XGBoost 的树模型家族，以及 SVM 最大间隔与拉格朗日对偶直觉。]]></description>
+    </item>
+    <item>
+      <title>无监督学习与模型诊断：K-Means 聚类、PCA 降维、高斯异常检测与泛化调优</title>
+      <link>https://03jsc.github.io/#/post/unsupervised-learning-and-metrics</link>
+      <guid>https://03jsc.github.io/#/post/unsupervised-learning-and-metrics</guid>
+      <category>学习笔记</category>
+      <pubDate>2026-07-16T08:00:00+08:00</pubDate>
+      <description><![CDATA[前半部分整理 K-Means 聚类、PCA 主成分投影（对比线性回归残差）与高斯异常检测；后半部分串联训练/验证/测试集划分、正则化与偏态分布下的精确率/召回率权衡。]]></description>
+    </item>
+    <item>
+      <title>监督学习推导（一）：线性回归、多项式拟合、逻辑回归与梯度下降优化</title>
+      <link>https://03jsc.github.io/#/post/regression-and-gradient-descent</link>
+      <guid>https://03jsc.github.io/#/post/regression-and-gradient-descent</guid>
+      <category>学习笔记</category>
+      <pubDate>2026-07-08T08:00:00+08:00</pubDate>
+      <description><![CDATA[梳理监督学习两大基础任务（回归与二分类）的代价函数设计、为什么逻辑回归放弃均方误差改用交叉熵，以及特征缩放如何加速梯度下降收敛。]]></description>
+    </item>
+    <item>
+      <title>PyTorch 视觉数据流水线实战：Dataset 封装、Transforms 变换与 TensorBoard 监控</title>
+      <link>https://03jsc.github.io/#/post/pytorch-dataset-transforms-tensorboard</link>
+      <guid>https://03jsc.github.io/#/post/pytorch-dataset-transforms-tensorboard</guid>
+      <category>技术实践</category>
+      <pubDate>2026-05-12T08:00:00+08:00</pubDate>
+      <description><![CDATA[记录跟练 PyTorch 图像分类数据管线的全套实操细节：善用 dir/help 查阅源码签名，编写自定义 Dataset，串联 torchvision.transforms 并在 TensorBoard 中监控训练曲线。]]></description>
+    </item>
+    <item>
+      <title>科学计算与实验环境基石：Jupyter、Markdown 数学排版与 NumPy / Tensor 矢量化</title>
+      <link>https://03jsc.github.io/#/post/numpy-tensor-and-jupyter-workflow</link>
+      <guid>https://03jsc.github.io/#/post/numpy-tensor-and-jupyter-workflow</guid>
+      <category>技术实践</category>
+      <pubDate>2026-04-24T08:00:00+08:00</pubDate>
+      <description><![CDATA[整理进入机器学习实验前的三项基本功：Jupyter 交互式调试习惯、NumPy 广播与矩阵运算，以及用向量化（Vectorization）替代显式 Python 循环。]]></description>
+    </item>
+    <item>
+      <title>数据查询与图表呈现：SQL 常用语法、ECharts 配置项与 Pyecharts 折线图实战</title>
+      <link>https://03jsc.github.io/#/post/sql-and-chart-visualization</link>
+      <guid>https://03jsc.github.io/#/post/sql-and-chart-visualization</guid>
+      <category>技术实践</category>
+      <pubDate>2025-02-12T08:00:00+08:00</pubDate>
+      <description><![CDATA[串联从数据库提数到可视化画图的完整小闭环：整理 SQL 查询执行顺序与分组过滤，对比前端 ECharts 与 Python Pyecharts 折线图配置。]]></description>
+    </item>
+    <item>
+      <title>前端搭建手记（二）：JavaScript DOM 交互、Vue 常用指令与 Axios 异步请求</title>
+      <link>https://03jsc.github.io/#/post/javascript-vue-and-axios-notes</link>
+      <guid>https://03jsc.github.io/#/post/javascript-vue-and-axios-notes</guid>
+      <category>技术实践</category>
+      <pubDate>2025-02-06T08:00:00+08:00</pubDate>
+      <description><![CDATA[从原生 JS 事件监听过渡到 Vue 数据驱动视图：梳理常用指令对比（v-if 与 v-show、v-bind、v-for、v-model）及 Axios 接口调用模式。]]></description>
+    </item>
+    <item>
+      <title>前端搭建手记（一）：HTML 语义化结构与 CSS 盒模型、Flex 及定位体系</title>
+      <link>https://03jsc.github.io/#/post/html-css-layout-essentials</link>
+      <guid>https://03jsc.github.io/#/post/html-css-layout-essentials</guid>
+      <category>技术实践</category>
+      <pubDate>2025-01-10T08:00:00+08:00</pubDate>
+      <description><![CDATA[提炼前端入门阶段最值得反复查阅的排版主干：表单与语义化标签、box-sizing 盒模型计算、Flex 弹性轴向对齐与四类定位规则。]]></description>
+    </item>
+    <item>
+      <title>Python 入门札记（三）：函数多参数进阶、文件读写模式与异常捕获</title>
+      <link>https://03jsc.github.io/#/post/python-functions-io-and-exceptions</link>
+      <guid>https://03jsc.github.io/#/post/python-functions-io-and-exceptions</guid>
+      <category>学习笔记</category>
+      <pubDate>2023-10-31T08:00:00+08:00</pubDate>
+      <description><![CDATA[总结 Python 多返回值解包、*args/**kwargs 不定长参数与 lambda 匿名函数，配合 r/w/a 三种文件流与异常捕获闭环。]]></description>
+    </item>
+    <item>
+      <title>Python 入门札记（二）：六大数据容器特性、序列切片与横向对比</title>
+      <link>https://03jsc.github.io/#/post/python-data-containers-guide</link>
+      <guid>https://03jsc.github.io/#/post/python-data-containers-guide</guid>
+      <category>学习笔记</category>
+      <pubDate>2023-10-30T08:00:00+08:00</pubDate>
+      <description><![CDATA[系统整理列表、元组、字符串、集合与字典的增删改查方法，提炼序列切片负步长规律与可变性/哈希去重对比表。]]></description>
+    </item>
+    <item>
+      <title>Python 入门札记（一）：基础类型、字符串格式化与分支循环控制</title>
+      <link>https://03jsc.github.io/#/post/python-syntax-and-control-flow</link>
+      <guid>https://03jsc.github.io/#/post/python-syntax-and-control-flow</guid>
+      <category>学习笔记</category>
+      <pubDate>2023-10-29T08:00:00+08:00</pubDate>
+      <description><![CDATA[从 C/C++ 转向 Python 时的第一份课堂手记：梳理动态变量绑定、引号转义与字符串格式化，以及布尔比较与循环跳出控制。]]></description>
     </item>
   </channel>
 </rss>

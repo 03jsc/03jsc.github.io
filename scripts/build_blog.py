@@ -150,45 +150,187 @@ def highlight_code(code: str, lang: str) -> str:
 
 # ------------------------------ 3. 行内与块级 Markdown 转换 ------------------------------
 
+MATH_SYMBOL_MAP = [
+    (r"\Longleftrightarrow", "⟺"),
+    (r"\Leftrightarrow", "⇔"),
+    (r"\Longrightarrow", "⟹"),
+    (r"\Rightarrow", "⇒"),
+    (r"\Leftarrow", "⇐"),
+    (r"\rightarrow", "→"),
+    (r"\leftarrow", "←"),
+    (r"\mapsto", "↦"),
+    (r"\iff", "⟺"),
+    (r"\to", "→"),
+    (r"\subseteq", "⊆"),
+    (r"\supseteq", "⊇"),
+    (r"\subsetneq", "⊊"),
+    (r"\subset", "⊂"),
+    (r"\supset", "⊃"),
+    (r"\bigcup", "⋃"),
+    (r"\bigcap", "⋂"),
+    (r"\bigvee", "⋁"),
+    (r"\bigwedge", "⋀"),
+    (r"\cup", "∪"),
+    (r"\cap", "∩"),
+    (r"\notin", "∉"),
+    (r"\in", "∈"),
+    (r"\forall", "∀"),
+    (r"\exists", "∃"),
+    (r"\emptyset", "∅"),
+    (r"\varnothing", "∅"),
+    (r"\preceq", "≼"),
+    (r"\succeq", "≽"),
+    (r"\prec", "≺"),
+    (r"\succ", "≻"),
+    (r"\leq", "≤"),
+    (r"\geq", "≥"),
+    (r"\le", "≤"),
+    (r"\ge", "≥"),
+    (r"\neq", "≠"),
+    (r"\ne", "≠"),
+    (r"\approx", "≈"),
+    (r"\equiv", "≡"),
+    (r"\sim", "∼"),
+    (r"\vee", "∨"),
+    (r"\wedge", "∧"),
+    (r"\neg", "¬"),
+    (r"\circ", "∘"),
+    (r"\times", "×"),
+    (r"\cdot", "·"),
+    (r"\pm", "±"),
+    (r"\partial", "∂"),
+    (r"\nabla", "∇"),
+    (r"\infty", "∞"),
+    (r"\top", "⊤"),
+    (r"\perp", "⊥"),
+    (r"\langle", "⟨"),
+    (r"\rangle", "⟩"),
+    (r"\sum", "∑"),
+    (r"\prod", "∏"),
+    (r"\alpha", "α"),
+    (r"\beta", "β"),
+    (r"\gamma", "γ"),
+    (r"\delta", "δ"),
+    (r"\epsilon", "ε"),
+    (r"\varepsilon", "ε"),
+    (r"\zeta", "ζ"),
+    (r"\eta", "η"),
+    (r"\theta", "θ"),
+    (r"\lambda", "λ"),
+    (r"\mu", "μ"),
+    (r"\nu", "ν"),
+    (r"\xi", "ξ"),
+    (r"\pi", "π"),
+    (r"\rho", "ρ"),
+    (r"\sigma", "σ"),
+    (r"\tau", "τ"),
+    (r"\phi", "φ"),
+    (r"\varphi", "φ"),
+    (r"\chi", "χ"),
+    (r"\psi", "ψ"),
+    (r"\omega", "ω"),
+    (r"\Delta", "Δ"),
+    (r"\Gamma", "Γ"),
+    (r"\Lambda", "Λ"),
+    (r"\Sigma", "Σ"),
+    (r"\Pi", "Π"),
+    (r"\Omega", "Ω"),
+    (r"\mathbb{R}", "ℝ"),
+    (r"\mathbb{N}", "ℕ"),
+    (r"\mathbb{Z}", "ℤ"),
+    (r"\mathbb{K}", "𝕂"),
+    (r"\mathbb{E}", "𝔼"),
+    (r"\mathbb{P}", "ℙ"),
+    (r"\mathcal{P}", "𝒫"),
+    (r"\mathcal{L}", "ℒ"),
+    (r"\mathcal{B}", "ℬ"),
+    (r"\mathcal{C}", "𝒞"),
+    (r"\mathcal{D}", "𝒟"),
+    (r"\mathcal{F}", "ℱ"),
+    (r"\mathcal{N}", "𝒩"),
+    (r"\mathcal{O}", "𝒪"),
+    (r"\mathcal{X}", "𝒳"),
+    (r"\mathcal{Y}", "𝒴"),
+    (r"\{", "{"),
+    (r"\}", "}"),
+    (r"\|", "‖"),
+    (r"\mid", " | "),
+    (r"\qquad", " &nbsp;&nbsp;&nbsp; "),
+    (r"\quad", " &nbsp; "),
+    (r"\,", " "),
+    (r"\;", " "),
+    (r"\log", "log"),
+    (r"\exp", "exp"),
+    (r"\max", "max"),
+    (r"\min", "min"),
+    (r"\arg", "arg"),
+    (r"\sin", "sin"),
+    (r"\cos", "cos"),
+    (r"\tanh", "tanh"),
+]
+
+
 def format_math_expr(expr: str) -> str:
     s = html.escape(expr.strip())
-    replacements = {
-        r"\ge": "&ge;",
-        r"\le": "&le;",
-        r"\times": "&times;",
-        r"\cdot": "&middot;",
-        r"\approx": "&approx;",
-        r"\Rightarrow": "&rArr;",
-        r"\rightarrow": "&rarr;",
-        r"\Sigma": "&Sigma;",
-        r"\sqrt": "&radic;",
-    }
-    for k, v in replacements.items():
-        if k == r"\sqrt":
-            continue
+    s = s.replace(r"\left", "").replace(r"\right", "")
+    # 处理 \text{}, \mathrm{}, \operatorname{}
+    s = re.sub(
+        r"\\(?:text|mathrm|operatorname|mathbf)\{([^{}]*)\}",
+        r'<span class="math-rm">\1</span>',
+        s,
+    )
+    # 处理上下划线与帽子（粗糙集上下近似与预测值）
+    s = re.sub(r"\\overline\{([^{}]+)\}", r'<span class="math-overline">\1</span>', s)
+    s = re.sub(r"\\underline\{([^{}]+)\}", r'<span class="math-underline">\1</span>', s)
+    s = re.sub(r"\\hat\{([^{}]+)\}", r"\1&#770;", s)
+    s = re.sub(r"\\tilde\{([^{}]+)\}", r"\1&#771;", s)
+    # 处理根号与分式（支持两层嵌套花括号）
+    s = re.sub(r"\\sqrt\{([^{}]+)\}", r"&radic;(\1)", s)
+    for _ in range(2):
+        s = re.sub(
+            r"\\frac\{([^{}]+)\}\{([^{}]+)\}",
+            r'<span class="math-frac"><span class="math-num">\1</span><span class="math-den">\2</span></span>',
+            s,
+        )
+    for k, v in MATH_SYMBOL_MAP:
         s = s.replace(k, v)
-    s = re.sub(r"\\sqrt\{([^}]+)\}", r"&radic;(\1)", s)
     s = s.replace(r"\sqrt", "&radic;")
-    s = re.sub(r"_\{([^}]+)\}", r"<sub>\1</sub>", s)
-    s = re.sub(r"\^\{([^}]+)\}", r"<sup>\1</sup>", s)
+    # 上下标转换
+    for _ in range(2):
+        s = re.sub(r"_\{([^{}]+)\}", r"<sub>\1</sub>", s)
+        s = re.sub(r"\^\{([^{}]+)\}", r"<sup>\1</sup>", s)
     s = re.sub(r"_([a-zA-Z0-9])", r"<sub>\1</sub>", s)
-    s = re.sub(r"\^([a-zA-Z0-9])", r"<sup>\1</sup>", s)
+    s = re.sub(r"\^([a-zA-Z0-9'′⊤+-])", r"<sup>\1</sup>", s)
     return s
 
 
 def render_inline(text: str) -> str:
-    code_stash: list[str] = []
+    stash: list[str] = []
 
-    def save_code(m: re.Match[str]) -> str:
-        idx = len(code_stash)
-        inner = m.group(2).strip() if len(m.group(1)) > 1 else m.group(2)
-        code_stash.append(f"<code>{html.escape(inner)}</code>")
-        return f"\x00INLCODE{idx}\x00"
+    def save_frag(html_frag: str) -> str:
+        idx = len(stash)
+        stash.append(html_frag)
+        return f"\x00INL{idx}\x00"
 
-    s = re.sub(r"(`+)(.+?)\1", save_code, text)
+    # 1. 保护行内代码 `...`
+    s = re.sub(
+        r"(`+)(.+?)\1",
+        lambda m: save_frag(
+            f"<code>{html.escape(m.group(2).strip() if len(m.group(1)) > 1 else m.group(2))}</code>"
+        ),
+        text,
+    )
+
+    # 2. 保护并渲染行内数学公式 $...$
+    s = re.sub(
+        r"(?<!\$)\$(?!\$)([^\$\n]+?)(?<!\$)\$(?!\$)",
+        lambda m: save_frag(f'<span class="math-inline">{format_math_expr(m.group(1))}</span>'),
+        s,
+    )
+
     s = html.escape(s)
 
-    # 粗体、斜体、行内链接
+    # 3. 粗体、斜体、行内链接（站内 #/ 链接原地平滑跳转，外链新窗口打开）
     s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
     s = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", s)
     s = re.sub(
@@ -201,8 +343,8 @@ def render_inline(text: str) -> str:
         s,
     )
 
-    for idx, frag in enumerate(code_stash):
-        s = s.replace(f"\x00INLCODE{idx}\x00", frag)
+    for idx, frag in enumerate(stash):
+        s = s.replace(f"\x00INL{idx}\x00", frag)
     return s
 
 
@@ -255,15 +397,21 @@ def markdown_to_html(md_body: str) -> str:
 
         # 2) 独立数学公式块 $$ ... $$
         if stripped.startswith("$$"):
-            i += 1
-            math_lines: list[str] = []
-            while i < len(lines) and not lines[i].strip().startswith("$$"):
-                math_lines.append(lines[i].strip())
+            if stripped.endswith("$$") and len(stripped) > 4:
+                joined = stripped[2:-2].strip()
                 i += 1
-            i += 1
-            joined = " ".join(math_lines)
-            if "|" in joined:
-                formula_raw, caption_raw = joined.split("|", 1)
+            else:
+                i += 1
+                math_lines: list[str] = []
+                while i < len(lines) and not lines[i].strip().startswith("$$"):
+                    math_lines.append(lines[i].strip())
+                    i += 1
+                i += 1
+                joined = " ".join(math_lines)
+
+            cap_parts = re.split(r"\s+\|\|\s+|\s+\|\s+(?=(?:式|注|图|表|公式)\s*\d*)", joined, maxsplit=1)
+            if len(cap_parts) == 2:
+                formula_raw, caption_raw = cap_parts[0], cap_parts[1]
             else:
                 formula_raw, caption_raw = joined, ""
             caption_html = (
@@ -277,6 +425,12 @@ def markdown_to_html(md_body: str) -> str:
                 f"{caption_html}"
                 f"</div>"
             )
+            continue
+
+        # 2.5) 水平分割线 ---
+        if re.fullmatch(r"-{3,}|\*{3,}", stripped):
+            out.append("<hr />")
+            i += 1
             continue
 
         # 3) 多级标题 ## / ### / ####
@@ -297,7 +451,7 @@ def markdown_to_html(md_body: str) -> str:
             alt_txt, src_url, cap_txt = m_img.group(1), m_img.group(2), m_img.group(3) or m_img.group(1)
             out.append(
                 f"<figure>"
-                f'<img src="{html.escape(src_url)}" alt="{html.escape(alt_txt)}" loading="lazy" '
+                f'<img src="{html.escape(src_url)}" alt="{html.escape(alt_txt)}" loading="lazy" referrerpolicy="no-referrer" '
                 f'data-lightbox="{html.escape(src_url)}" data-caption="{html.escape(cap_txt)}" />'
                 f"<figcaption>{html.escape(cap_txt)}</figcaption>"
                 f"</figure>"
@@ -384,7 +538,7 @@ def markdown_to_html(md_body: str) -> str:
         while (
             i < len(lines)
             and lines[i].strip()
-            and not lines[i].strip().startswith(("```", "$$", "#", ">", "- ", "* ", "!["))
+            and not lines[i].strip().startswith(("```", "$$", "#", ">", "- ", "* ", "![", "|", "---"))
             and not re.match(r"^\d+\.\s+", lines[i].strip())
         ):
             para_lines.append(lines[i].strip())
