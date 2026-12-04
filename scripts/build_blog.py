@@ -154,6 +154,7 @@ MATH_SYMBOL_MAP = [
     (r"\Longleftrightarrow", "⟺"),
     (r"\Leftrightarrow", "⇔"),
     (r"\Longrightarrow", "⟹"),
+    (r"\implies", "⟹"),
     (r"\Rightarrow", "⇒"),
     (r"\Leftarrow", "⇐"),
     (r"\rightarrow", "→"),
@@ -161,11 +162,22 @@ MATH_SYMBOL_MAP = [
     (r"\mapsto", "↦"),
     (r"\iff", "⟺"),
     (r"\to", "→"),
+    (r"\nsubseteq", "⊈"),
     (r"\subseteq", "⊆"),
     (r"\supseteq", "⊇"),
     (r"\subsetneq", "⊊"),
     (r"\subset", "⊂"),
     (r"\supset", "⊃"),
+    (r"\setminus", "∖"),
+    (r"\oplus", "⊕"),
+    (r"\otimes", "⊗"),
+    (r"\lVert", "‖"),
+    (r"\rVert", "‖"),
+    (r"\cdots", "⋯"),
+    (r"\ldots", "…"),
+    (r"\dots", "…"),
+    (r"\prime", "′"),
+    (r"\middle|", " | "),
     (r"\bigcup", "⋃"),
     (r"\bigcap", "⋂"),
     (r"\bigvee", "⋁"),
@@ -239,6 +251,7 @@ MATH_SYMBOL_MAP = [
     (r"\mathbb{N}", "ℕ"),
     (r"\mathbb{Z}", "ℤ"),
     (r"\mathbb{K}", "𝕂"),
+    (r"\mathbb{S}", "𝕊"),
     (r"\mathbb{E}", "𝔼"),
     (r"\mathbb{P}", "ℙ"),
     (r"\mathcal{P}", "𝒫"),
@@ -259,46 +272,53 @@ MATH_SYMBOL_MAP = [
     (r"\quad", " &nbsp; "),
     (r"\,", " "),
     (r"\;", " "),
-    (r"\log", "log"),
-    (r"\exp", "exp"),
-    (r"\max", "max"),
-    (r"\min", "min"),
-    (r"\arg", "arg"),
-    (r"\sin", "sin"),
-    (r"\cos", "cos"),
-    (r"\tanh", "tanh"),
+    (r"\ell", "ℓ"),
+    (r"\log", '<span class="math-rm">log</span>'),
+    (r"\exp", '<span class="math-rm">exp</span>'),
+    (r"\max", '<span class="math-rm">max</span>'),
+    (r"\min", '<span class="math-rm">min</span>'),
+    (r"\arg", '<span class="math-rm">arg </span>'),
+    (r"\sin", '<span class="math-rm">sin</span>'),
+    (r"\cos", '<span class="math-rm">cos</span>'),
+    (r"\tanh", '<span class="math-rm">tanh</span>'),
 ]
 
 
 def format_math_expr(expr: str) -> str:
     s = html.escape(expr.strip())
-    s = s.replace(r"\left", "").replace(r"\right", "")
-    # 处理 \text{}, \mathrm{}, \operatorname{}
-    s = re.sub(
-        r"\\(?:text|mathrm|operatorname|mathbf)\{([^{}]*)\}",
-        r'<span class="math-rm">\1</span>',
-        s,
-    )
-    # 处理上下划线与帽子（粗糙集上下近似与预测值）
-    s = re.sub(r"\\overline\{([^{}]+)\}", r'<span class="math-overline">\1</span>', s)
-    s = re.sub(r"\\underline\{([^{}]+)\}", r'<span class="math-underline">\1</span>', s)
-    s = re.sub(r"\\hat\{([^{}]+)\}", r"\1&#770;", s)
-    s = re.sub(r"\\tilde\{([^{}]+)\}", r"\1&#771;", s)
-    # 处理根号与分式（支持两层嵌套花括号）
-    s = re.sub(r"\\sqrt\{([^{}]+)\}", r"&radic;(\1)", s)
-    for _ in range(2):
+    s = re.sub(r"\\(?:left|right)(?![a-zA-Z])", "", s)
+
+    # 先转换符号（对字母结尾的 LaTeX 命令强制要求词边界，彻底杜绝 \to 误伤 \top、\in 误伤 \infty）
+    for k, v in MATH_SYMBOL_MAP:
+        if k[-1].isalpha():
+            s = re.sub(re.escape(k) + r"(?![a-zA-Z])", lambda _, rep=v: rep, s)
+        else:
+            s = s.replace(k, v)
+
+    # 由内向外迭代解析带花括号的结构（支持任意多层嵌套，如 \frac{|D_{\text{left}}|}{|D|} 或 \underline{\sum_{i=1}^m R_i}）
+    for _ in range(6):
+        prev = s
         s = re.sub(
-            r"\\frac\{([^{}]+)\}\{([^{}]+)\}",
+            r"\\(?:text|mathrm|operatorname|mathbf)\{([^{}]*)\}",
+            r'<span class="math-rm">\1</span>',
+            s,
+        )
+        s = re.sub(r"\\overline\{([^{}]*)\}", r'<span class="math-overline">\1</span>', s)
+        s = re.sub(r"\\underline\{([^{}]*)\}", r'<span class="math-underline">\1</span>', s)
+        s = re.sub(r"\\hat\{([^{}]*)\}", r"\1&#770;", s)
+        s = re.sub(r"\\tilde\{([^{}]*)\}", r"\1&#771;", s)
+        s = re.sub(r"\\sqrt\{([^{}]*)\}", r"&radic;(\1)", s)
+        s = re.sub(r"_\{([^{}]*)\}", r"<sub>\1</sub>", s)
+        s = re.sub(r"\^\{([^{}]*)\}", r"<sup>\1</sup>", s)
+        s = re.sub(
+            r"\\frac\{([^{}]*)\}\{([^{}]*)\}",
             r'<span class="math-frac"><span class="math-num">\1</span><span class="math-den">\2</span></span>',
             s,
         )
-    for k, v in MATH_SYMBOL_MAP:
-        s = s.replace(k, v)
-    s = s.replace(r"\sqrt", "&radic;")
-    # 上下标转换
-    for _ in range(2):
-        s = re.sub(r"_\{([^{}]+)\}", r"<sub>\1</sub>", s)
-        s = re.sub(r"\^\{([^{}]+)\}", r"<sup>\1</sup>", s)
+        if s == prev:
+            break
+
+    s = re.sub(r"\\sqrt(?![a-zA-Z])", "&radic;", s)
     s = re.sub(r"_([a-zA-Z0-9])", r"<sub>\1</sub>", s)
     s = re.sub(r"\^([a-zA-Z0-9'′⊤+-])", r"<sup>\1</sup>", s)
     return s
@@ -506,7 +526,7 @@ def markdown_to_html(md_body: str) -> str:
                 rest_text = " ".join(quote_lines[1:]).strip()
                 out.append(
                     f'<blockquote class="callout-box callout-{kind.lower()}">'
-                    f'<p><strong>{html.escape(badge_title)}</strong></p>'
+                    f'<p><strong>{render_inline(badge_title)}</strong></p>'
                     f"<p>{render_inline(rest_text)}</p>"
                     f"</blockquote>"
                 )

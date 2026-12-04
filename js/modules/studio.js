@@ -72,78 +72,129 @@ function escapeHtml(str = "") {
     .replace(/"/g, "&quot;");
 }
 
+const STUDIO_MATH_MAP = [
+  ["\\Longleftrightarrow", "⟺"],
+  ["\\Leftrightarrow", "⇔"],
+  ["\\Longrightarrow", "⟹"],
+  ["\\implies", "⟹"],
+  ["\\Rightarrow", "⇒"],
+  ["\\rightarrow", "→"],
+  ["\\mapsto", "↦"],
+  ["\\iff", "⟺"],
+  ["\\to", "→"],
+  ["\\nsubseteq", "⊈"],
+  ["\\subseteq", "⊆"],
+  ["\\supseteq", "⊇"],
+  ["\\subset", "⊂"],
+  ["\\bigcup", "⋃"],
+  ["\\bigcap", "⋂"],
+  ["\\bigvee", "⋁"],
+  ["\\bigwedge", "⋀"],
+  ["\\cup", "∪"],
+  ["\\cap", "∩"],
+  ["\\notin", "∉"],
+  ["\\in", "∈"],
+  ["\\forall", "∀"],
+  ["\\exists", "∃"],
+  ["\\emptyset", "∅"],
+  ["\\preceq", "≼"],
+  ["\\succeq", "≽"],
+  ["\\prec", "≺"],
+  ["\\succ", "≻"],
+  ["\\leq", "≤"],
+  ["\\geq", "≥"],
+  ["\\le", "≤"],
+  ["\\ge", "≥"],
+  ["\\neq", "≠"],
+  ["\\ne", "≠"],
+  ["\\approx", "≈"],
+  ["\\equiv", "≡"],
+  ["\\vee", "∨"],
+  ["\\wedge", "∧"],
+  ["\\oplus", "⊕"],
+  ["\\setminus", "∖"],
+  ["\\lVert", "‖"],
+  ["\\rVert", "‖"],
+  ["\\cdots", "⋯"],
+  ["\\ldots", "…"],
+  ["\\dots", "…"],
+  ["\\prime", "′"],
+  ["\\times", "×"],
+  ["\\cdot", "·"],
+  ["\\pm", "±"],
+  ["\\partial", "∂"],
+  ["\\nabla", "∇"],
+  ["\\infty", "∞"],
+  ["\\top", "⊤"],
+  ["\\langle", "⟨"],
+  ["\\rangle", "⟩"],
+  ["\\sum", "∑"],
+  ["\\prod", "∏"],
+  ["\\Sigma", "Σ"],
+  ["\\alpha", "α"],
+  ["\\beta", "β"],
+  ["\\gamma", "γ"],
+  ["\\varepsilon", "ε"],
+  ["\\epsilon", "ε"],
+  ["\\theta", "θ"],
+  ["\\lambda", "λ"],
+  ["\\mu", "μ"],
+  ["\\sigma", "σ"],
+  ["\\mathbb{R}", "ℝ"],
+  ["\\mathbb{N}", "ℕ"],
+  ["\\mathbb{K}", "𝕂"],
+  ["\\mathbb{S}", "𝕊"],
+  ["\\mathbb{P}", "ℙ"],
+  ["\\mathcal{P}", "𝒫"],
+  ["\\mathcal{L}", "ℒ"],
+  ["\\mathcal{B}", "ℬ"],
+  ["\\mathcal{N}", "𝒩"],
+  ["\\middle|", " | "],
+  ["\\mid", " | "],
+  ["\\qquad", " &nbsp;&nbsp;&nbsp; "],
+  ["\\quad", " &nbsp; "],
+  ["\\;", " "],
+  ["\\,", " "],
+  ["\\ell", "ℓ"],
+  ["\\log", '<span class="math-rm">log</span>'],
+  ["\\exp", '<span class="math-rm">exp</span>'],
+  ["\\max", '<span class="math-rm">max</span>'],
+  ["\\min", '<span class="math-rm">min</span>'],
+  ["\\arg", '<span class="math-rm">arg </span>'],
+  ["\\tanh", '<span class="math-rm">tanh</span>'],
+  ["\\{", "{"],
+  ["\\}", "}"],
+  ["\\|", "‖"]
+];
+
 function formatMathInline(expr) {
-  let s = escapeHtml(expr.trim())
-    .replace(/\\left/g, "")
-    .replace(/\\right/g, "")
-    .replace(/\\(?:text|mathrm|operatorname|mathbf)\{([^{}]*)\}/g, '<span class="math-rm">$1</span>')
-    .replace(/\\overline\{([^{}]+)\}/g, '<span class="math-overline">$1</span>')
-    .replace(/\\underline\{([^{}]+)\}/g, '<span class="math-underline">$1</span>')
-    .replace(/\\hat\{([^{}]+)\}/g, "$1&#770;")
-    .replace(/\\sqrt\{([^{}]+)\}/g, "&radic;($1)");
-  for (let pass = 0; pass < 2; pass++) {
-    s = s.replace(
-      /\\frac\{([^{}]+)\}\{([^{}]+)\}/g,
-      '<span class="math-frac"><span class="math-num">$1</span><span class="math-den">$2</span></span>'
-    );
+  let s = escapeHtml(expr.trim()).replace(/\\(?:left|right)(?![a-zA-Z])/g, "");
+  for (const [k, v] of STUDIO_MATH_MAP) {
+    if (/[a-zA-Z]$/.test(k)) {
+      const escaped = k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      s = s.replace(new RegExp(`${escaped}(?![a-zA-Z])`, "g"), v);
+    } else {
+      s = s.split(k).join(v);
+    }
   }
-  s = s
-    .replace(/\\Longleftrightarrow|\\iff/g, "⟺")
-    .replace(/\\Leftrightarrow/g, "⇔")
-    .replace(/\\Rightarrow/g, "⇒")
-    .replace(/\\rightarrow|\\to/g, "→")
-    .replace(/\\mapsto/g, "↦")
-    .replace(/\\subseteq/g, "⊆")
-    .replace(/\\supseteq/g, "⊇")
-    .replace(/\\subset/g, "⊂")
-    .replace(/\\bigcup/g, "⋃")
-    .replace(/\\bigcap/g, "⋂")
-    .replace(/\\cup/g, "∪")
-    .replace(/\\cap/g, "∩")
-    .replace(/\\notin/g, "∉")
-    .replace(/\\in/g, "∈")
-    .replace(/\\forall/g, "∀")
-    .replace(/\\exists/g, "∃")
-    .replace(/\\emptyset/g, "∅")
-    .replace(/\\preceq/g, "≼")
-    .replace(/\\succeq/g, "≽")
-    .replace(/\\leq|\\le/g, "≤")
-    .replace(/\\geq|\\ge/g, "≥")
-    .replace(/\\neq|\\ne/g, "≠")
-    .replace(/\\approx/g, "≈")
-    .replace(/\\equiv/g, "≡")
-    .replace(/\\vee/g, "∨")
-    .replace(/\\wedge/g, "∧")
-    .replace(/\\times/g, "×")
-    .replace(/\\cdot/g, "·")
-    .replace(/\\partial/g, "∂")
-    .replace(/\\nabla/g, "∇")
-    .replace(/\\top/g, "⊤")
-    .replace(/\\sum/g, "∑")
-    .replace(/\\prod/g, "∏")
-    .replace(/\\Sigma/g, "Σ")
-    .replace(/\\alpha/g, "α")
-    .replace(/\\beta/g, "β")
-    .replace(/\\gamma/g, "γ")
-    .replace(/\\theta/g, "θ")
-    .replace(/\\lambda/g, "λ")
-    .replace(/\\mu/g, "μ")
-    .replace(/\\sigma/g, "σ")
-    .replace(/\\mathbb\{R\}/g, "ℝ")
-    .replace(/\\mathbb\{K\}/g, "𝕂")
-    .replace(/\\mathcal\{P\}/g, "𝒫")
-    .replace(/\\mathcal\{L\}/g, "ℒ")
-    .replace(/\\mathcal\{B\}/g, "ℬ")
-    .replace(/\\mid/g, " | ")
-    .replace(/\\\{/g, "{")
-    .replace(/\\\}/g, "}")
-    .replace(/\\sqrt/g, "&radic;");
-  for (let pass = 0; pass < 2; pass++) {
+  for (let pass = 0; pass < 6; pass++) {
+    const prev = s;
     s = s
-      .replace(/_\{([^{}]+)\}/g, "<sub>$1</sub>")
-      .replace(/\^\{([^{}]+)\}/g, "<sup>$1</sup>");
+      .replace(/\\(?:text|mathrm|operatorname|mathbf)\{([^{}]*)\}/g, '<span class="math-rm">$1</span>')
+      .replace(/\\overline\{([^{}]*)\}/g, '<span class="math-overline">$1</span>')
+      .replace(/\\underline\{([^{}]*)\}/g, '<span class="math-underline">$1</span>')
+      .replace(/\\hat\{([^{}]*)\}/g, "$1&#770;")
+      .replace(/\\sqrt\{([^{}]*)\}/g, "&radic;($1)")
+      .replace(/_\{([^{}]*)\}/g, "<sub>$1</sub>")
+      .replace(/\^\{([^{}]*)\}/g, "<sup>$1</sup>")
+      .replace(
+        /\\frac\{([^{}]*)\}\{([^{}]*)\}/g,
+        '<span class="math-frac"><span class="math-num">$1</span><span class="math-den">$2</span></span>'
+      );
+    if (s === prev) break;
   }
   return s
+    .replace(/\\sqrt(?![a-zA-Z])/g, "&radic;")
     .replace(/_([a-zA-Z0-9])/g, "<sub>$1</sub>")
     .replace(/\^([a-zA-Z0-9'′⊤+-])/g, "<sup>$1</sup>");
 }
