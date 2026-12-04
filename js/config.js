@@ -6,12 +6,12 @@
  */
 
 export const SITE_CONFIG = {
-  // 1. 站点基础品牌（支持一键全局替换）
+  // 1. 站点基础品牌（支持一键全局替换；备选雅称如「晴空忆宸」「拾光忆宸」亦可在此一键修改）
   brand: {
-    title: "晴空手记",
-    enTitle: "Qingkong Notes",
-    kicker: "CLEAR SKY · CODE & DAILY NOTES",
-    intro: "写给未来的自己：把每一次排错、读书与抬头看云的瞬间留存下来。",
+    title: "忆宸手记",
+    enTitle: "Yichen Notes",
+    kicker: "CLEAR SKY · YICHEN'S NOTES",
+    intro: "晴空之下，拾起代码、学习与生活里的微光与星辰。",
     // 打字机副标题（首次完成后停留，避免持续闪烁干扰）
     typewriterSubtitle: "记录代码、学习与生活里的微小发现。",
     heroBannerImage: "./assets/images/hero-coastal-sky.jpg",
@@ -20,7 +20,7 @@ export const SITE_CONFIG = {
     subpageBannerImage: "./assets/images/cover-coastal-train.jpg",
     logo: "./assets/favicon.svg",
     sinceYear: 2024,
-    icpOrNote: "忆宸 (03jsc) 的个人手记 · 基于 GitHub Pages 构建"
+    icpOrNote: "忆宸手记 · By 忆宸 (03jsc) · 基于 GitHub Pages 构建"
   },
 
   // 2. 站主个人名片（右侧栏与关于页共用）
@@ -31,18 +31,18 @@ export const SITE_CONFIG = {
     role: "技术实践 · 学习笔记 · 二次元与日常记录",
     // 默认使用你的 GitHub 头像本地备份（加载更快且防断链）；如需改回原创手绘插画头像可改为 "./assets/images/avatar.jpg"
     avatar: "./assets/images/github-avatar.jpg",
-    location: "GitHub · 03jsc",
+    location: "GitHub · 03jsc ｜ Bilibili · 29051294",
     email: "03jsc@users.noreply.github.com",
-    // 哔哩哔哩配置：支持唤起本地已登录的哔哩哔哩 App（bilibili:// 协议）；填入数字 uid 后外部访客可直达你的 B 站空间
+    // 哔哩哔哩配置：已绑定 UID 29051294，支持唤起本地哔哩哔哩 App 并直达个人空间
     bilibili: {
-      uid: "", // 可在哔哩哔哩 App「我的 -> 空间 -> 右上角分享/UID」查看数字 UID 填入此处，例如 "12345678"
-      appUrl: "bilibili://user_center",
-      webUrl: "https://space.bilibili.com"
+      uid: "29051294",
+      appUrl: "bilibili://space/29051294",
+      webUrl: "https://space.bilibili.com/29051294"
     },
     bio: "你好，我是忆宸（03jsc）。在这里记录代码实践、课程与读书笔记，也留存二次元与生活里的温柔瞬间。",
     announcement: {
-      title: "晴空小黑板",
-      content: "欢迎来到忆宸（@03jsc）的「晴空手记」！日常通过 Markdown 记录技术折腾、学习推导与生活碎片，欢迎去 GitHub 或哔哩哔哩找我玩。",
+      title: "忆宸小黑板",
+      content: "欢迎来到「忆宸手记」！日常通过 Markdown 记录技术折腾、学习推导与生活碎片，欢迎来 GitHub (@03jsc) 或哔哩哔哩 (UID: 29051294) 找我玩。",
       updatedAt: "2026-12-04 更新"
     },
     socials: [
@@ -54,10 +54,10 @@ export const SITE_CONFIG = {
       },
       {
         id: "bilibili",
-        label: "哔哩哔哩（唤起已登录 App / 个人空间）",
-        url: "https://space.bilibili.com",
+        label: "哔哩哔哩 · 忆宸 (UID: 29051294)",
+        url: "https://space.bilibili.com/29051294",
         action: "open-bilibili",
-        external: false
+        external: true
       },
       {
         id: "rss",

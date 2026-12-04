@@ -658,7 +658,7 @@ class QingkongBlogApp {
             </a>
           </div>
           <a href="#/about" class="profile-btn-primary">
-            认识站主 · 关于晴空手记
+            认识站主 · 关于${escapeHtml(SITE_CONFIG.brand.title)}
           </a>
           <div class="profile-social-row">
             ${this.renderSocialButtonsHtml("profile-social-icon")}
@@ -1646,7 +1646,7 @@ class QingkongBlogApp {
                         : ""
                     }
                     <div class="moment-footer">
-                      <span>来自 晴空手记 · 日常速记</span>
+                      <span>来自 ${escapeHtml(SITE_CONFIG.brand.title)} · 日常速记</span>
                       <button
                         type="button"
                         class="moment-like-btn ${isLiked ? "is-liked" : ""}"
@@ -1988,11 +1988,11 @@ class QingkongBlogApp {
       </div>
     `;
 
-    document
-      .getElementById("copy-my-friend-info")
-      ?.addEventListener("click", () => {
-        this.copyText(infoSnippet, "已复制「晴空手记」友链四要素信息");
-      });
+      document
+        .getElementById("copy-my-friend-info")
+        ?.addEventListener("click", () => {
+          this.copyText(infoSnippet, `已复制「${SITE_CONFIG.brand.title}」友链四要素信息`);
+        });
   }
 
   /* ------------------------------ 7. 关于站主视图 (About) ------------------------------ */
@@ -2110,7 +2110,7 @@ class QingkongBlogApp {
               ${ICONS.github} 访问 GitHub · 03jsc (忆宸)
             </a>
             <button type="button" class="btn-outline-sky" data-social-action="open-bilibili">
-              ${ICONS.bilibili} 哔哩哔哩（唤起已登录 App / 个人空间）
+              ${ICONS.bilibili} 访问哔哩哔哩 · 忆宸 (UID: ${escapeHtml(SITE_CONFIG.author.bilibili?.uid || "29051294")})
             </button>
             <button type="button" class="btn-outline-sky" data-social-action="copy-email">
               ${ICONS.email} 复制邮箱：${escapeHtml(SITE_CONFIG.author.email)}

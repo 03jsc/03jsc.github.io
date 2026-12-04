@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * 晴空手记 — 本地可视化 Markdown 写作工作台 (studio.js)
+ * 忆宸手记 — 本地可视化 Markdown 写作工作台 (studio.js)
  * 特性：
  * 1. 分栏所见即所得：左侧编辑元信息与 Markdown，右侧 1:1 实时渲染正文排版（代码、公式、表格、提示框）；
  * 2. 自动草稿保护：输入内容实时持久化至 localStorage，刷新不丢失；
@@ -24,7 +24,7 @@ const BUILTIN_COVERS = [
 function getDefaultDraft() {
   const today = new Date().toISOString().slice(0, 10);
   return {
-    title: "周末折腾小记：在晴空手记里写下第一篇新笔记",
+    title: "周末折腾小记：在忆宸手记里写下第一篇新笔记",
     slug: "weekend-coding-and-sky-note",
     category: "技术实践",
     tags: "前端实践, 学习记录, 随笔",
@@ -341,7 +341,7 @@ export function mountStudioView(containerEl, { showToast, copyText }) {
             <span class="section-badge" id="studio-conn-badge">检测本地创作引擎…</span>
             <span id="studio-editing-label" style="font-size:0.8rem; color:var(--color-primary); font-weight:600;"></span>
           </div>
-          <h2 style="margin:6px 0 4px; font-size:1.26rem; color:var(--text-heading);">✍️ 晴空写作台（Markdown 实时创作与管理）</h2>
+          <h2 style="margin:6px 0 4px; font-size:1.26rem; color:var(--text-heading);">✍️ 忆宸写作台（Markdown 实时创作与管理）</h2>
           <div id="studio-post-picker-row" style="display:none; margin-top:8px; flex-wrap:wrap; gap:8px; align-items:center;">
             <select id="studio-existing-select" style="padding:5px 10px; border-radius:8px; border:1px solid var(--border-strong); background:var(--bg-card-subtle); font-size:0.84rem; max-width:360px;">
               <option value="">📂 选择一篇已有文章读取修改…</option>
@@ -442,7 +442,7 @@ export function mountStudioView(containerEl, { showToast, copyText }) {
           <!-- 快捷语法插入条 -->
           <div class="studio-snippet-bar" aria-label="快捷 Markdown 语法插入">
             <button type="button" class="tag-chip" data-insert-md="\n## 新章节标题 {#sec-id}\n\n">＋ H2 章节</button>
-            <button type="button" class="tag-chip" data-insert-md="\n\`\`\`javascript example.js\nconsole.log('Hello 晴空手记');\n\`\`\`\n">＋ 代码块</button>
+            <button type="button" class="tag-chip" data-insert-md="\n\`\`\`javascript example.js\nconsole.log('Hello 忆宸手记');\n\`\`\`\n">＋ 代码块</button>
             <button type="button" class="tag-chip" data-insert-md="\n$$\nE = mc^2\n| 式 1：公式说明文字\n$$\n">＋ 数学公式</button>
             <button type="button" class="tag-chip" data-insert-md="\n> [!TIP]\n> 在这里写下关键实践提示或总结。\n">＋ TIP 提示框</button>
             <button type="button" class="tag-chip" data-insert-md="\n| 列一 | 列二 | 说明 |\n| :--- | :--- | :--- |\n| 示例 | 数据 | 支持容器横向滚动 |\n">＋ 表格</button>

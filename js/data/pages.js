@@ -121,15 +121,15 @@ export const LIFE_DATA = {
 export const FRIENDS_DATA = {
   notice: "以下友链卡片为演示示例数据，展示统一尺寸头像卡片、双行简介截断与互访体验。部署后可在 js/data/pages.js 中直接维护真实友人列表。",
   mySiteInfo: {
-    name: "晴空手记 · 忆宸",
+    name: "忆宸手记",
     url: "https://03jsc.github.io/",
     avatar: "https://avatars.githubusercontent.com/u/141252209?v=4",
-    desc: "记录代码、学习与生活里的微小发现。"
+    desc: "晴空之下，拾起代码、学习与生活里的微光与星辰。"
   },
   requirements: [
     "站点支持 HTTPS 安全访问，页面干净无侵入式弹窗广告。",
     "以个人原创的技术实践、读书笔记或生活随笔为主，持续更新满 5 篇以上。",
-    "申请前烦请先在贵站添加「晴空手记」友链，随后可通过 GitHub Issue 或邮件发送站点四要素。"
+    "申请前烦请先在贵站添加「忆宸手记」友链，随后可通过 GitHub Issue 或邮件发送站点四要素。"
   ],
   list: [
     {
@@ -186,7 +186,7 @@ export const FRIENDS_DATA = {
 // 关于页数据：自然具体的个人介绍、技能栈、学习方向与代表项目
 export const ABOUT_DATA = {
   storyParagraphs: [
-    "你好，我是忆宸（GitHub @03jsc）。欢迎来到「晴空手记」——这是我在互联网上为自己保留的一间朝南靠窗的小书房。",
+    "你好，我是忆宸（GitHub @03jsc ｜ B站 UID: 29051294）。欢迎来到「忆宸手记」——这是我在互联网上为自己保留的一间朝南靠窗的小书房。",
     "起初建站只是为了把平时折腾代码、课程实验、读书推导时的思考沉淀下来，避免零散记在备忘录里的经验慢慢遗忘。写着写着发现，除了技术本身，追过的番剧、周末拍到的晴空云层与日常里的微小感悟，同样值得被认真收藏。",
     "因此这个博客保持了「晴空蓝 + 雾白实色卡片」的清透面貌，同时融入了我喜欢的二次元氛围：技术与学习笔记力求清晰可复现，生活模块则忠于当下的热爱与心情。"
   ],
@@ -218,8 +218,8 @@ export const ABOUT_DATA = {
   ],
   projects: [
     {
-      name: "Qingkong Notes（晴空手记主题）",
-      role: "独立设计与前端实现",
+      name: "Yichen Notes（忆宸手记博客主题）",
+      role: "独立定制与前端工程",
       tech: ["ES Modules", "CSS Tokens", "Web Audio", "GitHub Pages"],
       desc: "即本站源码：零构建依赖、支持昼夜对比度自适应、目录联动、全文检索与可收起风铃轻音乐的中文个人博客。",
       linkText: "查看架构文章",

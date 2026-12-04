@@ -21,7 +21,7 @@ summary: 两年没更新博客，回来发现 Node 版本不兼容、几十个�
 ```javascript js/config.js
 export const SITE_CONFIG = {
   brand: {
-    title: "晴空手记",
+    title: "忆宸手记",
     typewriterSubtitle: "记录代码、学习与生活里的微小发现。",
     heroBannerImage: "./assets/images/hero-coastal-sky.jpg"
   },

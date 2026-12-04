@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
-    <title>晴空手记 · 忆宸</title>
+    <title>忆宸手记</title>
     <link>https://03jsc.github.io/</link>
-    <description>记录代码、学习与生活里的微小发现。</description>
+    <description>晴空之下，拾起代码、学习与生活里的微光与星辰。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Fri, 04 Dec 2026 13:33:13 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 14:01:44 GMT</lastBuildDate>
     <item>
       <title>给静态博客装上轻量写作引擎：用百行脚本串联 Markdown、公式排版与 RSS 订阅</title>
       <link>https://03jsc.github.io/#/post/markdown-workflow-and-rss</link>
@@ -20,7 +20,7 @@
       <guid>https://03jsc.github.io/#/post/css-typography-and-longform-reading</guid>
       <category>技术实践</category>
       <pubDate>2026-12-01T08:00:00+08:00</pubDate>
-      <description><![CDATA[很多个人博客在搭建初期容易陷入特效堆砌，却忽略了写作者和读者停留最久的地方其实是正文容器。本文复盘晴空手记在字号、行高、毛玻璃边界与昼夜对比度上的具体取舍。]]></description>
+      <description><![CDATA[很多个人博客在搭建初期容易陷入特效堆砌，却忽略了写作者和读者停留最久的地方其实是正文容器。本文复盘忆宸手记在字号、行高、毛玻璃边界与昼夜对比度上的具体取舍。]]></description>
     </item>
     <item>
       <title>不捆绑重型构建链：用原生 ES Modules 与集中配置搭建可维护静态博客</title>

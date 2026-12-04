@@ -31,8 +31,8 @@ OUTPUT_RSS_XML = ROOT_DIR / "feed.xml"
 OUTPUT_SITEMAP_XML = ROOT_DIR / "sitemap.xml"
 
 SITE_BASE_URL = "https://03jsc.github.io"
-SITE_TITLE = "晴空手记 · 忆宸"
-SITE_DESC = "记录代码、学习与生活里的微小发现。"
+SITE_TITLE = "忆宸手记"
+SITE_DESC = "晴空之下，拾起代码、学习与生活里的微光与星辰。"
 
 
 # ------------------------------ 1. Frontmatter 解析 ------------------------------

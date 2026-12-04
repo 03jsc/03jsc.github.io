@@ -2,7 +2,7 @@
 chcp 65001 >nul
 cd /d "%~dp0"
 echo ========================================================
-echo   晴空手记 · 一键编译并同步推送至 GitHub (03jsc.github.io)
+echo   忆宸手记 · 一键编译并同步推送至 GitHub (03jsc.github.io)
 echo ========================================================
 
 python scripts/build_blog.py
