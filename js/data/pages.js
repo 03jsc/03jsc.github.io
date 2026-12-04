@@ -178,15 +178,30 @@ export const ABOUT_DATA = {
   "skillGroups": [
     {
       "title": "前端与界面工程",
-      "items": ["HTML5 语义化与 WCAG 无障碍体验", "现代 CSS（Grid / Tokens / 响应式排版）", "TypeScript / 原生 ES Modules / React / Astro", "Web 渲染性能优化与克制微交互"]
+      "items": [
+        "HTML5 语义化与 WCAG 无障碍体验",
+        "现代 CSS（Grid / Tokens / 响应式排版）",
+        "TypeScript / 原生 ES Modules / React / Astro",
+        "Web 渲染性能优化与克制微交互"
+      ]
     },
     {
       "title": "系统工具与工程化",
-      "items": ["Rust 命令行工具与文本处理", "Node.js 构建脚本与静态站点生成", "Git 工作流与 GitHub Actions 自动化", "Linux 基础运维与容器化部署"]
+      "items": [
+        "Rust 命令行工具与文本处理",
+        "Node.js 构建脚本与静态站点生成",
+        "Git 工作流与 GitHub Actions 自动化",
+        "Linux 基础运维与容器化部署"
+      ]
     },
     {
       "title": "长期关注与爱好",
-      "items": ["机器学习基础数学推导与可视化", "技术文档信息架构与中文排版美学", "35mm 定焦街拍与海岸线慢车旅行", "手冲浅烘咖啡与方格笔记本手账"]
+      "items": [
+        "机器学习基础数学推导与可视化",
+        "技术文档信息架构与中文排版美学",
+        "35mm 定焦街拍与海岸线慢车旅行",
+        "手冲浅烘咖啡与方格笔记本手账"
+      ]
     }
   ],
   "learningFocus": [
@@ -205,7 +220,12 @@ export const ABOUT_DATA = {
     {
       "name": "Yichen Notes（忆宸手记博客主题）",
       "role": "独立定制与前端工程",
-      "tech": ["ES Modules", "CSS Tokens", "Web Audio", "GitHub Pages"],
+      "tech": [
+        "ES Modules",
+        "CSS Tokens",
+        "Web Audio",
+        "GitHub Pages"
+      ],
       "desc": "即本站源码：零构建依赖、支持昼夜对比度自适应、目录联动、全文检索与可收起频谱音乐盒的中文个人博客。",
       "linkText": "查看架构文章",
       "url": "#/post/zero-build-es-modules-blog-architecture"
@@ -213,7 +233,11 @@ export const ABOUT_DATA = {
     {
       "name": "note-doctor CLI",
       "role": "个人开源小工具",
-      "tech": ["Rust", "Rayon", "Markdown AST"],
+      "tech": [
+        "Rust",
+        "Rayon",
+        "Markdown AST"
+      ],
       "desc": "毫秒级扫描本地数百篇 Markdown 笔记中的失效双链、断链配图与超标大图体积，适合接入博客发布前检查。",
       "linkText": "阅读开发实录",
       "url": "#/post/cli-note-sync-tool-with-rust"
@@ -221,7 +245,11 @@ export const ABOUT_DATA = {
     {
       "name": "Attention Visualizer Notebook",
       "role": "学习笔记配套实验",
-      "tech": ["Python", "PyTorch", "Math Notes"],
+      "tech": [
+        "Python",
+        "PyTorch",
+        "Math Notes"
+      ],
       "desc": "将 Transformer 缩放点积注意力的方差变化、Softmax 饱和现象与梯度衰减做成直观可交互的实验脚本。",
       "linkText": "查看推导手记",
       "url": "#/post/attention-mechanism-dimension-walkthrough"
