@@ -137,18 +137,14 @@ class QingkongBlogApp {
     localStorage.setItem(THEME_KEY, next);
     this.syncThemeToggleUI();
 
-    // 同步更新首页首屏昼夜插画（浅色海岸/窗景插画 <-> 深色薄暮街角书店）
-    const heroImg = document.querySelector("[data-hero-bg]");
-    if (heroImg) {
-      const useAlt = localStorage.getItem(HERO_ALT_SCENE_KEY) === "true";
-      const dayImg =
-        useAlt && SITE_CONFIG.brand.heroBannerAltImage
-          ? SITE_CONFIG.brand.heroBannerAltImage
-          : SITE_CONFIG.brand.heroBannerImage;
-      heroImg.src =
-        next === "dark" && SITE_CONFIG.brand.heroBannerDarkImage
-          ? SITE_CONFIG.brand.heroBannerDarkImage
-          : dayImg;
+    // InternalBeyond 风格：切换昼夜时背景双层平滑交叉溶解，首屏文字轻柔重写过渡
+    const heroContent = document.querySelector(".hero-content");
+    if (
+      heroContent &&
+      document.documentElement.dataset.reducedMotion !== "true"
+    ) {
+      heroContent.classList.add("is-theme-rewriting");
+      setTimeout(() => heroContent.classList.remove("is-theme-rewriting"), 280);
     }
 
     // 若已挂载 Giscus 评论 iframe，同步通知其切换昼夜主题
@@ -669,10 +665,10 @@ class QingkongBlogApp {
           </div>
         </section>
 
-        <!-- 2. 简短公告 -->
+        <!-- 2. 简短公告（带 Mibbp 经典小铃铛轻晃动效） -->
         <section class="side-card reveal-item">
           <h3 class="widget-title">
-            ${ICONS.bell}
+            <span class="bell-ring-anim">${ICONS.bell}</span>
             <span>${escapeHtml(SITE_CONFIG.author.announcement.title)}</span>
           </h3>
           <p class="notice-text">${escapeHtml(SITE_CONFIG.author.announcement.content)}</p>
@@ -728,6 +724,32 @@ class QingkongBlogApp {
               .join("")}
           </ul>
         </section>
+
+        <!-- 5. Mibbp 同款「站点资讯」统计卡（纯本地实时统计，零外部脚本阻塞） -->
+        <section class="side-card side-widget-secondary-mobile reveal-item">
+          <h3 class="widget-title">
+            ${ICONS.sparkle}
+            <span>站点资讯</span>
+          </h3>
+          <div class="webinfo-list">
+            <div class="webinfo-row">
+              <span>文章数目 :</span>
+              <span class="webinfo-val">${POSTS_DATA.length} 篇</span>
+            </div>
+            <div class="webinfo-row">
+              <span>已运行时间 :</span>
+              <span class="webinfo-val">${Math.max(1, Math.floor((Date.now() - new Date(`${SITE_CONFIG.brand.sinceYear}-01-01`).getTime()) / 86400000))} 天</span>
+            </div>
+            <div class="webinfo-row">
+              <span>本站总字数 :</span>
+              <span class="webinfo-val">${(POSTS_DATA.reduce((s, p) => s + (parseInt(String(p.wordCount).replace(/,/g, ""), 10) || 0), 0) / 1000).toFixed(1)}k</span>
+            </div>
+            <div class="webinfo-row">
+              <span>最后更新 :</span>
+              <span class="webinfo-val">${recentPosts[0]?.updated || "近期"}</span>
+            </div>
+          </div>
+        </section>
       </aside>
     `;
   }
@@ -754,16 +776,13 @@ class QingkongBlogApp {
   /* ------------------------------ 1. 首页视图 (Home) ------------------------------ */
 
   renderHomeView() {
-    const isDark = document.documentElement.dataset.theme === "dark";
     const useAltScene = localStorage.getItem(HERO_ALT_SCENE_KEY) === "true";
     const dayHeroImg =
       useAltScene && SITE_CONFIG.brand.heroBannerAltImage
         ? SITE_CONFIG.brand.heroBannerAltImage
         : SITE_CONFIG.brand.heroBannerImage;
-    const heroImg =
-      isDark && SITE_CONFIG.brand.heroBannerDarkImage
-        ? SITE_CONFIG.brand.heroBannerDarkImage
-        : dayHeroImg;
+    const nightHeroImg =
+      SITE_CONFIG.brand.heroBannerDarkImage || dayHeroImg;
 
     const featuredPosts = POSTS_DATA.filter((p) => p.featured).slice(
       0,
@@ -778,20 +797,28 @@ class QingkongBlogApp {
     const subtitleFull = SITE_CONFIG.brand.typewriterSubtitle;
 
     this.appRoot.innerHTML = `
-      <!-- 全屏大图晴空首屏（无强制开场等待） -->
+      <!-- 全屏大图晴空首屏（Mibbp 经典骨架 × InternalBeyond 双层交叉溶解与棱镜晨光） -->
       <section class="hero-banner" aria-label="站点欢迎区">
         <img
-          src="${heroImg}"
-          alt="窗边晴空与积云插画背景"
-          class="hero-bg-media"
-          data-hero-bg
+          src="${dayHeroImg}"
+          alt="晴空与积云日间插画背景"
+          class="hero-bg-layer is-day"
+          data-hero-day-bg
           fetchpriority="high"
         />
+        <img
+          src="${nightHeroImg}"
+          alt=""
+          class="hero-bg-layer is-night"
+          aria-hidden="true"
+        />
+        <div class="hero-prism-glow" aria-hidden="true"></div>
         <div class="hero-scrim"></div>
 
         <div class="hero-content">
           <span class="hero-kicker hero-entrance">${escapeHtml(SITE_CONFIG.brand.kicker)}</span>
           <h1 class="hero-title hero-entrance">${escapeHtml(SITE_CONFIG.brand.title)}</h1>
+          <div class="hero-ib-rule" aria-hidden="true"></div>
           <p class="hero-intro hero-entrance-delay-1">${escapeHtml(SITE_CONFIG.brand.intro)}</p>
 
           <div class="hero-typewriter-wrap hero-entrance-delay-1" aria-label="${escapeHtml(subtitleFull)}">
@@ -825,8 +852,10 @@ class QingkongBlogApp {
         </button>
 
         <div class="hero-wave-edge" aria-hidden="true">
-          <svg viewBox="0 0 1440 48" preserveAspectRatio="none">
-            <path d="M0,22 C360,52 1080,-6 1440,24 L1440,48 L0,48 Z"></path>
+          <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
+            <path class="wave-layer wave-1" d="M0,26 C320,58 720,0 1120,30 C1280,42 1380,22 1440,18 L1440,60 L0,60 Z"></path>
+            <path class="wave-layer wave-2" d="M0,34 C400,8 840,56 1240,24 C1340,16 1400,26 1440,30 L1440,60 L0,60 Z"></path>
+            <path class="wave-layer wave-3" d="M0,38 C360,58 1060,12 1440,36 L1440,60 L0,60 Z"></path>
           </svg>
         </div>
       </section>
@@ -910,9 +939,9 @@ class QingkongBlogApp {
         const currentAlt = localStorage.getItem(HERO_ALT_SCENE_KEY) === "true";
         const nextAlt = !currentAlt;
         localStorage.setItem(HERO_ALT_SCENE_KEY, String(nextAlt));
-        const heroBg = document.querySelector("[data-hero-bg]");
-        if (heroBg) {
-          heroBg.src = nextAlt
+        const heroDayBg = document.querySelector("[data-hero-day-bg]");
+        if (heroDayBg) {
+          heroDayBg.src = nextAlt
             ? SITE_CONFIG.brand.heroBannerAltImage
             : SITE_CONFIG.brand.heroBannerImage;
         }

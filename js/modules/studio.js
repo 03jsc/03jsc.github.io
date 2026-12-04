@@ -351,6 +351,7 @@ export function mountStudioView(containerEl, { showToast, copyText }) {
           </div>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <button type="button" class="btn-outline-sky" id="studio-toggle-music-mgr" style="display:none;">🎵 音乐歌单管理</button>
           <button type="button" class="btn-outline-sky" id="studio-copy-md">复制完整 Markdown</button>
           <button type="button" class="btn-outline-sky" id="studio-reset-tpl">恢复示例模板</button>
           <button type="button" class="profile-btn-primary" id="studio-export-md" style="width:auto; padding:9px 20px;">
@@ -358,6 +359,31 @@ export function mountStudioView(containerEl, { showToast, copyText }) {
           </button>
         </div>
       </div>
+
+      <!-- 本地音乐歌单管理抽屉卡片（点击上方「🎵 音乐歌单管理」展开） -->
+      <section id="studio-music-mgr-card" class="side-card" style="display:none; margin-bottom:20px; padding:18px 22px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <strong style="font-size:1rem; color:var(--text-heading);">🎵 博客左下角音乐盒歌单管理（支持拖入上传 MP3 / WAV / OGG / FLAC）</strong>
+          <span style="font-size:0.78rem; color:var(--text-muted);">上传后自动存入 assets/audio/ 并写入 js/data/playlist.js</span>
+        </div>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px; align-items:end; margin-bottom:14px;">
+          <label class="studio-field">
+            <span>显示曲名（选填，留空默认取文件名）</span>
+            <input type="text" id="mgr-audio-title" placeholder="例如：晴る - Instrumental" />
+          </label>
+          <label class="studio-field">
+            <span>歌手 / 来源备注</span>
+            <input type="text" id="mgr-audio-artist" placeholder="例如：Yorushika / 本地收藏" />
+          </label>
+          <div>
+            <input type="file" id="mgr-audio-file" accept=".mp3,.wav,.ogg,.m4a,.flac" style="display:none;" />
+            <div class="studio-dropzone" id="mgr-audio-dropzone" style="padding:8px 12px;">
+              🎵 点击或拖拽音频文件至此自动加入歌单
+            </div>
+          </div>
+        </div>
+        <div id="mgr-playlist-items" style="display:flex; flex-direction:column; gap:6px;"></div>
+      </section>
 
       <div class="studio-split-grid">
         <!-- 左栏：Frontmatter 元数据 + Markdown 编辑器 -->
@@ -421,6 +447,18 @@ export function mountStudioView(containerEl, { showToast, copyText }) {
             <button type="button" class="tag-chip" data-insert-md="\n> [!TIP]\n> 在这里写下关键实践提示或总结。\n">＋ TIP 提示框</button>
             <button type="button" class="tag-chip" data-insert-md="\n| 列一 | 列二 | 说明 |\n| :--- | :--- | :--- |\n| 示例 | 数据 | 支持容器横向滚动 |\n">＋ 表格</button>
             <button type="button" class="tag-chip" data-insert-md='\n![插画描述](./assets/images/cover-coastal-train.jpg "图注说明（点击可放大）")\n'>＋ 灯箱插图</button>
+          </div>
+
+          <!-- 本地图片拖拽上传条（连接本地 dev_server 时自动激活，亦支持在编辑框直接 Ctrl+V 粘贴截图） -->
+          <div id="studio-img-upload-wrap" style="display:none; flex-direction:column; gap:6px;">
+            <input type="file" id="studio-img-file-input" accept="image/*" style="display:none;" />
+            <div class="studio-dropzone" id="studio-img-dropzone">
+              🖼️ 拖拽图片至此或点击上传插图（亦可在下方正文框直接 <code>Ctrl + V</code> 粘贴截图），自动插入灯箱语法
+            </div>
+            <div id="studio-last-uploaded-bar" style="display:none; font-size:0.78rem; color:var(--text-secondary); align-items:center; justify-content:space-between; gap:8px;">
+              <span id="studio-last-uploaded-path" style="font-family:var(--font-mono);"></span>
+              <button type="button" class="tag-chip" id="studio-use-as-cover-btn">设为本文封面</button>
+            </div>
           </div>
 
           <textarea
@@ -587,6 +625,11 @@ export function mountStudioView(containerEl, { showToast, copyText }) {
         connBadge.style.color = "var(--cat-study-text)";
       }
       if (pickerRow) pickerRow.style.display = "flex";
+      const musicMgrBtn = containerEl.querySelector("#studio-toggle-music-mgr");
+      const imgUploadWrap = containerEl.querySelector("#studio-img-upload-wrap");
+      if (musicMgrBtn) musicMgrBtn.style.display = "inline-flex";
+      if (imgUploadWrap) imgUploadWrap.style.display = "flex";
+      refreshMusicManagerList();
       if (existingSelect) {
         existingSelect.innerHTML =
           `<option value="">📂 选择一篇已有文章读取修改（共 ${res.posts.length} 篇）…</option>` +
@@ -735,6 +778,224 @@ export function mountStudioView(containerEl, { showToast, copyText }) {
     a.remove();
     URL.revokeObjectURL(url);
     showToast(`已下载 ${fileName}，放入 content/posts/ 后运行 build_blog.py 即可发布`);
+  });
+
+  /* ---------------- 本地图片拖拽/粘贴上传 & 音乐盒歌单管理 ---------------- */
+
+  const readFileAsDataUrl = (file) =>
+    new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result || ""));
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+
+  let lastUploadedImgUrl = "";
+
+  const uploadImageFile = async (file) => {
+    if (!file || !localServerActive) return;
+    try {
+      showToast(`正在上传插图 ${file.name}…`);
+      const base64Data = await readFileAsDataUrl(file);
+      const resp = await fetch("/api/upload-image", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ filename: file.name, base64Data })
+      });
+      const out = await resp.json();
+      if (!out?.ok) {
+        showToast(out?.error || "图片上传失败");
+        return;
+      }
+      lastUploadedImgUrl = out.url;
+      const altLabel = file.name.replace(/\.[^.]+$/, "");
+      const mdImg = `\n![${altLabel}](${out.url} "${altLabel}")\n`;
+      const ta = els.body;
+      const pos = ta.selectionStart ?? ta.value.length;
+      ta.value = ta.value.slice(0, pos) + mdImg + ta.value.slice(pos);
+      syncPreviewAndSave();
+
+      const bar = containerEl.querySelector("#studio-last-uploaded-bar");
+      const pathSpan = containerEl.querySelector("#studio-last-uploaded-path");
+      if (bar && pathSpan) {
+        pathSpan.textContent = `✓ 已上传：${out.url}`;
+        bar.style.display = "flex";
+      }
+      showToast(`🖼️ 图片已上传并插入正文：${out.filename}`);
+    } catch {
+      showToast("图片上传出错，请检查本地服务状态");
+    }
+  };
+
+  const imgDropzone = containerEl.querySelector("#studio-img-dropzone");
+  const imgInput = containerEl.querySelector("#studio-img-file-input");
+
+  imgDropzone?.addEventListener("click", () => imgInput?.click());
+  imgInput?.addEventListener("change", () => {
+    if (imgInput.files?.[0]) {
+      uploadImageFile(imgInput.files[0]);
+      imgInput.value = "";
+    }
+  });
+
+  [imgDropzone, els.body].forEach((zone) => {
+    zone?.addEventListener("dragover", (e) => {
+      if (!localServerActive) return;
+      if (Array.from(e.dataTransfer?.types || []).includes("Files")) {
+        e.preventDefault();
+        imgDropzone?.classList.add("is-dragover");
+      }
+    });
+    zone?.addEventListener("dragleave", () => {
+      imgDropzone?.classList.remove("is-dragover");
+    });
+    zone?.addEventListener("drop", (e) => {
+      if (!localServerActive) return;
+      imgDropzone?.classList.remove("is-dragover");
+      const file = Array.from(e.dataTransfer?.files || []).find((f) =>
+        f.type.startsWith("image/")
+      );
+      if (file) {
+        e.preventDefault();
+        uploadImageFile(file);
+      }
+    });
+  });
+
+  els.body?.addEventListener("paste", (e) => {
+    if (!localServerActive) return;
+    const item = Array.from(e.clipboardData?.items || []).find((it) =>
+      it.type.startsWith("image/")
+    );
+    if (item) {
+      e.preventDefault();
+      const file = item.getAsFile();
+      if (file) uploadImageFile(file);
+    }
+  });
+
+  containerEl
+    .querySelector("#studio-use-as-cover-btn")
+    ?.addEventListener("click", () => {
+      if (lastUploadedImgUrl) {
+        els.cover.value = lastUploadedImgUrl;
+        syncPreviewAndSave();
+        showToast("已将该上传图片设为当前文章封面");
+      }
+    });
+
+  // 音乐盒歌单管理逻辑
+  const musicMgrBtn = containerEl.querySelector("#studio-toggle-music-mgr");
+  const musicMgrCard = containerEl.querySelector("#studio-music-mgr-card");
+  const audioDropzone = containerEl.querySelector("#mgr-audio-dropzone");
+  const audioFileInput = containerEl.querySelector("#mgr-audio-file");
+  const playlistSlot = containerEl.querySelector("#mgr-playlist-items");
+
+  function renderPlaylistManagerItems(items = []) {
+    if (!playlistSlot) return;
+    playlistSlot.innerHTML = items
+      .map(
+        (it) => `
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 12px; border-radius:8px; background:var(--bg-card-subtle); border:1px solid var(--border-subtle); font-size:0.84rem;">
+        <div style="min-width:0;">
+          <strong style="color:var(--text-heading);">${escapeHtml(it.title)}</strong>
+          <span style="color:var(--text-muted); margin-left:8px;">${escapeHtml(it.artist || "")}</span>
+          ${it.url ? `<code style="margin-left:8px; font-size:0.75rem; color:var(--color-primary);">${escapeHtml(it.url)}</code>` : `<span class="section-badge" style="margin-left:8px;">内置合成</span>`}
+        </div>
+        ${
+          it.url
+            ? `<button type="button" class="tag-chip" data-del-audio="${escapeHtml(it.id)}" style="color:#e15b64;">移除</button>`
+            : ""
+        }
+      </div>
+    `
+      )
+      .join("");
+
+    playlistSlot.querySelectorAll("[data-del-audio]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const id = btn.dataset.delAudio;
+        const resp = await fetch("/api/remove-audio", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id })
+        });
+        const out = await resp.json();
+        if (out?.ok) {
+          renderPlaylistManagerItems(out.playlist);
+          showToast("已从歌单移除该音频（刷新页面后左下角音乐盒同步生效）");
+        }
+      });
+    });
+  }
+
+  function refreshMusicManagerList() {
+    fetch("/api/list-media")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((res) => {
+        if (res?.ok && Array.isArray(res.playlist)) {
+          renderPlaylistManagerItems(res.playlist);
+        }
+      })
+      .catch(() => {});
+  }
+
+  musicMgrBtn?.addEventListener("click", () => {
+    if (!musicMgrCard) return;
+    const nextOpen = musicMgrCard.style.display === "none";
+    musicMgrCard.style.display = nextOpen ? "block" : "none";
+    if (nextOpen) refreshMusicManagerList();
+  });
+
+  const uploadAudioFile = async (file) => {
+    if (!file || !localServerActive) return;
+    try {
+      showToast(`正在上传音频 ${file.name}…`);
+      const base64Data = await readFileAsDataUrl(file);
+      const titleInput = containerEl.querySelector("#mgr-audio-title");
+      const artistInput = containerEl.querySelector("#mgr-audio-artist");
+      const resp = await fetch("/api/upload-audio", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          filename: file.name,
+          title: titleInput?.value.trim() || file.name.replace(/\.[^.]+$/, ""),
+          artist: artistInput?.value.trim() || "本地收藏",
+          base64Data
+        })
+      });
+      const out = await resp.json();
+      if (!out?.ok) {
+        showToast(out?.error || "音频上传失败");
+        return;
+      }
+      if (titleInput) titleInput.value = "";
+      renderPlaylistManagerItems(out.playlist);
+      showToast("🎵 音频已加入歌单！刷新页面即可在左下角频谱音乐盒播放");
+    } catch {
+      showToast("音频上传异常，请检查文件大小与服务状态");
+    }
+  };
+
+  audioDropzone?.addEventListener("click", () => audioFileInput?.click());
+  audioFileInput?.addEventListener("change", () => {
+    if (audioFileInput.files?.[0]) {
+      uploadAudioFile(audioFileInput.files[0]);
+      audioFileInput.value = "";
+    }
+  });
+  audioDropzone?.addEventListener("dragover", (e) => {
+    e.preventDefault();
+    audioDropzone.classList.add("is-dragover");
+  });
+  audioDropzone?.addEventListener("dragleave", () => {
+    audioDropzone.classList.remove("is-dragover");
+  });
+  audioDropzone?.addEventListener("drop", (e) => {
+    e.preventDefault();
+    audioDropzone.classList.remove("is-dragover");
+    const file = e.dataTransfer?.files?.[0];
+    if (file) uploadAudioFile(file);
   });
 
   syncPreviewAndSave();

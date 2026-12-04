@@ -493,7 +493,8 @@ def build_all() -> None:
     OUTPUT_SITEMAP_XML.write_text(sitemap_xml, encoding="utf-8")
 
     print(
-        f"✓ 编译完成：共处理 {len(posts)} 篇 Markdown 文章 -> 已同步更新 js/data/posts.js、feed.xml、sitemap.xml"
+        f"[OK] 编译完成：共处理 {len(posts)} 篇 Markdown 文章 -> 已同步更新 js/data/posts.js、feed.xml、sitemap.xml",
+        flush=True,
     )
 
 
@@ -539,6 +540,10 @@ summary: 在这里写下一两句简短的文章导读摘要，将会显示在�
 
 
 def main() -> None:
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
+
     parser = argparse.ArgumentParser(description="晴空手记 Markdown 构建工具")
     sub = parser.add_subparsers(dest="cmd")
 

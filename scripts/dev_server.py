@@ -13,11 +13,13 @@
 from __future__ import annotations
 
 import argparse
+import base64
 import datetime as dt
 import http.server
 import json
 import re
 import shutil
+import sys
 import urllib.parse
 from pathlib import Path
 from typing import Any
@@ -25,6 +27,53 @@ from typing import Any
 from build_blog import POSTS_MD_DIR, ROOT_DIR, build_all, parse_frontmatter
 
 TRASH_DIR = ROOT_DIR / "content" / ".trash"
+UPLOAD_IMG_DIR = ROOT_DIR / "assets" / "images" / "uploads"
+UPLOAD_AUDIO_DIR = ROOT_DIR / "assets" / "audio"
+PLAYLIST_JS_FILE = ROOT_DIR / "js" / "data" / "playlist.js"
+
+ALLOWED_IMG_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg"}
+ALLOWED_AUDIO_EXTS = {".mp3", ".wav", ".ogg", ".m4a", ".flac"}
+
+
+def read_playlist_items() -> list[dict[str, Any]]:
+    if not PLAYLIST_JS_FILE.exists():
+        return []
+    raw = PLAYLIST_JS_FILE.read_text(encoding="utf-8")
+    m = re.search(r"PLAYLIST_DATA\s*=\s*(\[[\s\S]*\])\s*;", raw)
+    if not m:
+        return []
+    try:
+        return json.loads(m.group(1))
+    except Exception:
+        return [
+            {
+                "id": "synth-breeze",
+                "title": "晴空微风 · 午后风铃",
+                "artist": "Qingkong Synth (内置零外链)",
+                "mode": "synth-day",
+                "url": "",
+            },
+            {
+                "id": "synth-starlight",
+                "title": "海岸星砂 · 夜色潮汐",
+                "artist": "Internal Resonance (内置零外链)",
+                "mode": "synth-night",
+                "url": "",
+            },
+        ]
+
+
+def write_playlist_items(items: list[dict[str, Any]]) -> None:
+    banner = (
+        "/**\n"
+        " * ============================================================================\n"
+        " * 晴空手记 — 音乐盒播放列表数据 (playlist.js)\n"
+        " * 可在本地「✍️ 写作台」直接拖入上传 MP3/WAV 自动管理此列表\n"
+        " * ============================================================================\n"
+        " */\n\n"
+        f"export const PLAYLIST_DATA = {json.dumps(items, ensure_ascii=False, indent=2)};\n"
+    )
+    PLAYLIST_JS_FILE.write_text(banner, encoding="utf-8")
 
 
 def safe_md_path(filename: str) -> Path:
@@ -40,6 +89,12 @@ def safe_md_path(filename: str) -> Path:
 class QingkongDevHandler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, directory=str(ROOT_DIR), **kwargs)
+
+    def log_message(self, fmt: str, *args: Any) -> None:
+        try:
+            super().log_message(fmt, *args)
+        except Exception:
+            pass
 
     def end_headers(self) -> None:
         # 本地写作模式下禁用数据脚本缓存，确保每次保存编译后立即看到最新内容
@@ -57,7 +112,7 @@ class QingkongDevHandler(http.server.SimpleHTTPRequestHandler):
 
     def read_json_body(self) -> dict[str, Any]:
         length = int(self.headers.get("Content-Length", "0") or "0")
-        if length <= 0 or length > 5 * 1024 * 1024:
+        if length <= 0 or length > 50 * 1024 * 1024:
             return {}
         raw = self.rfile.read(length).decode("utf-8")
         return json.loads(raw) if raw else {}
@@ -119,6 +174,16 @@ class QingkongDevHandler(http.server.SimpleHTTPRequestHandler):
                 )
             except Exception as exc:
                 self.send_json({"ok": False, "error": str(exc)}, 400)
+            return
+
+        if route == "/api/list-media":
+            UPLOAD_IMG_DIR.mkdir(parents=True, exist_ok=True)
+            imgs = [
+                f"./assets/images/uploads/{f.name}"
+                for f in sorted(UPLOAD_IMG_DIR.iterdir(), reverse=True)
+                if f.is_file() and f.suffix.lower() in ALLOWED_IMG_EXTS
+            ]
+            self.send_json({"ok": True, "images": imgs, "playlist": read_playlist_items()})
             return
 
         super().do_GET()
@@ -223,18 +288,115 @@ class QingkongDevHandler(http.server.SimpleHTTPRequestHandler):
                 self.send_json({"ok": False, "error": str(exc)}, 500)
             return
 
+        if route == "/api/upload-image":
+            try:
+                data = self.read_json_body()
+                orig_name = Path(str(data.get("filename") or "image.png")).name
+                ext = Path(orig_name).suffix.lower() or ".png"
+                if ext not in ALLOWED_IMG_EXTS:
+                    self.send_json({"ok": False, "error": f"不支持的图片格式: {ext}"}, 400)
+                    return
+
+                b64 = str(data.get("base64Data") or "")
+                if "," in b64:
+                    b64 = b64.split(",", 1)[1]
+                raw_bytes = base64.b64decode(b64)
+
+                UPLOAD_IMG_DIR.mkdir(parents=True, exist_ok=True)
+                stem = re.sub(r"[^a-zA-Z0-9_-]+", "-", Path(orig_name).stem).strip("-") or "img"
+                stamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
+                final_name = f"{stamp}-{stem}{ext}"
+                out_path = UPLOAD_IMG_DIR / final_name
+                out_path.write_bytes(raw_bytes)
+
+                rel_url = f"./assets/images/uploads/{final_name}"
+                self.send_json({"ok": True, "url": rel_url, "filename": final_name})
+            except Exception as exc:
+                self.send_json({"ok": False, "error": str(exc)}, 500)
+            return
+
+        if route == "/api/upload-audio":
+            try:
+                data = self.read_json_body()
+                orig_name = Path(str(data.get("filename") or "track.mp3")).name
+                ext = Path(orig_name).suffix.lower() or ".mp3"
+                if ext not in ALLOWED_AUDIO_EXTS:
+                    self.send_json({"ok": False, "error": f"不支持的音频格式: {ext}"}, 400)
+                    return
+
+                b64 = str(data.get("base64Data") or "")
+                if "," in b64:
+                    b64 = b64.split(",", 1)[1]
+                raw_bytes = base64.b64decode(b64)
+
+                UPLOAD_AUDIO_DIR.mkdir(parents=True, exist_ok=True)
+                stem = re.sub(r"[^a-zA-Z0-9_-]+", "-", Path(orig_name).stem).strip("-") or "track"
+                stamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
+                final_name = f"{stamp}-{stem}{ext}"
+                out_path = UPLOAD_AUDIO_DIR / final_name
+                out_path.write_bytes(raw_bytes)
+
+                title = str(data.get("title") or Path(orig_name).stem).strip()
+                artist = str(data.get("artist") or "本地歌单").strip()
+                rel_url = f"./assets/audio/{final_name}"
+
+                items = read_playlist_items()
+                items.append(
+                    {
+                        "id": f"audio-{stamp}",
+                        "title": title,
+                        "artist": artist,
+                        "mode": "file",
+                        "url": rel_url,
+                    }
+                )
+                write_playlist_items(items)
+                self.send_json({"ok": True, "url": rel_url, "playlist": items})
+            except Exception as exc:
+                self.send_json({"ok": False, "error": str(exc)}, 500)
+            return
+
+        if route == "/api/remove-audio":
+            try:
+                data = self.read_json_body()
+                track_id = str(data.get("id") or "").strip()
+                items = read_playlist_items()
+                kept = []
+                for it in items:
+                    if it.get("id") == track_id and it.get("url"):
+                        audio_rel = str(it["url"]).lstrip("./")
+                        audio_file = (ROOT_DIR / audio_rel).resolve()
+                        if audio_file.exists() and audio_file.parent == UPLOAD_AUDIO_DIR.resolve():
+                            TRASH_DIR.mkdir(parents=True, exist_ok=True)
+                            shutil.move(str(audio_file), str(TRASH_DIR / audio_file.name))
+                    else:
+                        kept.append(it)
+                write_playlist_items(kept)
+                self.send_json({"ok": True, "playlist": kept})
+            except Exception as exc:
+                self.send_json({"ok": False, "error": str(exc)}, 500)
+            return
+
         self.send_json({"ok": False, "error": "未知接口路径"}, 404)
 
 
+class ReusableThreadingHTTPServer(http.server.ThreadingHTTPServer):
+    allow_reuse_address = False
+
+
 def main() -> None:
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
+
     parser = argparse.ArgumentParser(description="晴空手记本地创作与静态预览服务")
     parser.add_argument("--port", type=int, default=4173, help="监听端口 (默认 4173)")
     parser.add_argument("--host", default="127.0.0.1", help="绑定地址 (默认仅本机 127.0.0.1)")
     args = parser.parse_args()
 
     build_all()
-    server = http.server.ThreadingHTTPServer((args.host, args.port), QingkongDevHandler)
-    print(f"✨ 晴空手记本地创作服务已启动: http://{args.host}:{args.port}/#/")
+    server = ReusableThreadingHTTPServer((args.host, args.port), QingkongDevHandler)
+    print(f"[Qingkong Studio] 本地创作服务已启动: http://{args.host}:{args.port}/#/", flush=True)
     print("   支持在「✍️ 写作台 (#/studio)」直接读取、保存发布文章，以及在「生活 (#/life)」直接发布说说！")
     try:
         server.serve_forever()
