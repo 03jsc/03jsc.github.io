@@ -319,10 +319,11 @@ ${draft.body.trim()}
 `;
 }
 
-export function mountStudioView(containerEl, { showToast, copyText }) {
+export function mountStudioView(containerEl, { showToast, copyText, initialPanel = "" }) {
   let draft = getDefaultDraft();
   let editingFilename = "";
   let localServerActive = false;
+  const giscusCfg = SITE_CONFIG.integrations?.comments || {};
 
   try {
     const saved = localStorage.getItem(DRAFT_STORAGE_KEY);
@@ -351,6 +352,7 @@ export function mountStudioView(containerEl, { showToast, copyText }) {
           </div>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <button type="button" class="btn-outline-sky" id="studio-toggle-giscus-cfg" style="display:none;">💬 评论系统配置</button>
           <button type="button" class="btn-outline-sky" id="studio-toggle-site-cfg" style="display:none;">⚙️ 站点资料设置</button>
           <button type="button" class="btn-outline-sky" id="studio-toggle-music-mgr" style="display:none;">🎵 音乐歌单管理</button>
           <button type="button" class="btn-outline-sky" id="studio-copy-md">复制完整 Markdown</button>
@@ -360,6 +362,87 @@ export function mountStudioView(containerEl, { showToast, copyText }) {
           </button>
         </div>
       </div>
+
+      <!-- Giscus 评论系统可视化探测与一键绑定面板（点击上方「💬 评论系统配置」展开，直接写回 js/config.js） -->
+      <section id="studio-giscus-cfg-card" class="side-card" style="display:none; margin-bottom:20px; padding:20px 24px; border-color:var(--color-primary-border);">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <strong style="font-size:1.02rem; color:var(--text-heading);">💬 Giscus 评论系统（GitHub Discussions 零后端留言）</strong>
+            <span class="section-badge ${giscusCfg.enabled && giscusCfg.repoId ? "" : "is-pink"}">
+              ${giscusCfg.enabled && giscusCfg.repoId ? `✓ 已启用 · ${escapeHtml(giscusCfg.repo)}` : "待绑定仓库 ID"}
+            </span>
+          </div>
+          <button type="button" class="profile-btn-primary" id="giscus-save-btn" style="width:auto; padding:7px 18px;">
+            💾 保存并应用评论配置
+          </button>
+        </div>
+
+        <div style="padding:12px 15px; border-radius:10px; background:var(--bg-card-subtle); border:1px solid var(--border-subtle); margin-bottom:14px; font-size:0.85rem; color:var(--text-secondary); line-height:1.72;">
+          <div style="font-weight:650; color:var(--text-heading); margin-bottom:6px;">⚡ 首次启用只需在 GitHub 点三下（全程免费、无广告、自动同步本站浅色/深色主题）：</div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+            <a href="https://github.com/new?name=03jsc.github.io&visibility=public" target="_blank" rel="noopener noreferrer" class="tag-chip local-action-chip">
+              ① 新建公开仓库 03jsc.github.io ↗
+            </a>
+            <a href="https://github.com/03jsc/03jsc.github.io/settings" target="_blank" rel="noopener noreferrer" class="tag-chip local-action-chip">
+              ② 在仓库 Settings 勾选 Discussions ↗
+            </a>
+            <a href="https://github.com/apps/giscus" target="_blank" rel="noopener noreferrer" class="tag-chip local-action-chip">
+              ③ 安装 Giscus 官方应用 ↗
+            </a>
+          </div>
+          <div>完成后点击下方 <strong>「🔍 一键自动检测填充」</strong>，系统会自动查询并填入 <code>repoId</code> 与 <code>categoryId</code>（也支持将 giscus.app 生成的 <code>&lt;script&gt;</code> 标签直接粘贴到下方解析框）。</div>
+        </div>
+
+        <div class="studio-meta-grid" style="grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));">
+          <label class="studio-field" style="grid-column: 1 / -1;">
+            <span>GitHub 公开仓库（格式：用户名/仓库名）</span>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <input
+                type="text"
+                id="giscus-repo-input"
+                value="${escapeHtml(giscusCfg.repo || "03jsc/03jsc.github.io")}"
+                placeholder="03jsc/03jsc.github.io"
+                style="flex:1; min-width:220px;"
+              />
+              <button type="button" class="btn-outline-sky" id="giscus-lookup-btn" style="padding:7px 15px;">
+                🔍 一键自动检测填充 ID
+              </button>
+            </div>
+            <span id="giscus-lookup-msg" style="font-size:0.8rem; color:var(--color-primary); margin-top:4px; display:none;"></span>
+          </label>
+
+          <label class="studio-field">
+            <span>仓库 Repository ID (data-repo-id)</span>
+            <input type="text" id="giscus-repo-id" value="${escapeHtml(giscusCfg.repoId || "")}" placeholder="自动检测填充，如 R_kgDO..." />
+          </label>
+
+          <label class="studio-field">
+            <span>Discussion 讨论分类名称 (data-category)</span>
+            <div style="display:flex; gap:6px;">
+              <input type="text" id="giscus-cat-name" value="${escapeHtml(giscusCfg.category || "Announcements")}" placeholder="Announcements" style="flex:1;" />
+              <select id="giscus-cat-picker" style="display:none; max-width:150px;"></select>
+            </div>
+          </label>
+
+          <label class="studio-field">
+            <span>分类 Category ID (data-category-id)</span>
+            <input type="text" id="giscus-cat-id" value="${escapeHtml(giscusCfg.categoryId || "")}" placeholder="自动检测填充，如 DIC_kwDO..." />
+          </label>
+
+          <label class="studio-field" style="justify-content:flex-end;">
+            <span>全站评论开关</span>
+            <span style="display:inline-flex; align-items:center; gap:8px; height:38px; cursor:pointer; color:var(--text-heading); font-weight:600;">
+              <input type="checkbox" id="giscus-enabled-chk" ${giscusCfg.enabled ? "checked" : ""} />
+              <span>启用文章底部留言与友人帐留言板</span>
+            </span>
+          </label>
+
+          <label class="studio-field" style="grid-column: 1 / -1;">
+            <span>可选：粘贴 giscus.app 代码片段自动解析（粘贴即自动填入上方四项）</span>
+            <textarea id="giscus-paste-snippet" rows="2" placeholder="可选：如果已在 https://giscus.app/zh-CN 复制了 <script src=&quot;https://giscus.app/client.js&quot; ...> 代码，粘贴到这里会自动提取全部参数"></textarea>
+          </label>
+        </div>
+      </section>
 
       <!-- 站点与个人资料可视化修改面板（点击上方「⚙️ 站点资料设置」展开，直接写回 js/config.js） -->
       <section id="studio-site-cfg-card" class="side-card" style="display:none; margin-bottom:20px; padding:20px 24px;">
@@ -672,12 +755,21 @@ export function mountStudioView(containerEl, { showToast, copyText }) {
         connBadge.style.color = "var(--cat-study-text)";
       }
       if (pickerRow) pickerRow.style.display = "flex";
+      const giscusCfgBtn = containerEl.querySelector("#studio-toggle-giscus-cfg");
+      const giscusCfgCard = containerEl.querySelector("#studio-giscus-cfg-card");
       const siteCfgBtn = containerEl.querySelector("#studio-toggle-site-cfg");
       const musicMgrBtn = containerEl.querySelector("#studio-toggle-music-mgr");
       const imgUploadWrap = containerEl.querySelector("#studio-img-upload-wrap");
+      if (giscusCfgBtn) giscusCfgBtn.style.display = "inline-flex";
       if (siteCfgBtn) siteCfgBtn.style.display = "inline-flex";
       if (musicMgrBtn) musicMgrBtn.style.display = "inline-flex";
       if (imgUploadWrap) imgUploadWrap.style.display = "flex";
+      if (initialPanel === "giscus" && giscusCfgCard) {
+        giscusCfgCard.style.display = "block";
+        setTimeout(() => {
+          giscusCfgCard.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 120);
+      }
       refreshMusicManagerList();
       if (existingSelect) {
         existingSelect.innerHTML =
@@ -1045,6 +1137,142 @@ export function mountStudioView(containerEl, { showToast, copyText }) {
     audioDropzone.classList.remove("is-dragover");
     const file = e.dataTransfer?.files?.[0];
     if (file) uploadAudioFile(file);
+  });
+
+  // Giscus 评论系统可视化探测、脚本解析与保存逻辑
+  const giscusToggleBtn = containerEl.querySelector("#studio-toggle-giscus-cfg");
+  const giscusCard = containerEl.querySelector("#studio-giscus-cfg-card");
+  const giscusLookupBtn = containerEl.querySelector("#giscus-lookup-btn");
+  const giscusLookupMsg = containerEl.querySelector("#giscus-lookup-msg");
+  const giscusCatPicker = containerEl.querySelector("#giscus-cat-picker");
+  const giscusPasteBox = containerEl.querySelector("#giscus-paste-snippet");
+
+  giscusToggleBtn?.addEventListener("click", () => {
+    if (!giscusCard) return;
+    giscusCard.style.display = giscusCard.style.display === "none" ? "block" : "none";
+  });
+
+  giscusLookupBtn?.addEventListener("click", async () => {
+    if (!localServerActive) return;
+    const repoVal = containerEl.querySelector("#giscus-repo-input")?.value.trim() || "";
+    if (!repoVal) {
+      showToast("请先输入 GitHub 仓库名（如 03jsc/03jsc.github.io）");
+      return;
+    }
+    if (giscusLookupMsg) {
+      giscusLookupMsg.style.display = "block";
+      giscusLookupMsg.style.color = "var(--color-primary)";
+      giscusLookupMsg.textContent = `正在向 Giscus 查询仓库 ${repoVal} 的 Discussions 配置…`;
+    }
+    try {
+      const resp = await fetch(`/api/giscus-lookup?repo=${encodeURIComponent(repoVal)}`);
+      const out = await resp.json();
+      if (!out?.ok) {
+        if (giscusLookupMsg) {
+          giscusLookupMsg.style.color = "#d9534f";
+          giscusLookupMsg.textContent = out?.error || "未能获取到仓库信息";
+        }
+        showToast("暂未检测到就绪仓库，请查看面板上方的三步指引");
+        return;
+      }
+      const repoIdEl = containerEl.querySelector("#giscus-repo-id");
+      const catNameEl = containerEl.querySelector("#giscus-cat-name");
+      const catIdEl = containerEl.querySelector("#giscus-cat-id");
+      const enabledChk = containerEl.querySelector("#giscus-enabled-chk");
+      if (repoIdEl) repoIdEl.value = out.repoId || "";
+
+      const cats = Array.isArray(out.categories) ? out.categories : [];
+      if (cats.length > 0) {
+        const preferred =
+          cats.find((c) => c.name === "Announcements") ||
+          cats.find((c) => c.name === "General") ||
+          cats[0];
+        if (catNameEl) catNameEl.value = preferred.name;
+        if (catIdEl) catIdEl.value = preferred.id;
+        if (enabledChk) enabledChk.checked = true;
+
+        if (giscusCatPicker) {
+          giscusCatPicker.style.display = "block";
+          giscusCatPicker.innerHTML = cats
+            .map(
+              (c) =>
+                `<option value="${escapeHtml(c.id)}" data-cat-name="${escapeHtml(c.name)}" ${c.id === preferred.id ? "selected" : ""}>${escapeHtml(c.name)}</option>`
+            )
+            .join("");
+          giscusCatPicker.onchange = () => {
+            const selOpt = giscusCatPicker.selectedOptions[0];
+            if (selOpt) {
+              if (catIdEl) catIdEl.value = selOpt.value;
+              if (catNameEl) catNameEl.value = selOpt.dataset.catName || selOpt.textContent;
+            }
+          };
+        }
+      }
+      if (giscusLookupMsg) {
+        giscusLookupMsg.style.color = "var(--cat-study-text)";
+        giscusLookupMsg.textContent = `✓ 检测成功！已自动填充 repoId (${out.repoId}) 与「${catNameEl?.value || ""}」分类 ID，点击右上角「💾 保存并应用评论配置」即可生效！`;
+      }
+      showToast("✨ 已自动填充 Giscus 仓库与分类 ID！");
+    } catch {
+      if (giscusLookupMsg) {
+        giscusLookupMsg.style.color = "#d9534f";
+        giscusLookupMsg.textContent = "查询请求失败，请检查网络连接或使用下方代码粘贴解析";
+      }
+    }
+  });
+
+  giscusPasteBox?.addEventListener("input", () => {
+    const raw = giscusPasteBox.value || "";
+    const pick = (attr) => {
+      const m = raw.match(new RegExp(`${attr}=["']([^"']+)["']`, "i"));
+      return m ? m[1].trim() : "";
+    };
+    const pRepo = pick("data-repo");
+    const pRepoId = pick("data-repo-id");
+    const pCat = pick("data-category");
+    const pCatId = pick("data-category-id");
+    if (pRepo) containerEl.querySelector("#giscus-repo-input").value = pRepo;
+    if (pRepoId) containerEl.querySelector("#giscus-repo-id").value = pRepoId;
+    if (pCat) containerEl.querySelector("#giscus-cat-name").value = pCat;
+    if (pCatId) containerEl.querySelector("#giscus-cat-id").value = pCatId;
+    if (pRepoId && pCatId) {
+      containerEl.querySelector("#giscus-enabled-chk").checked = true;
+      showToast("✨ 已从粘贴代码中自动提取 repoId 与 categoryId！");
+    }
+  });
+
+  containerEl.querySelector("#giscus-save-btn")?.addEventListener("click", async () => {
+    if (!localServerActive) return;
+    const repo = containerEl.querySelector("#giscus-repo-input")?.value.trim() || "";
+    const repoId = containerEl.querySelector("#giscus-repo-id")?.value.trim() || "";
+    const category = containerEl.querySelector("#giscus-cat-name")?.value.trim() || "Announcements";
+    const categoryId = containerEl.querySelector("#giscus-cat-id")?.value.trim() || "";
+    const enabled = Boolean(containerEl.querySelector("#giscus-enabled-chk")?.checked);
+
+    if (enabled && (!repo || !repoId || !categoryId)) {
+      showToast("开启评论前，请先点击「🔍 一键自动检测填充 ID」或填齐 repoId 与 categoryId");
+      return;
+    }
+    try {
+      const resp = await fetch("/api/update-giscus-config", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ enabled, repo, repoId, category, categoryId })
+      });
+      const out = await resp.json();
+      if (out?.ok) {
+        showToast(
+          out.enabled
+            ? "🎉 Giscus 评论系统已启用并写入 js/config.js！正在刷新…"
+            : "✓ Giscus 评论配置已保存（当前设为关闭）"
+        );
+        setTimeout(() => window.location.reload(), 650);
+      } else {
+        showToast(out?.error || "保存评论配置失败");
+      }
+    } catch {
+      showToast("保存失败，请检查本地预览服务");
+    }
   });
 
   // 站点资料设置保存逻辑

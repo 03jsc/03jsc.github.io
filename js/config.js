@@ -134,12 +134,13 @@ export const SITE_CONFIG = {
   integrations: {
     comments: {
       provider: "Giscus (GitHub Discussions)",
-      enabled: false, // 填入下方 repoId 与 categoryId 后将此项改为 true，即可自动渲染支持昼夜主题同步的真实评论框
+      enabled: false, // 在本地写作台点击「💬 评论系统配置」可自动检测填充并一键开启
       repo: "03jsc/03jsc.github.io",
       repoId: "",
       category: "Announcements",
       categoryId: "",
-      guide: "部署到 03jsc.github.io 后，前往 giscus.app 获取仓库的 repoId 与 categoryId 填入 js/config.js 并将 enabled 设为 true，即可零后端启用 GitHub Discussions 评论（自动跟随本站浅色/深色模式切换）。"
+      guestbookEnabled: true,
+      guide: "在本地写作台点击「💬 评论系统配置」，输入仓库名即可自动拉取 repoId 与 categoryId 并一键开启 GitHub Discussions 评论（自动同步浅色/深色主题）。"
     },
     analytics: {
       provider: "Umami / Cloudflare Web Analytics",

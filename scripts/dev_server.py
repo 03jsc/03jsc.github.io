@@ -19,6 +19,7 @@ import http.server
 import json
 import re
 import shutil
+import subprocess
 import sys
 import urllib.parse
 from pathlib import Path
@@ -226,6 +227,53 @@ class QingkongDevHandler(http.server.SimpleHTTPRequestHandler):
                 if f.is_file() and f.suffix.lower() in ALLOWED_IMG_EXTS
             ]
             self.send_json({"ok": True, "images": imgs, "playlist": read_playlist_items()})
+            return
+
+        if route == "/api/giscus-lookup":
+            qs = urllib.parse.parse_qs(parsed.query)
+            repo = (qs.get("repo") or [""])[0].strip()
+            if not re.match(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$", repo):
+                self.send_json({"ok": False, "error": "仓库格式应为 用户名/仓库名（例如 03jsc/03jsc.github.io）"}, 400)
+                return
+            try:
+                node_js = (
+                    "const repo = process.argv[1];"
+                    "fetch('https://giscus.app/api/discussions/categories?repo=' + encodeURIComponent(repo))"
+                    ".then(async r => ({ status: r.status, body: await r.json().catch(() => ({})) }))"
+                    ".then(x => console.log(JSON.stringify(x)))"
+                    ".catch(e => { console.log(JSON.stringify({ status: 0, error: String(e) })); });"
+                )
+                proc = subprocess.run(
+                    ["node", "-e", node_js, repo],
+                    capture_output=True,
+                    text=True,
+                    encoding="utf-8",
+                    timeout=12,
+                )
+                payload = json.loads((proc.stdout or "{}").strip() or "{}")
+                status_code = int(payload.get("status") or 0)
+                body = payload.get("body") or {}
+                if status_code == 200 and body.get("repositoryId"):
+                    self.send_json(
+                        {
+                            "ok": True,
+                            "repo": repo,
+                            "repoId": body["repositoryId"],
+                            "categories": body.get("categories") or [],
+                        }
+                    )
+                    return
+                err_detail = str(body.get("error") or payload.get("error") or "")
+                hint = (
+                    f"暂未在 GitHub 检测到已就绪的公开仓库「{repo}」。请确认已完成三步："
+                    "① 创建该 Public 公开仓库；② 在仓库 Settings -> General -> Features 勾选 Discussions；"
+                    "③ 访问 github.com/apps/giscus 为该仓库安装 Giscus 应用。"
+                )
+                if err_detail:
+                    hint += f"（接口返回：{err_detail}）"
+                self.send_json({"ok": False, "error": hint}, 200)
+            except Exception as exc:
+                self.send_json({"ok": False, "error": f"检测异常：{exc}"}, 500)
             return
 
         super().do_GET()
@@ -595,6 +643,51 @@ class QingkongDevHandler(http.server.SimpleHTTPRequestHandler):
 
                 cfg_file.write_text(src, encoding="utf-8")
                 self.send_json({"ok": True})
+            except Exception as exc:
+                self.send_json({"ok": False, "error": str(exc)}, 500)
+            return
+
+        if route == "/api/update-giscus-config":
+            try:
+                data = self.read_json_body()
+                repo = str(data.get("repo") or "03jsc/03jsc.github.io").strip()
+                repo_id = str(data.get("repoId") or "").strip()
+                category = str(data.get("category") or "Announcements").strip() or "Announcements"
+                category_id = str(data.get("categoryId") or "").strip()
+                enabled = bool(data.get("enabled", bool(repo and repo_id and category_id)))
+
+                if enabled and (not repo or not repo_id or not category_id):
+                    self.send_json(
+                        {"ok": False, "error": "开启评论前需完整填写 repo、repoId 与 categoryId"},
+                        400,
+                    )
+                    return
+
+                cfg_file = ROOT_DIR / "js" / "config.js"
+                src = cfg_file.read_text(encoding="utf-8")
+                comments_block = (
+                    "comments: {\n"
+                    '      provider: "Giscus (GitHub Discussions)",\n'
+                    f"      enabled: {'true' if enabled else 'false'},\n"
+                    f"      repo: {json.dumps(repo, ensure_ascii=False)},\n"
+                    f"      repoId: {json.dumps(repo_id, ensure_ascii=False)},\n"
+                    f"      category: {json.dumps(category, ensure_ascii=False)},\n"
+                    f"      categoryId: {json.dumps(category_id, ensure_ascii=False)},\n"
+                    '      guestbookEnabled: true,\n'
+                    '      guide: "在本地写作台点击「💬 评论系统配置」，输入仓库名即可自动拉取 repoId 与 categoryId 并一键开启 GitHub Discussions 评论（自动同步浅色/深色主题）。"\n'
+                    "    }"
+                )
+                updated_src, n = re.subn(
+                    r"comments\s*:\s*\{[\s\S]*?\}",
+                    lambda _m: comments_block,
+                    src,
+                    count=1,
+                )
+                if n == 0:
+                    self.send_json({"ok": False, "error": "未在 config.js 中定位到 comments 配置块"}, 500)
+                    return
+                cfg_file.write_text(updated_src, encoding="utf-8")
+                self.send_json({"ok": True, "enabled": enabled})
             except Exception as exc:
                 self.send_json({"ok": False, "error": str(exc)}, 500)
             return

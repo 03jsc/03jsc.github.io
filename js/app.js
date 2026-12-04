@@ -148,11 +148,12 @@ class QingkongBlogApp {
     }
 
     // 若已挂载 Giscus 评论 iframe，同步通知其切换昼夜主题
-    const giscusFrame = document.querySelector("iframe.giscus-frame");
-    giscusFrame?.contentWindow?.postMessage(
-      { giscus: { setConfig: { theme: next === "dark" ? "dark_dimmed" : "light" } } },
-      "https://giscus.app"
-    );
+    document.querySelectorAll("iframe.giscus-frame").forEach((frame) => {
+      frame.contentWindow?.postMessage(
+        { giscus: { setConfig: { theme: next === "dark" ? "dark_dimmed" : "light" } } },
+        "https://giscus.app"
+      );
+    });
 
     this.showToast(next === "dark" ? "已切换至静谧夜空深色模式" : "已切换至清透晴空浅色模式");
   }
@@ -494,7 +495,7 @@ class QingkongBlogApp {
       activeNavKey = "studio";
       isArticleDetail = true; // 写作预览时同样静默漂浮粒子，保证专注创作
       pageTitle = `写作台 · ${SITE_CONFIG.brand.title}`;
-      this.renderStudioView();
+      this.renderStudioView(params);
     } else if (pathname === "/life") {
       activeNavKey = "life";
       pageTitle = `生活记录 · ${SITE_CONFIG.brand.title}`;
@@ -1470,7 +1471,7 @@ class QingkongBlogApp {
     `;
 
     this.buildArticleToc(post.slug);
-    this.mountGiscusIfEnabled(post);
+    this.mountGiscusSlot("article-comments-slot", post.slug, "💬 读者留言区");
 
     // 若 URL 带有 ?sec=章节ID，渲染后自动平滑滚动至对应小节
     const targetSec = params.get("sec");
@@ -1565,15 +1566,37 @@ class QingkongBlogApp {
     }
   }
 
-  mountGiscusIfEnabled(post) {
+  mountGiscusSlot(slotId, termKey, headingLabel = "💬 读者留言区") {
     const cfg = SITE_CONFIG.integrations?.comments;
-    const slot = document.getElementById("article-comments-slot");
-    if (!cfg?.enabled || !cfg.repo || !cfg.repoId || !cfg.categoryId || !slot) {
+    const slot = document.getElementById(slotId);
+    if (!slot) return;
+
+    if (!cfg?.enabled || !cfg.repo || !cfg.repoId || !cfg.categoryId) {
+      // 本地直连模式下，直接在留言区底部提供一键跳转至写作台绑定面板的按钮
+      this.checkIsLocalStudio().then((isLocalOk) => {
+        if (!isLocalOk || !document.body.contains(slot)) return;
+        if (slot.querySelector("[data-goto-giscus-wizard]")) return;
+        const bar = document.createElement("div");
+        bar.style.cssText = "margin-top:12px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;";
+        bar.innerHTML = `
+          <a href="#/studio?panel=giscus" class="tag-chip local-action-chip" data-goto-giscus-wizard>
+            ⚡ 前往写作台一键检测并开启 Giscus 评论 →
+          </a>
+          <span style="font-size:0.78rem; color:var(--text-muted);">无需手动粘贴脚本，输入仓库名即可自动获取 ID</span>
+        `;
+        slot.appendChild(bar);
+      });
       return;
     }
 
     slot.style.borderStyle = "solid";
-    slot.innerHTML = `<div class="giscus"></div>`;
+    slot.innerHTML = `
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+        <strong style="color:var(--text-heading); font-size:0.98rem;">${escapeHtml(headingLabel)}</strong>
+        <span class="section-badge">GitHub Discussions · ${escapeHtml(cfg.repo)}</span>
+      </div>
+      <div class="giscus"></div>
+    `;
     const script = document.createElement("script");
     script.src = "https://giscus.app/client.js";
     script.async = true;
@@ -1583,7 +1606,7 @@ class QingkongBlogApp {
     script.setAttribute("data-category", cfg.category || "Announcements");
     script.setAttribute("data-category-id", cfg.categoryId);
     script.setAttribute("data-mapping", "specific");
-    script.setAttribute("data-term", post.slug);
+    script.setAttribute("data-term", termKey);
     script.setAttribute("data-reactions-enabled", "1");
     script.setAttribute("data-emit-metadata", "0");
     script.setAttribute("data-input-position", "top");
@@ -1595,7 +1618,7 @@ class QingkongBlogApp {
     slot.appendChild(script);
   }
 
-  renderStudioView() {
+  renderStudioView(params = new URLSearchParams()) {
     this.appRoot.innerHTML = `
       ${this.renderSubpageBannerHtml({
         breadcrumb: "本地写作台",
@@ -1609,7 +1632,8 @@ class QingkongBlogApp {
     if (mountRoot) {
       mountStudioView(mountRoot, {
         showToast: (msg) => this.showToast(msg),
-        copyText: (txt, msg) => this.copyText(txt, msg)
+        copyText: (txt, msg) => this.copyText(txt, msg),
+        initialPanel: params.get("panel") || ""
       });
     }
   }
@@ -2410,8 +2434,21 @@ class QingkongBlogApp {
             <pre><code>${escapeHtml(infoSnippet)}</code></pre>
           </div>
         </section>
+
+        <!-- 友人帐访客留言与友链申请区（与文章详情页共用同一套 Giscus 配置） -->
+        <section id="friends-comments-slot" class="about-card reveal-item" style="border-style:dashed; background:var(--bg-card-subtle);">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+            <strong style="color:var(--text-heading);">💬 友链互换与访客留言板</strong>
+            <span class="section-badge">${escapeHtml(SITE_CONFIG.integrations.comments.provider)}</span>
+          </div>
+          <p style="margin:0; font-size:0.88rem; color:var(--text-secondary); line-height:1.68;">
+            欢迎在此直接留下你的站点四要素申请互换友链，或写下一句路过问候。${escapeHtml(SITE_CONFIG.integrations.comments.guide)}
+          </p>
+        </section>
       </div>
     `;
+
+    this.mountGiscusSlot("friends-comments-slot", "friends-guestbook", "💬 友链互换与访客留言板");
 
     document
       .getElementById("copy-my-friend-info")
