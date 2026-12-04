@@ -1568,7 +1568,28 @@ class QingkongBlogApp {
                 <h2 class="section-title" id="moments-heading">晴空碎碎念</h2>
                 <span class="section-badge">${LIFE_DATA.moments.length} 条瞬间</span>
               </div>
+              <button type="button" class="tag-chip" id="toggle-moment-composer" style="display:none; color:var(--color-primary); border-color:var(--color-primary-border);">
+                ＋ 发一条日常说说
+              </button>
             </div>
+
+            <!-- 本地直连模式下可用的快捷发说说卡片 -->
+            <form id="local-moment-form" class="side-card" style="display:none; margin-bottom:18px; padding:16px 18px; gap:10px; flex-direction:column;">
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <input type="text" id="moment-weather-input" value="☀️ 晴朗 · 好心情" placeholder="天气与状态（如 ☀️ 晴朗 · 18℃）" style="flex:1; min-width:160px; padding:7px 11px; border-radius:8px; border:1px solid var(--border-strong); background:var(--bg-card-subtle); font-size:0.86rem;" />
+                <select id="moment-img-select" style="flex:1; min-width:180px; padding:7px 11px; border-radius:8px; border:1px solid var(--border-strong); background:var(--bg-card-subtle); font-size:0.86rem;">
+                  <option value="">不附带配图</option>
+                  <option value="./assets/images/hero-coastal-sky.jpg">配图：晴空海岸步道</option>
+                  <option value="./assets/images/cover-study-desk.jpg">配图：午后窗边书桌</option>
+                  <option value="./assets/images/cover-coastal-train.jpg">配图：海边慢车月台</option>
+                  <option value="./assets/images/cover-sunset-town.jpg">配图：薄暮街角书店</option>
+                </select>
+              </div>
+              <textarea id="moment-text-input" rows="3" placeholder="记录此刻的一句想法、追番进度或生活碎片…" style="width:100%; padding:10px 12px; border-radius:8px; border:1px solid var(--border-strong); background:var(--bg-card-subtle); font-size:0.9rem; resize:vertical;"></textarea>
+              <div style="display:flex; justify-content:flex-end; gap:8px;">
+                <button type="button" class="profile-btn-primary" id="submit-moment-btn" style="width:auto; padding:7px 18px;">发布到时间线</button>
+              </div>
+            </form>
 
             <div class="moments-timeline">
               ${LIFE_DATA.moments
@@ -1684,6 +1705,64 @@ class QingkongBlogApp {
         this.setupScrollReveal();
       });
     });
+
+    // 若本地 dev_server.py 在线，启用「＋ 发一条日常说说」快捷发布框
+    const toggleComposerBtn = document.getElementById("toggle-moment-composer");
+    const momentForm = document.getElementById("local-moment-form");
+    if (
+      toggleComposerBtn &&
+      momentForm &&
+      (window.location.hostname === "127.0.0.1" ||
+        window.location.hostname === "localhost")
+    ) {
+      fetch("/api/local-status")
+        .then((r) => (r.ok ? r.json() : null))
+        .then((res) => {
+          if (res?.ok) {
+            toggleComposerBtn.style.display = "inline-flex";
+          }
+        })
+        .catch(() => {});
+
+      toggleComposerBtn.addEventListener("click", () => {
+        const isHidden = momentForm.style.display === "none";
+        momentForm.style.display = isHidden ? "flex" : "none";
+      });
+
+      document
+        .getElementById("submit-moment-btn")
+        ?.addEventListener("click", async () => {
+          const textVal = document
+            .getElementById("moment-text-input")
+            ?.value.trim();
+          const weatherVal = document
+            .getElementById("moment-weather-input")
+            ?.value.trim();
+          const imgVal = document.getElementById("moment-img-select")?.value;
+          if (!textVal) {
+            this.showToast("请先输入说说内容");
+            return;
+          }
+          try {
+            const resp = await fetch("/api/add-moment", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                text: textVal,
+                weather: weatherVal,
+                image: imgVal
+              })
+            });
+            const out = await resp.json();
+            if (out?.ok) {
+              this.showToast("✨ 已发布新说说并写入 js/data/pages.js！");
+              setTimeout(() => window.location.reload(), 500);
+            }
+          } catch {
+            this.showToast("发布失败，请确认已通过 dev_server.py 启动服务");
+          }
+        });
+    }
   }
 
   /* ------------------------------ 5. 归档视图 (Archives) ------------------------------ */

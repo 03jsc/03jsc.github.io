@@ -5,6 +5,7 @@ desktop.ini
 .vscode/
 .idea/
 
-# Python cache
+# Python cache & local trash safety folder
 __pycache__/
 *.py[cod]
+content/.trash/

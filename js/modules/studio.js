@@ -321,28 +321,40 @@ ${draft.body.trim()}
 
 export function mountStudioView(containerEl, { showToast, copyText }) {
   let draft = getDefaultDraft();
+  let editingFilename = "";
+  let localServerActive = false;
+
   try {
     const saved = localStorage.getItem(DRAFT_STORAGE_KEY);
     if (saved) {
-      draft = { ...draft, ...JSON.parse(saved) };
+      const parsed = JSON.parse(saved);
+      draft = { ...draft, ...parsed };
+      editingFilename = parsed.editingFilename || "";
     }
   } catch {}
 
   containerEl.innerHTML = `
     <div class="page-container" style="max-width: 1320px;">
       <div class="studio-toolbar-card">
-        <div>
-          <span class="section-badge">本地创作模式 · 自动保存草稿</span>
-          <h2 style="margin:6px 0 2px; font-size:1.26rem; color:var(--text-heading);">✍️ 晴空写作台（Markdown 实时排版预览）</h2>
-          <p style="margin:0; font-size:0.85rem; color:var(--text-muted);">
-            写完后点击右侧「保存 .md 到 posts 目录」，再执行 <code>python scripts/build_blog.py</code> 即可发布到首页与 RSS。
-          </p>
+        <div style="flex:1; min-width:260px;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+            <span class="section-badge" id="studio-conn-badge">检测本地创作引擎…</span>
+            <span id="studio-editing-label" style="font-size:0.8rem; color:var(--color-primary); font-weight:600;"></span>
+          </div>
+          <h2 style="margin:6px 0 4px; font-size:1.26rem; color:var(--text-heading);">✍️ 晴空写作台（Markdown 实时创作与管理）</h2>
+          <div id="studio-post-picker-row" style="display:none; margin-top:8px; flex-wrap:wrap; gap:8px; align-items:center;">
+            <select id="studio-existing-select" style="padding:5px 10px; border-radius:8px; border:1px solid var(--border-strong); background:var(--bg-card-subtle); font-size:0.84rem; max-width:360px;">
+              <option value="">📂 选择一篇已有文章读取修改…</option>
+            </select>
+            <button type="button" class="tag-chip" id="studio-new-blank-btn">＋ 新建空白草稿</button>
+            <button type="button" class="tag-chip" id="studio-trash-btn" style="display:none; color:#e15b64;">🗑️ 移入回收站</button>
+          </div>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
           <button type="button" class="btn-outline-sky" id="studio-copy-md">复制完整 Markdown</button>
           <button type="button" class="btn-outline-sky" id="studio-reset-tpl">恢复示例模板</button>
           <button type="button" class="profile-btn-primary" id="studio-export-md" style="width:auto; padding:9px 20px;">
-            💾 保存 .md 文章文件
+            🚀 保存并发布到博客
           </button>
         </div>
       </div>
@@ -470,8 +482,20 @@ export function mountStudioView(containerEl, { showToast, copyText }) {
     };
 
     try {
-      localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(draft));
+      localStorage.setItem(
+        DRAFT_STORAGE_KEY,
+        JSON.stringify({ ...draft, editingFilename })
+      );
     } catch {}
+
+    const editLabel = containerEl.querySelector("#studio-editing-label");
+    const trashBtn = containerEl.querySelector("#studio-trash-btn");
+    if (editLabel) {
+      editLabel.textContent = editingFilename ? `正在编辑：${editingFilename}` : "当前模式：新建文章草稿";
+    }
+    if (trashBtn) {
+      trashBtn.style.display = localServerActive && editingFilename ? "inline-flex" : "none";
+    }
 
     els.pvCat.textContent = draft.category;
     els.pvCat.dataset.cat = draft.category;
@@ -526,9 +550,122 @@ export function mountStudioView(containerEl, { showToast, copyText }) {
 
   containerEl.querySelector("#studio-reset-tpl")?.addEventListener("click", () => {
     const fresh = getDefaultDraft();
+    editingFilename = "";
     localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(fresh));
     mountStudioView(containerEl, { showToast, copyText });
     showToast("已恢复默认示例模板");
+  });
+
+  // 探测本地 dev_server.py 直连引擎，支持读取已有文章与一键编译发布
+  const connBadge = containerEl.querySelector("#studio-conn-badge");
+  const pickerRow = containerEl.querySelector("#studio-post-picker-row");
+  const existingSelect = containerEl.querySelector("#studio-existing-select");
+  const exportBtn = containerEl.querySelector("#studio-export-md");
+
+  const applyLoadedPost = (postData, fname = "") => {
+    editingFilename = fname;
+    els.title.value = postData.title || "";
+    els.slug.value = postData.slug || "";
+    els.category.value = postData.category || "技术实践";
+    els.tags.value = postData.tags || "";
+    els.date.value = postData.date || new Date().toISOString().slice(0, 10);
+    els.cover.value = postData.cover || "./assets/images/cover-study-desk.jpg";
+    els.summary.value = postData.summary || "";
+    els.featured.checked = Boolean(postData.featured);
+    els.body.value = postData.body || "";
+    syncPreviewAndSave();
+  };
+
+  fetch("/api/list-posts")
+    .then((r) => (r.ok ? r.json() : null))
+    .then((res) => {
+      if (!res?.ok) throw new Error("static-only");
+      localServerActive = true;
+      if (connBadge) {
+        connBadge.textContent = `● 本地直连引擎已连接（共 ${res.posts.length} 篇源文件）`;
+        connBadge.style.background = "var(--cat-study-bg)";
+        connBadge.style.color = "var(--cat-study-text)";
+      }
+      if (pickerRow) pickerRow.style.display = "flex";
+      if (existingSelect) {
+        existingSelect.innerHTML =
+          `<option value="">📂 选择一篇已有文章读取修改（共 ${res.posts.length} 篇）…</option>` +
+          res.posts
+            .map(
+              (p) =>
+                `<option value="${escapeHtml(p.filename)}" ${editingFilename === p.filename ? "selected" : ""}>[${escapeHtml(p.category)}] ${escapeHtml(p.date)} · ${escapeHtml(p.title)}</option>`
+            )
+            .join("");
+      }
+      syncPreviewAndSave();
+    })
+    .catch(() => {
+      localServerActive = false;
+      if (connBadge) {
+        connBadge.textContent = "静态预览模式 · 支持导出 .md 文件";
+      }
+      if (exportBtn) {
+        exportBtn.textContent = "💾 导出 .md 文章文件";
+      }
+    });
+
+  existingSelect?.addEventListener("change", async () => {
+    const fname = existingSelect.value;
+    if (!fname) return;
+    try {
+      const resp = await fetch(`/api/get-post?filename=${encodeURIComponent(fname)}`);
+      const data = await resp.json();
+      if (data?.ok && data.post) {
+        applyLoadedPost(data.post, data.filename);
+        showToast(`已载入《${data.post.title}》供编辑`);
+      }
+    } catch {
+      showToast("读取文章失败，请检查本地服务状态");
+    }
+  });
+
+  containerEl.querySelector("#studio-new-blank-btn")?.addEventListener("click", () => {
+    const today = new Date().toISOString().slice(0, 10);
+    if (existingSelect) existingSelect.value = "";
+    applyLoadedPost(
+      {
+        title: "",
+        slug: `note-${Date.now().toString().slice(-5)}`,
+        category: "技术实践",
+        tags: "技术笔记",
+        date: today,
+        cover: "./assets/images/cover-study-desk.jpg",
+        summary: "",
+        featured: false,
+        body: "## 一、背景与记录\n\n在这里开始写下新的内容……\n"
+      },
+      ""
+    );
+    els.title.focus();
+    showToast("已开启空白新文章草稿");
+  });
+
+  containerEl.querySelector("#studio-trash-btn")?.addEventListener("click", async () => {
+    if (!localServerActive || !editingFilename) return;
+    if (!window.confirm(`确定将「${editingFilename}」安全移入 content/.trash/ 回收站吗？`)) {
+      return;
+    }
+    try {
+      const resp = await fetch("/api/trash-post", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ filename: editingFilename })
+      });
+      const res = await resp.json();
+      if (res?.ok) {
+        editingFilename = "";
+        localStorage.removeItem(DRAFT_STORAGE_KEY);
+        showToast("已安全移入 content/.trash/ 并同步更新文章列表");
+        setTimeout(() => window.location.reload(), 600);
+      }
+    } catch {
+      showToast("操作失败，请检查本地服务");
+    }
   });
 
   containerEl.querySelector("#studio-export-md")?.addEventListener("click", async () => {
@@ -537,6 +674,35 @@ export function mountStudioView(containerEl, { showToast, copyText }) {
       draft.slug.trim().replace(/[^a-zA-Z0-9_-]+/g, "-").replace(/^-|-$/g, "") ||
       "new-note";
     const fileName = `${draft.date}-${safeSlug}.md`;
+
+    if (localServerActive) {
+      try {
+        const resp = await fetch("/api/save-post", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            markdown: fullMd,
+            slug: safeSlug,
+            date: draft.date,
+            originalFilename: editingFilename
+          })
+        });
+        const res = await resp.json();
+        if (res?.ok) {
+          editingFilename = res.filename;
+          localStorage.setItem(
+            DRAFT_STORAGE_KEY,
+            JSON.stringify({ ...draft, editingFilename })
+          );
+          showToast(`🎉 已发布《${draft.title || safeSlug}》并自动更新全站与 RSS！正在跳转阅读…`);
+          setTimeout(() => {
+            window.location.hash = `#/post/${encodeURIComponent(res.slug)}`;
+            window.location.reload();
+          }, 650);
+          return;
+        }
+      } catch {}
+    }
 
     if ("showSaveFilePicker" in window) {
       try {
