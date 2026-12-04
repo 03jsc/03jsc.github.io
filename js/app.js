@@ -769,6 +769,11 @@ class QingkongBlogApp {
           <h1 class="subpage-title">${escapeHtml(title)}</h1>
           ${desc ? `<p class="subpage-desc">${escapeHtml(desc)}</p>` : ""}
         </div>
+        <div class="subpage-wave-edge" aria-hidden="true">
+          <svg viewBox="0 0 1440 28" preserveAspectRatio="none">
+            <path d="M0,12 C420,30 1020,-4 1440,16 L1440,28 L0,28 Z"></path>
+          </svg>
+        </div>
       </section>
     `;
   }
@@ -1271,6 +1276,11 @@ class QingkongBlogApp {
             <span class="article-meta-chip">↻ 更新于 ${post.updated}</span>
             <span class="article-meta-chip">${ICONS.clock} 约 ${post.readingMinutes} 分钟（${post.wordCount} 字）</span>
           </div>
+        </div>
+        <div class="subpage-wave-edge" aria-hidden="true">
+          <svg viewBox="0 0 1440 28" preserveAspectRatio="none">
+            <path d="M0,12 C420,30 1020,-4 1440,16 L1440,28 L0,28 Z"></path>
+          </svg>
         </div>
       </header>
 
@@ -2006,29 +2016,44 @@ class QingkongBlogApp {
         cover: "./assets/images/cover-library-light.jpg"
       })}
 
-      <div class="page-container" style="max-width: 980px;">
-        <!-- 个人介绍卡片 -->
-        <section class="about-card reveal-item">
-          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:22px; margin-bottom:20px; padding-bottom:20px; border-bottom:1px solid var(--border-subtle);">
+      <div class="page-container" style="max-width: 1060px;">
+        <!-- InternalBeyond 风格全景窗个人名片（左头像台 · 中自述 · 右三格交互手风琴画廊） -->
+        <section class="ib-panoramic-profile reveal-item" aria-label="站主全景窗名片">
+          <div class="ib-prof-avatar-col">
             <img
               src="${SITE_CONFIG.author.avatar}"
               alt="${escapeHtml(SITE_CONFIG.author.name)}"
-              style="width:92px; height:92px; border-radius:50%; object-fit:cover; box-shadow:0 6px 18px rgba(45,130,204,0.2);"
+              class="ib-prof-avatar-img"
             />
-            <div style="flex:1; min-width:220px;">
-              <h2 style="margin:0 0 6px; font-size:1.38rem; color:var(--text-heading);">
-                ${escapeHtml(SITE_CONFIG.author.name)}
-                <span style="font-size:0.9rem; font-weight:500; color:var(--color-primary); margin-left:8px;">${escapeHtml(SITE_CONFIG.author.handle)}</span>
-              </h2>
-              <p style="margin:0 0 6px; color:var(--text-secondary); font-size:0.94rem;">${escapeHtml(SITE_CONFIG.author.role)}</p>
-              <span style="font-size:0.84rem; color:var(--text-muted);">📍 ${escapeHtml(SITE_CONFIG.author.location)}</span>
+            <h2 class="ib-prof-name">${escapeHtml(SITE_CONFIG.author.name)}</h2>
+            <span class="ib-prof-handle">${escapeHtml(SITE_CONFIG.author.handle)}</span>
+            <span class="ib-prof-badge">📺 B站 UID · ${escapeHtml(SITE_CONFIG.author.bilibili?.uid || "29051294")}</span>
+          </div>
+
+          <div class="ib-prof-bio-col">
+            <p style="margin:0 0 10px; font-size:0.86rem; font-weight:650; color:var(--color-primary); letter-spacing:0.04em;">
+              ${escapeHtml(SITE_CONFIG.author.role)}
+            </p>
+            <div style="color:var(--text-primary); line-height:1.82; font-size:0.96rem;">
+              ${ABOUT_DATA.storyParagraphs
+                .map((p) => `<p style="margin:0 0 0.85em;">${escapeHtml(p)}</p>`)
+                .join("")}
             </div>
           </div>
 
-          <div style="color:var(--text-primary); line-height:1.85; font-size:1rem;">
-            ${ABOUT_DATA.storyParagraphs
-              .map((p) => `<p style="margin:0 0 1em;">${escapeHtml(p)}</p>`)
-              .join("")}
+          <div class="ib-prof-gallery-col" aria-label="站主偏爱的三幅晴空切片（点击放大或展开）">
+            <div class="ib-gallery-slot is-expanded" data-about-slot data-lightbox="./assets/images/hero-coastal-sky.jpg" data-caption="晴空海岸步道 · 最喜欢的开阔海风视角">
+              <img src="./assets/images/hero-coastal-sky.jpg" alt="晴空海岸" loading="lazy" />
+              <span class="ib-gallery-slot-caption">晴空海岸</span>
+            </div>
+            <div class="ib-gallery-slot" data-about-slot data-lightbox="./assets/images/cover-study-desk.jpg" data-caption="午后窗边书桌 · 日常写代码与做笔记的地方">
+              <img src="./assets/images/cover-study-desk.jpg" alt="窗边书桌" loading="lazy" />
+              <span class="ib-gallery-slot-caption">窗边书桌</span>
+            </div>
+            <div class="ib-gallery-slot" data-about-slot data-lightbox="./assets/images/cover-coastal-train.jpg" data-caption="海边单节慢车 · 周末放空散步的理想去处">
+              <img src="./assets/images/cover-coastal-train.jpg" alt="海边慢车" loading="lazy" />
+              <span class="ib-gallery-slot-caption">海边慢车</span>
+            </div>
           </div>
         </section>
 
@@ -2122,6 +2147,14 @@ class QingkongBlogApp {
         </section>
       </div>
     `;
+
+    const slots = this.appRoot.querySelectorAll("[data-about-slot]");
+    slots.forEach((slot) => {
+      slot.addEventListener("mouseenter", () => {
+        slots.forEach((s) => s.classList.remove("is-expanded"));
+        slot.classList.add("is-expanded");
+      });
+    });
 
     document.getElementById("about-copy-rss")?.addEventListener("click", () => {
       this.copyText(

@@ -351,6 +351,7 @@ export function mountStudioView(containerEl, { showToast, copyText }) {
           </div>
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <button type="button" class="btn-outline-sky" id="studio-toggle-site-cfg" style="display:none;">⚙️ 站点资料设置</button>
           <button type="button" class="btn-outline-sky" id="studio-toggle-music-mgr" style="display:none;">🎵 音乐歌单管理</button>
           <button type="button" class="btn-outline-sky" id="studio-copy-md">复制完整 Markdown</button>
           <button type="button" class="btn-outline-sky" id="studio-reset-tpl">恢复示例模板</button>
@@ -359,6 +360,52 @@ export function mountStudioView(containerEl, { showToast, copyText }) {
           </button>
         </div>
       </div>
+
+      <!-- 站点与个人资料可视化修改面板（点击上方「⚙️ 站点资料设置」展开，直接写回 js/config.js） -->
+      <section id="studio-site-cfg-card" class="side-card" style="display:none; margin-bottom:20px; padding:20px 24px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+          <strong style="font-size:1rem; color:var(--text-heading);">⚙️ 站点名称与个人信息快速修改（保存即写入 js/config.js）</strong>
+          <button type="button" class="profile-btn-primary" id="cfg-save-btn" style="width:auto; padding:7px 18px;">💾 保存站点资料</button>
+        </div>
+        <div class="studio-meta-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+          <label class="studio-field">
+            <span>博客站点名称</span>
+            <input type="text" id="cfg-site-title" value="${escapeHtml(SITE_CONFIG.brand.title)}" />
+          </label>
+          <label class="studio-field">
+            <span>站主昵称</span>
+            <input type="text" id="cfg-author-name" value="${escapeHtml(SITE_CONFIG.author.name)}" />
+          </label>
+          <label class="studio-field">
+            <span>哔哩哔哩数字 UID</span>
+            <input type="text" id="cfg-bili-uid" value="${escapeHtml(SITE_CONFIG.author.bilibili?.uid || "")}" />
+          </label>
+          <label class="studio-field">
+            <span>常用联系邮箱</span>
+            <input type="text" id="cfg-email" value="${escapeHtml(SITE_CONFIG.author.email)}" />
+          </label>
+          <label class="studio-field">
+            <span>首屏一句导语</span>
+            <input type="text" id="cfg-intro" value="${escapeHtml(SITE_CONFIG.brand.intro)}" />
+          </label>
+          <label class="studio-field">
+            <span>打字机副标题</span>
+            <input type="text" id="cfg-subtitle" value="${escapeHtml(SITE_CONFIG.brand.typewriterSubtitle)}" />
+          </label>
+          <label class="studio-field" style="grid-column: 1 / -1;">
+            <span>个人身份标签</span>
+            <input type="text" id="cfg-role" value="${escapeHtml(SITE_CONFIG.author.role)}" />
+          </label>
+          <label class="studio-field" style="grid-column: 1 / -1;">
+            <span>侧栏个人简介 (Bio)</span>
+            <textarea id="cfg-bio" rows="2">${escapeHtml(SITE_CONFIG.author.bio)}</textarea>
+          </label>
+          <label class="studio-field" style="grid-column: 1 / -1;">
+            <span>小黑板公告内容</span>
+            <textarea id="cfg-notice" rows="2">${escapeHtml(SITE_CONFIG.author.announcement.content)}</textarea>
+          </label>
+        </div>
+      </section>
 
       <!-- 本地音乐歌单管理抽屉卡片（点击上方「🎵 音乐歌单管理」展开） -->
       <section id="studio-music-mgr-card" class="side-card" style="display:none; margin-bottom:20px; padding:18px 22px;">
@@ -625,8 +672,10 @@ export function mountStudioView(containerEl, { showToast, copyText }) {
         connBadge.style.color = "var(--cat-study-text)";
       }
       if (pickerRow) pickerRow.style.display = "flex";
+      const siteCfgBtn = containerEl.querySelector("#studio-toggle-site-cfg");
       const musicMgrBtn = containerEl.querySelector("#studio-toggle-music-mgr");
       const imgUploadWrap = containerEl.querySelector("#studio-img-upload-wrap");
+      if (siteCfgBtn) siteCfgBtn.style.display = "inline-flex";
       if (musicMgrBtn) musicMgrBtn.style.display = "inline-flex";
       if (imgUploadWrap) imgUploadWrap.style.display = "flex";
       refreshMusicManagerList();
@@ -996,6 +1045,45 @@ export function mountStudioView(containerEl, { showToast, copyText }) {
     audioDropzone.classList.remove("is-dragover");
     const file = e.dataTransfer?.files?.[0];
     if (file) uploadAudioFile(file);
+  });
+
+  // 站点资料设置保存逻辑
+  const siteCfgBtn = containerEl.querySelector("#studio-toggle-site-cfg");
+  const siteCfgCard = containerEl.querySelector("#studio-site-cfg-card");
+  siteCfgBtn?.addEventListener("click", () => {
+    if (!siteCfgCard) return;
+    siteCfgCard.style.display = siteCfgCard.style.display === "none" ? "block" : "none";
+  });
+
+  containerEl.querySelector("#cfg-save-btn")?.addEventListener("click", async () => {
+    if (!localServerActive) return;
+    const payload = {
+      siteTitle: containerEl.querySelector("#cfg-site-title")?.value || "",
+      authorName: containerEl.querySelector("#cfg-author-name")?.value || "",
+      bilibiliUid: containerEl.querySelector("#cfg-bili-uid")?.value || "",
+      email: containerEl.querySelector("#cfg-email")?.value || "",
+      intro: containerEl.querySelector("#cfg-intro")?.value || "",
+      typewriterSubtitle: containerEl.querySelector("#cfg-subtitle")?.value || "",
+      role: containerEl.querySelector("#cfg-role")?.value || "",
+      bio: containerEl.querySelector("#cfg-bio")?.value || "",
+      noticeContent: containerEl.querySelector("#cfg-notice")?.value || ""
+    };
+    try {
+      const resp = await fetch("/api/update-site-profile", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const out = await resp.json();
+      if (out?.ok) {
+        showToast("✓ 站点资料已更新并写入 js/config.js！正在刷新页面…");
+        setTimeout(() => window.location.reload(), 600);
+      } else {
+        showToast(out?.error || "保存失败");
+      }
+    } catch {
+      showToast("保存站点资料失败，请检查本地服务");
+    }
   });
 
   syncPreviewAndSave();

@@ -656,10 +656,28 @@
    ========================================================================== */
 .subpage-banner {
   position: relative;
-  padding: calc(var(--nav-height) + 38px) 24px 40px;
+  padding: calc(var(--nav-height) + 38px) 24px 52px;
   background-color: #264d75;
   color: #ffffff;
   overflow: hidden;
+}
+
+.subpage-wave-edge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 28px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.subpage-wave-edge svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  fill: var(--bg-page);
+  transition: fill 0.28s ease;
 }
 
 .subpage-banner-bg {

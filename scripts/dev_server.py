@@ -377,6 +377,46 @@ class QingkongDevHandler(http.server.SimpleHTTPRequestHandler):
                 self.send_json({"ok": False, "error": str(exc)}, 500)
             return
 
+        if route == "/api/update-site-profile":
+            try:
+                data = self.read_json_body()
+                cfg_file = ROOT_DIR / "js" / "config.js"
+                src = cfg_file.read_text(encoding="utf-8")
+
+                def replace_js_field(text: str, field_key: str, new_val: str) -> str:
+                    safe_json = json.dumps(new_val, ensure_ascii=False)
+                    pattern = rf"({re.escape(field_key)}\s*:\s*)\"(?:[^\"\\]|\\.)*\""
+                    return re.sub(pattern, lambda m: m.group(1) + safe_json, text, count=1)
+
+                if "siteTitle" in data and str(data["siteTitle"]).strip():
+                    src = replace_js_field(src, "title", str(data["siteTitle"]).strip())
+                if "intro" in data:
+                    src = replace_js_field(src, "intro", str(data["intro"]).strip())
+                if "typewriterSubtitle" in data:
+                    src = replace_js_field(src, "typewriterSubtitle", str(data["typewriterSubtitle"]).strip())
+                if "authorName" in data and str(data["authorName"]).strip():
+                    src = replace_js_field(src, "name", str(data["authorName"]).strip())
+                if "role" in data:
+                    src = replace_js_field(src, "role", str(data["role"]).strip())
+                if "email" in data:
+                    src = replace_js_field(src, "email", str(data["email"]).strip())
+                if "bio" in data:
+                    src = replace_js_field(src, "bio", str(data["bio"]).strip())
+                if "noticeContent" in data:
+                    src = replace_js_field(src, "content", str(data["noticeContent"]).strip())
+                if "bilibiliUid" in data:
+                    buid = re.sub(r"\D+", "", str(data["bilibiliUid"]))
+                    src = replace_js_field(src, "uid", buid)
+                    if buid:
+                        src = replace_js_field(src, "appUrl", f"bilibili://space/{buid}")
+                        src = replace_js_field(src, "webUrl", f"https://space.bilibili.com/{buid}")
+
+                cfg_file.write_text(src, encoding="utf-8")
+                self.send_json({"ok": True})
+            except Exception as exc:
+                self.send_json({"ok": False, "error": str(exc)}, 500)
+            return
+
         self.send_json({"ok": False, "error": "未知接口路径"}, 404)
 
 

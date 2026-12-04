@@ -1227,7 +1227,7 @@
   overflow: hidden;
 }
 
-/* 关于页卡片与项目矩阵 */
+/* 关于页卡片、InternalBeyond 风格全景窗名片与项目矩阵 */
 .about-card {
   background: var(--bg-card);
   border-radius: var(--radius-card);
@@ -1235,6 +1235,157 @@
   box-shadow: var(--shadow-card);
   padding: 28px 30px;
   margin-bottom: 22px;
+}
+
+.ib-panoramic-profile {
+  display: flex;
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  overflow: hidden;
+  margin-bottom: 24px;
+  min-height: 320px;
+}
+
+[data-theme="dark"] .ib-panoramic-profile {
+  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(190, 220, 255, 0.1);
+}
+
+.ib-prof-avatar-col {
+  width: 220px;
+  flex-shrink: 0;
+  padding: 32px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-right: 1px solid var(--border-subtle);
+  background: linear-gradient(165deg, rgba(73, 177, 245, 0.13) 0%, rgba(240, 140, 174, 0.08) 100%);
+  position: relative;
+}
+
+.ib-prof-avatar-img {
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--bg-card);
+  box-shadow: 0 8px 24px rgba(45, 128, 204, 0.22);
+  transition: transform 360ms var(--ease-out-soft);
+}
+
+.ib-panoramic-profile:hover .ib-prof-avatar-img {
+  transform: scale(1.04);
+}
+
+.ib-prof-name {
+  margin: 14px 0 4px;
+  font-size: 1.35rem;
+  font-weight: 780;
+  color: var(--text-heading);
+  letter-spacing: 0.03em;
+}
+
+.ib-prof-handle {
+  font-size: 0.82rem;
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.ib-prof-badge {
+  margin-top: 10px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.74rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.ib-prof-bio-col {
+  flex: 1;
+  min-width: 0;
+  padding: 30px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.ib-prof-gallery-col {
+  width: 280px;
+  flex-shrink: 0;
+  display: flex;
+  gap: 2px;
+  border-left: 1px solid var(--border-subtle);
+  background: var(--bg-card-subtle);
+}
+
+.ib-gallery-slot {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: flex 420ms cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.ib-gallery-slot:hover,
+.ib-gallery-slot.is-expanded {
+  flex: 3.4;
+}
+
+.ib-gallery-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 420ms var(--ease-out-soft);
+}
+
+.ib-gallery-slot:hover img {
+  transform: scale(1.04);
+}
+
+.ib-gallery-slot-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 20px 10px 10px;
+  background: linear-gradient(180deg, transparent 0%, rgba(12, 22, 38, 0.72) 100%);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+
+@media (max-width: 920px) {
+  .ib-panoramic-profile {
+    flex-direction: column;
+  }
+
+  .ib-prof-avatar-col {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 24px 20px;
+  }
+
+  .ib-prof-bio-col {
+    padding: 24px 22px;
+  }
+
+  .ib-prof-gallery-col {
+    width: 100%;
+    height: 164px;
+    border-left: none;
+    border-top: 1px solid var(--border-subtle);
+  }
 }
 
 .skills-grid,
