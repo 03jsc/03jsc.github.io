@@ -1,0 +1,245 @@
+/**
+ * ============================================================================
+ * 晴空手记 — 生活记录、友人帐与关于站主集中数据配置
+ * （所有演示数据均已清晰标注，方便站主按需替换为个人真实记录）
+ * ============================================================================
+ */
+
+export const LIFE_DATA = {
+  // 最近在读 · 在看 · 在听 三张轻量状态卡
+  mediaNow: [
+    {
+      type: "最近在读",
+      status: "阅读中 · 68%",
+      title: "《深入浅出 Rust》",
+      creator: "范长春 著 · 机械工业出版社",
+      note: "配合小工具实战重读生命周期与 Trait 对象章节，纸质书空白处记满了内存草图。"
+    },
+    {
+      type: "最近在看",
+      status: "二刷慢看",
+      title: "《葬送的芙莉莲》",
+      creator: "斋藤圭一郎 导演 · MADHOUSE",
+      note: "很喜欢旅途里那些不赶时间的日常片段，和写长期博客的心境意外地契合。"
+    },
+    {
+      type: "最近在听",
+      status: "单曲循环",
+      title: "《晴る (Sunny)》 & 海岸白噪音",
+      creator: "ヨルシカ (Yorushika)",
+      note: "整理笔记或调 CSS 间距时的固定背景音，前奏一响就像推开窗看见晴天。"
+    }
+  ],
+
+  // 晴空碎碎念（说说时间线）
+  moments: [
+    {
+      id: "m-20261203",
+      time: "2026-12-03 21:40",
+      weather: "🌙 晴夜 · 9℃",
+      text: "把博客的昼夜切换过渡色又微调了一轮，深色模式背景定在了 #111722 深蓝灰，关灯看代码终于不再刺眼了。顺手给左下角音乐盒做了一个零外链依赖的晴空风铃合成音色。",
+      likes: 18
+    },
+    {
+      id: "m-20261129",
+      time: "2026-11-29 15:15",
+      weather: "☀️ 晴朗 · 16℃",
+      text: "下午阳光正好斜照在木桌角，冲了一壶浅烘耶加雪菲，花两个小时把堆积的浏览器书签清理到了只剩三个文件夹。清爽的书桌和清爽的代码库一样治愈。",
+      image: "./assets/images/cover-study-desk.jpg",
+      imageCaption: "周日下午三点一刻的窗边书桌",
+      likes: 29
+    },
+    {
+      id: "m-20261121",
+      time: "2026-11-21 17:42",
+      weather: "🌇 晚霞 · 微风",
+      text: "下班早走了一站路，刚好遇上天空从晴空蓝过渡到浅樱粉的十五分钟。电线杆剪影和转角书店的暖黄灯光配在一起，简直像动画分镜。",
+      image: "./assets/images/cover-sunset-town.jpg",
+      imageCaption: "坡道街角的晚霞与单车",
+      likes: 34
+    },
+    {
+      id: "m-20261110",
+      time: "2026-11-10 10:20",
+      weather: "📚 图书馆 · 安静",
+      text: "周末泡在老校区图书馆三楼靠窗位，把自注意力机制的方差缩放推导重新在方格纸上算了一遍。不带手机进阅览室的专注度真的翻倍。",
+      likes: 21
+    }
+  ],
+
+  // 光影日常相册（支持分类筛选与灯箱放大）
+  albums: [
+    {
+      id: "alb-1",
+      category: "书桌日常",
+      title: "晴天午后的写作角",
+      image: "./assets/images/cover-study-desk.jpg",
+      date: "2026-11-29",
+      exif: "35mm · f/2.0 · ISO 160",
+      location: "书房窗边"
+    },
+    {
+      id: "alb-2",
+      category: "天空与海",
+      title: "海岸步道与盛夏感积云",
+      image: "./assets/images/hero-coastal-sky.jpg",
+      date: "2026-11-12",
+      exif: "23mm · f/5.6 · ISO 100",
+      location: "东海沿海支线"
+    },
+    {
+      id: "alb-5",
+      category: "天空与海",
+      title: "停靠在海边小站的白蓝慢车",
+      image: "./assets/images/cover-coastal-train.jpg",
+      date: "2026-11-12",
+      exif: "35mm · f/4.0 · ISO 125",
+      location: "海湾无人月台"
+    },
+    {
+      id: "alb-3",
+      category: "旅途风景",
+      title: "薄暮时分的坡道书店",
+      image: "./assets/images/cover-sunset-town.jpg",
+      date: "2026-11-21",
+      exif: "50mm · f/1.8 · ISO 400",
+      location: "旧街转角"
+    },
+    {
+      id: "alb-4",
+      category: "书桌日常",
+      title: "午后三点的图书馆光束",
+      image: "./assets/images/cover-library-light.jpg",
+      date: "2026-11-10",
+      exif: "35mm · f/2.8 · ISO 250",
+      location: "市图书馆三楼"
+    }
+  ]
+};
+
+// 友链列表（演示数据已明确标注，采用统一尺寸原创渐变色标头像）
+export const FRIENDS_DATA = {
+  notice: "以下友链卡片为演示示例数据，展示统一尺寸头像卡片、双行简介截断与互访体验。部署后可在 js/data/pages.js 中直接维护真实友人列表。",
+  mySiteInfo: {
+    name: "晴空手记 · 忆宸",
+    url: "https://03jsc.github.io/",
+    avatar: "https://avatars.githubusercontent.com/u/141252209?v=4",
+    desc: "记录代码、学习与生活里的微小发现。"
+  },
+  requirements: [
+    "站点支持 HTTPS 安全访问，页面干净无侵入式弹窗广告。",
+    "以个人原创的技术实践、读书笔记或生活随笔为主，持续更新满 5 篇以上。",
+    "申请前烦请先在贵站添加「晴空手记」友链，随后可通过 GitHub Issue 或邮件发送站点四要素。"
+  ],
+  list: [
+    {
+      name: "星绘手账铺",
+      desc: "专注计算模拟、图神经网络笔记与日常胶片摄影的安静角落。",
+      url: "https://github.com",
+      tag: "科研与前端",
+      bg: "linear-gradient(135deg, #49B1F5 0%, #6E8EF7 100%)",
+      initial: "星"
+    },
+    {
+      name: "茶屋自习室",
+      desc: "用 Astro 搭建的清透手账风博客，记录编译器学习与周末烘焙。",
+      url: "https://github.com",
+      tag: "系统与手账",
+      bg: "linear-gradient(135deg, #56C596 0%, #379B86 100%)",
+      initial: "茶"
+    },
+    {
+      name: "海风慢车志",
+      desc: "偏爱原生 Web 标准、CSS 视觉排版与铁道旅行纪实的独立小站。",
+      url: "https://github.com",
+      tag: "设计与旅途",
+      bg: "linear-gradient(135deg, #F08CAE 0%, #F5A97F 100%)",
+      initial: "海"
+    },
+    {
+      name: "白昼观测站",
+      desc: "Linux 内核阅读笔记、家庭服务器折腾实录与开源小工具合集。",
+      url: "https://github.com",
+      tag: "基础设施",
+      bg: "linear-gradient(135deg, #5B9BD5 0%, #2E6B9E 100%)",
+      initial: "白"
+    },
+    {
+      name: "方格纸与猫",
+      desc: "产品交互思考、设计系统令牌拆解，以及两只橘猫的晒太阳日常。",
+      url: "https://github.com",
+      tag: "UI / UX",
+      bg: "linear-gradient(135deg, #F3A683 0%, #E17055 100%)",
+      initial: "方"
+    },
+    {
+      name: "云端读书会",
+      desc: "每月精读两本计算机经典教材与文学随笔，坚持输出结构化书摘。",
+      url: "https://github.com",
+      tag: "阅读笔记",
+      bg: "linear-gradient(135deg, #74B9FF 0%, #A29BFE 100%)",
+      initial: "云"
+    }
+  ]
+};
+
+// 关于页数据：自然具体的个人介绍、技能栈、学习方向与代表项目
+export const ABOUT_DATA = {
+  storyParagraphs: [
+    "你好，我是忆宸（GitHub @03jsc）。欢迎来到「晴空手记」——这是我在互联网上为自己保留的一间朝南靠窗的小书房。",
+    "起初建站只是为了把平时折腾代码、课程实验、读书推导时的思考沉淀下来，避免零散记在备忘录里的经验慢慢遗忘。写着写着发现，除了技术本身，追过的番剧、周末拍到的晴空云层与日常里的微小感悟，同样值得被认真收藏。",
+    "因此这个博客保持了「晴空蓝 + 雾白实色卡片」的清透面貌，同时融入了我喜欢的二次元氛围：技术与学习笔记力求清晰可复现，生活模块则忠于当下的热爱与心情。"
+  ],
+  skillGroups: [
+    {
+      title: "前端与界面工程",
+      items: ["HTML5 语义化与 WCAG 无障碍体验", "现代 CSS（Grid / Tokens / 响应式排版）", "TypeScript / 原生 ES Modules / React / Astro", "Web 渲染性能优化与克制微交互"]
+    },
+    {
+      title: "系统工具与工程化",
+      items: ["Rust 命令行工具与文本处理", "Node.js 构建脚本与静态站点生成", "Git 工作流与 GitHub Actions 自动化", "Linux 基础运维与容器化部署"]
+    },
+    {
+      title: "长期关注与爱好",
+      items: ["机器学习基础数学推导与可视化", "技术文档信息架构与中文排版美学", "35mm 定焦街拍与海岸线慢车旅行", "手冲浅烘咖啡与方格笔记本手账"]
+    }
+  ],
+  learningFocus: [
+    {
+      period: "2026 Q4 — 正在推进",
+      topic: "Rust 系统编程与本地优先（Local-First）知识库工具链",
+      detail: "结合《深入浅出 Rust》完成 Markdown 双链解析、图片无损压缩巡检与静态索引生成。"
+    },
+    {
+      period: "长期持续",
+      topic: "高可读性 Web 排版系统与无障碍动效规范",
+      detail: "探索中英文混排间距、暗色模式视觉疲劳控制以及零框架损耗的微交互模式。"
+    }
+  ],
+  projects: [
+    {
+      name: "Qingkong Notes（晴空手记主题）",
+      role: "独立设计与前端实现",
+      tech: ["ES Modules", "CSS Tokens", "Web Audio", "GitHub Pages"],
+      desc: "即本站源码：零构建依赖、支持昼夜对比度自适应、目录联动、全文检索与可收起风铃轻音乐的中文个人博客。",
+      linkText: "查看架构文章",
+      url: "#/post/zero-build-es-modules-blog-architecture"
+    },
+    {
+      name: "note-doctor CLI",
+      role: "个人开源小工具",
+      tech: ["Rust", "Rayon", "Markdown AST"],
+      desc: "毫秒级扫描本地数百篇 Markdown 笔记中的失效双链、断链配图与超标大图体积，适合接入博客发布前检查。",
+      linkText: "阅读开发实录",
+      url: "#/post/cli-note-sync-tool-with-rust"
+    },
+    {
+      name: "Attention Visualizer Notebook",
+      role: "学习笔记配套实验",
+      tech: ["Python", "PyTorch", "Math Notes"],
+      desc: "将 Transformer 缩放点积注意力的方差变化、Softmax 饱和现象与梯度衰减做成直观可交互的实验脚本。",
+      linkText: "查看推导手记",
+      url: "#/post/attention-mechanism-dimension-walkthrough"
+    }
+  ]
+};

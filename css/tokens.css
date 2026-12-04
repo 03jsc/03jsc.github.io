@@ -1,0 +1,295 @@
+/* ==========================================================================
+   晴空手记 (Qingkong Notes) — Design Tokens & Base Typography
+   集中管理浅色/深色主题、圆角、阴影、动效节奏与无障碍焦点令牌
+   ========================================================================== */
+
+:root {
+  /* 核心品牌色 */
+  --color-primary: #49b1f5;
+  --color-primary-hover: #2c9ce6;
+  --color-primary-active: #1d87cf;
+  --color-primary-soft: rgba(73, 177, 245, 0.12);
+  --color-primary-border: rgba(73, 177, 245, 0.28);
+
+  /* 点缀浅樱粉（克制使用：精选角标、生活心情、微交互点缀） */
+  --color-pink: #f08cae;
+  --color-pink-soft: rgba(240, 140, 174, 0.14);
+  --color-pink-text: #d46089;
+
+  /* 分类语义色 */
+  --cat-tech-bg: rgba(73, 177, 245, 0.13);
+  --cat-tech-text: #1f86cc;
+  --cat-study-bg: rgba(92, 184, 154, 0.14);
+  --cat-study-text: #288568;
+  --cat-life-bg: rgba(240, 140, 174, 0.15);
+  --cat-life-text: #c95981;
+
+  /* 浅色模式：雾白背景 + 实色纯白卡片 + 深蓝灰正文 */
+  --bg-page: #f4f7fb;
+  --bg-card: #ffffff;
+  --bg-card-subtle: #f8fafd;
+  --bg-code: #f3f6fb;
+  --bg-code-block: #1b2230;
+  --bg-nav-scrolled: rgba(255, 255, 255, 0.86);
+  --bg-float-glass: rgba(255, 255, 255, 0.88);
+  --bg-modal-overlay: rgba(18, 26, 40, 0.45);
+
+  /* 文字色阶（确保 WCAG AA+ 对比度） */
+  --text-primary: #2c3440;
+  --text-heading: #1e2633;
+  --text-secondary: #596577;
+  --text-muted: #8492a6;
+  --text-on-primary: #ffffff;
+
+  /* 边框与分割线 */
+  --border-subtle: rgba(36, 59, 85, 0.08);
+  --border-strong: rgba(36, 59, 85, 0.15);
+
+  /* 圆角规范（统一 12—16px） */
+  --radius-card: 14px;
+  --radius-lg: 16px;
+  --radius-md: 10px;
+  --radius-sm: 8px;
+  --radius-pill: 999px;
+
+  /* 轻柔阴影系统 */
+  --shadow-card: 0 6px 24px -4px rgba(28, 48, 78, 0.06), 0 2px 6px -1px rgba(28, 48, 78, 0.03);
+  --shadow-card-hover: 0 14px 32px -6px rgba(45, 114, 178, 0.13), 0 4px 12px -2px rgba(28, 48, 78, 0.05);
+  --shadow-float: 0 10px 30px -4px rgba(22, 39, 64, 0.14);
+  --shadow-modal: 0 24px 56px -12px rgba(15, 25, 42, 0.28);
+
+  /* 首屏与短头图遮罩 */
+  --hero-overlay: linear-gradient(
+    180deg,
+    rgba(19, 35, 58, 0.34) 0%,
+    rgba(22, 42, 68, 0.24) 46%,
+    rgba(18, 34, 56, 0.52) 100%
+  );
+  --subhero-overlay: linear-gradient(
+    180deg,
+    rgba(20, 38, 62, 0.48) 0%,
+    rgba(20, 38, 62, 0.62) 100%
+  );
+
+  /* 布局尺寸 */
+  --container-max: 1200px;
+  --article-max: 760px;
+  --nav-height: 64px;
+
+  /* 字体栈：兼顾中文长期阅读舒适度与英文/代码清晰度 */
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "HarmonyOS Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Source Han Serif SC", "Noto Serif SC", "Songti SC", Georgia, serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", "Fira Code", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+
+  /* 统一动效节奏 */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 180ms;
+  --duration-card: 280ms;
+  --duration-hero: 700ms;
+}
+
+/* 深色模式：深蓝灰背景 + 柔和晴空蓝强调 + 舒适对比度 */
+[data-theme="dark"] {
+  --color-primary: #63b8f6;
+  --color-primary-hover: #82c8fa;
+  --color-primary-active: #49a5eb;
+  --color-primary-soft: rgba(99, 184, 246, 0.15);
+  --color-primary-border: rgba(99, 184, 246, 0.32);
+
+  --color-pink: #f29cb9;
+  --color-pink-soft: rgba(242, 156, 185, 0.15);
+  --color-pink-text: #f5aec6;
+
+  --cat-tech-bg: rgba(99, 184, 246, 0.16);
+  --cat-tech-text: #7cc6fa;
+  --cat-study-bg: rgba(102, 204, 170, 0.16);
+  --cat-study-text: #7adbb9;
+  --cat-life-bg: rgba(242, 156, 185, 0.16);
+  --cat-life-text: #f5b0c8;
+
+  --bg-page: #111722;
+  --bg-card: #192231;
+  --bg-card-subtle: #202b3d;
+  --bg-code: #233044;
+  --bg-code-block: #0d131d;
+  --bg-nav-scrolled: rgba(17, 23, 34, 0.86);
+  --bg-float-glass: rgba(25, 34, 49, 0.88);
+  --bg-modal-overlay: rgba(5, 9, 16, 0.68);
+
+  --text-primary: #dce4f0;
+  --text-heading: #f1f5fb;
+  --text-secondary: #98a6bb;
+  --text-muted: #6f7f96;
+  --text-on-primary: #0d1520;
+
+  --border-subtle: rgba(148, 168, 198, 0.1);
+  --border-strong: rgba(148, 168, 198, 0.2);
+
+  --shadow-card: 0 8px 26px -6px rgba(4, 9, 18, 0.42);
+  --shadow-card-hover: 0 14px 34px -6px rgba(10, 22, 42, 0.62), 0 0 0 1px rgba(99, 184, 246, 0.22);
+  --shadow-float: 0 12px 32px -4px rgba(3, 8, 16, 0.58);
+  --shadow-modal: 0 24px 60px -10px rgba(0, 0, 0, 0.72);
+
+  --hero-overlay: linear-gradient(
+    180deg,
+    rgba(10, 17, 29, 0.54) 0%,
+    rgba(12, 21, 36, 0.44) 48%,
+    rgba(14, 21, 34, 0.78) 100%
+  );
+  --subhero-overlay: linear-gradient(
+    180deg,
+    rgba(11, 18, 30, 0.65) 0%,
+    rgba(14, 22, 36, 0.82) 100%
+  );
+}
+
+/* 基础重置与全局可访问性 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--nav-height) + 20px);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text-primary);
+  background-color: var(--bg-page);
+  transition: background-color 0.28s ease, color 0.28s ease;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--duration-fast) ease;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+/* 清晰键盘焦点环（所有交互支持触摸与键盘操作） */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* 跳过导航无障碍链接 */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 2000;
+  padding: 10px 18px;
+  background: var(--color-primary);
+  color: #fff;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-float);
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 14px;
+}
+
+/* 选中文本高亮 */
+::selection {
+  background: rgba(73, 177, 245, 0.25);
+  color: var(--text-heading);
+}
+
+/* 滚动出现动画：约 12px 位移与淡入，仅播放一次；未触发时亦不阻断阅读 */
+.reveal-item {
+  opacity: 1;
+  transform: none;
+}
+
+html.motion-ready:not([data-reduced-motion="true"]) .reveal-item.will-animate {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 480ms var(--ease-out-soft), transform 480ms var(--ease-out-soft);
+}
+
+html.motion-ready:not([data-reduced-motion="true"]) .reveal-item.will-animate.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 页面切换简短淡入 */
+.view-fade-enter {
+  animation: viewFadeIn 240ms var(--ease-out-soft);
+}
+
+@keyframes viewFadeIn {
+  from {
+    opacity: 0.01;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 系统“减少动态效果”偏好或用户手动开启减动效 */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  #sky-particles {
+    display: none !important;
+  }
+}
+
+html[data-reduced-motion="true"] {
+  scroll-behavior: auto;
+}
+
+html[data-reduced-motion="true"] *,
+html[data-reduced-motion="true"] *::before,
+html[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+html[data-reduced-motion="true"] #sky-particles {
+  display: none !important;
+}

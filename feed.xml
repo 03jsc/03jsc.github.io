@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>晴空手记 · 忆宸</title>
+    <link>https://03jsc.github.io/</link>
+    <description>记录代码、学习与生活里的微小发现。</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Fri, 04 Dec 2026 08:02:18 GMT</lastBuildDate>
+    <item>
+      <title>给静态博客装上轻量写作引擎：用百行脚本串联 Markdown、公式排版与 RSS 订阅</title>
+      <link>https://03jsc.github.io/#/post/markdown-workflow-and-rss</link>
+      <guid>https://03jsc.github.io/#/post/markdown-workflow-and-rss</guid>
+      <category>技术实践</category>
+      <pubDate>2026-12-04T08:00:00+08:00</pubDate>
+      <description><![CDATA[真正适合长期写作的个人博客，不该让作者每次发文都去手写 HTML 标签或等待臃肿的打包器。记录本站零第三方依赖的 Markdown 编译与 Atom/RSS 自动化方案。]]></description>
+    </item>
+    <item>
+      <title>为长期阅读做减法：中文个人博客的排版尺度、对比度与动效克制</title>
+      <link>https://03jsc.github.io/#/post/css-typography-and-longform-reading</link>
+      <guid>https://03jsc.github.io/#/post/css-typography-and-longform-reading</guid>
+      <category>技术实践</category>
+      <pubDate>2026-12-01T08:00:00+08:00</pubDate>
+      <description><![CDATA[很多个人博客在搭建初期容易陷入特效堆砌，却忽略了写作者和读者停留最久的地方其实是正文容器。本文复盘晴空手记在字号、行高、毛玻璃边界与昼夜对比度上的具体取舍。]]></description>
+    </item>
+    <item>
+      <title>不捆绑重型构建链：用原生 ES Modules 与集中配置搭建可维护静态博客</title>
+      <link>https://03jsc.github.io/#/post/zero-build-es-modules-blog-architecture</link>
+      <guid>https://03jsc.github.io/#/post/zero-build-es-modules-blog-architecture</guid>
+      <category>技术实践</category>
+      <pubDate>2026-11-26T08:00:00+08:00</pubDate>
+      <description><![CDATA[两年没更新博客，回来发现 Node 版本不兼容、几十个依赖报警构建失败——这是无数静态博客断更的真实原因。试试回归原生 ES Modules 与单点配置文件的轻量化方案。]]></description>
+    </item>
+    <item>
+      <title>Transformer 自注意力机制手推笔记：缩放点积为什么一定要除以 √d_k？</title>
+      <link>https://03jsc.github.io/#/post/attention-mechanism-dimension-walkthrough</link>
+      <guid>https://03jsc.github.io/#/post/attention-mechanism-dimension-walkthrough</guid>
+      <category>学习笔记</category>
+      <pubDate>2026-11-19T08:00:00+08:00</pubDate>
+      <description><![CDATA[重读《Attention Is All You Need》时顺手把方差推导抄在了方格本上：当特征维度 d_k 变大时，不加缩放的点积如何把 Softmax 推向梯度消失的饱和区。]]></description>
+    </item>
+    <item>
+      <title>十一月末的海边慢车：带着旧相机与半本诗集去吹晴天的风</title>
+      <link>https://03jsc.github.io/#/post/late-autumn-coastal-slow-train</link>
+      <guid>https://03jsc.github.io/#/post/late-autumn-coastal-slow-train</guid>
+      <category>生活随记</category>
+      <pubDate>2026-11-12T08:00:00+08:00</pubDate>
+      <description><![CDATA[把手机调成勿扰模式，买一张早上八点半的单节海岸慢车票。当列车驶出隧道、整片晴空与反光的海面同时撞进车窗时，攒了一整周的疲惫忽然就轻了下来。]]></description>
+    </item>
+    <item>
+      <title>前端微交互的边界：从 IntersectionObserver 到 prefers-reduced-motion 无障碍实践</title>
+      <link>https://03jsc.github.io/#/post/web-animation-reduced-motion-practice</link>
+      <guid>https://03jsc.github.io/#/post/web-animation-reduced-motion-practice</guid>
+      <category>技术实践</category>
+      <pubDate>2026-11-04T08:00:00+08:00</pubDate>
+      <description><![CDATA[好的博客动效应当像推开一扇顺滑的木窗：有恰到好处的阻尼反馈，却从不喧宾夺主。本文分享卡片微悬停、单次滚动浮现与减少动态效果的工程实现。]]></description>
+    </item>
+    <item>
+      <title>《深入浅出 Rust》读书笔记（一）：把所有权、借用与生命周期画成内存草图</title>
+      <link>https://03jsc.github.io/#/post/rust-ownership-mental-model-notes</link>
+      <guid>https://03jsc.github.io/#/post/rust-ownership-mental-model-notes</guid>
+      <category>学习笔记</category>
+      <pubDate>2026-10-27T08:00:00+08:00</pubDate>
+      <description><![CDATA[初学 Rust 最容易和借用检查器（Borrow Checker）较劲。换一个视角，把 &T 与 &mut T 理解成编译期静态验证的「读写锁契约」，很多报错信息一下子就变得通情达理了。]]></description>
+    </item>
+    <item>
+      <title>周末造轮子：用 Rust 写一个本地 Markdown 双链与图片体积巡检小工具</title>
+      <link>https://03jsc.github.io/#/post/cli-note-sync-tool-with-rust</link>
+      <guid>https://03jsc.github.io/#/post/cli-note-sync-tool-with-rust</guid>
+      <category>技术实践</category>
+      <pubDate>2026-10-15T08:00:00+08:00</pubDate>
+      <description><![CDATA[当博客与本地知识库积累到两百多篇笔记后，失效的相对路径插图和超过 2MB 的未压缩截图开始拖慢加载。花一个周日下午写了个毫秒级巡检 CLI。]]></description>
+    </item>
+    <item>
+      <title>浏览器渲染流水线重读笔记：为什么一张未声明尺寸的插画会毁掉阅读体验</title>
+      <link>https://03jsc.github.io/#/post/browser-rendering-pipeline-and-cls</link>
+      <guid>https://03jsc.github.io/#/post/browser-rendering-pipeline-and-cls</guid>
+      <category>学习笔记</category>
+      <pubDate>2026-09-28T08:00:00+08:00</pubDate>
+      <description><![CDATA[正读到关键段落，上方一张慢悠悠加载出来的配图突然把文字往下顶开三百像素——复盘累积布局偏移（CLS）的成因与现代响应式图片加载策略。]]></description>
+    </item>
+    <item>
+      <title>周日清晨的书桌整理术：浅烘埃塞手冲、方格笔记本与安静的两小时</title>
+      <link>https://03jsc.github.io/#/post/sunday-morning-desk-and-pour-over</link>
+      <guid>https://03jsc.github.io/#/post/sunday-morning-desk-and-pour-over</guid>
+      <category>生活随记</category>
+      <pubDate>2026-09-14T08:00:00+08:00</pubDate>
+      <description><![CDATA[把桌面上散落了一周的数据线收进木盒，烧一壶 92℃ 的水冲一杯柑橘调的耶加雪菲。在打开编辑器之前，先用纸笔把下周想做的事慢慢写下来。]]></description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" fill="none">
+  <defs>
+    <!-- 晴空主渐变：高空蔚蓝 -> 中层清透天蓝 #49B1F5 -> 远山天际雾白粉 -->
+    <linearGradient id="heroSkyGrad" x1="960" y1="0" x2="960" y2="820" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E6EC4"/>
+      <stop offset="34%" stop-color="#45A8F2"/>
+      <stop offset="68%" stop-color="#87CFF9"/>
+      <stop offset="90%" stop-color="#D6F0FE"/>
+      <stop offset="100%" stop-color="#F7E8EF"/>
+    </linearGradient>
+
+    <!-- 高空日光柔晕 -->
+    <radialGradient id="sunHalo" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1390 210) rotate(90) scale(460 620)">
+      <stop offset="0%" stop-color="#FFFDF8" stop-opacity="0.88"/>
+      <stop offset="35%" stop-color="#FFEBF2" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#68BEF7" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- 远海深浅渐变 -->
+    <linearGradient id="oceanGrad" x1="960" y1="700" x2="960" y2="1080" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3E9CE6"/>
+      <stop offset="45%" stop-color="#287CC7"/>
+      <stop offset="100%" stop-color="#194E87"/>
+    </linearGradient>
+
+    <!-- 积雨云立体柔和阴影渐变 -->
+    <linearGradient id="cloudShade" x1="0" y1="420" x2="0" y2="730" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="68%" stop-color="#F4FAFF"/>
+      <stop offset="100%" stop-color="#C8E4FB"/>
+    </linearGradient>
+
+    <linearGradient id="cloudWarmRim" x1="0" y1="360" x2="0" y2="690" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDFB"/>
+      <stop offset="72%" stop-color="#EFF7FF"/>
+      <stop offset="100%" stop-color="#C5DFF8"/>
+    </linearGradient>
+
+    <!-- 远岸青黛色岛屿剪影 -->
+    <linearGradient id="islandGrad" x1="0" y1="650" x2="0" y2="735" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6BA5D6" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#4A82B8" stop-opacity="0.9"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 1. 天空底色与太阳柔光 -->
+  <rect width="1920" height="1080" fill="url(#heroSkyGrad)"/>
+  <ellipse cx="1390" cy="210" rx="620" ry="460" fill="url(#sunHalo)"/>
+
+  <!-- 高空轻薄卷云与飞机云轨迹 -->
+  <path d="M180 185C390 155 610 142 870 165" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="6" stroke-linecap="round"/>
+  <path d="M1080 128L1690 54" stroke="#FFF9FB" stroke-opacity="0.52" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M1092 133L1670 63" stroke="#FFF9FB" stroke-opacity="0.22" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="420" cy="240" rx="190" ry="18" fill="#FFFFFF" fill-opacity="0.22"/>
+  <ellipse cx="1510" cy="295" rx="220" ry="20" fill="#FFFFFF" fill-opacity="0.26"/>
+
+  <!-- 2. 远处海天交界层叠积云（两侧高耸、中央柔和留白以确保标题极佳可读性） -->
+  <!-- 左侧大型日系积云群 -->
+  <g fill="url(#cloudShade)">
+    <circle cx="110" cy="540" r="145"/>
+    <circle cx="255" cy="485" r="170"/>
+    <circle cx="420" cy="535" r="148"/>
+    <circle cx="565" cy="590" r="122"/>
+    <circle cx="690" cy="635" r="95"/>
+    <rect x="-40" y="560" width="810" height="175" rx="60"/>
+  </g>
+  <!-- 左侧云层受光高光边 -->
+  <g fill="#FFFFFF" fill-opacity="0.92">
+    <circle cx="275" cy="462" r="128"/>
+    <circle cx="430" cy="512" r="112"/>
+    <circle cx="145" cy="510" r="108"/>
+  </g>
+
+  <!-- 右侧大型日系积云群 -->
+  <g fill="url(#cloudWarmRim)">
+    <circle cx="1290" cy="625" r="108"/>
+    <circle cx="1425" cy="560" r="146"/>
+    <circle cx="1595" cy="485" r="182"/>
+    <circle cx="1785" cy="525" r="165"/>
+    <rect x="1210" y="565" width="760" height="175" rx="65"/>
+  </g>
+  <g fill="#FFFFFF" fill-opacity="0.95">
+    <circle cx="1575" cy="462" r="136"/>
+    <circle cx="1415" cy="538" r="108"/>
+    <circle cx="1755" cy="498" r="120"/>
+  </g>
+
+  <!-- 中央远方低矮柔云（托底海平面，不抢占中部文字区） -->
+  <g fill="#FFFFFF" fill-opacity="0.86">
+    <ellipse cx="835" cy="680" rx="145" ry="48"/>
+    <ellipse cx="985" cy="672" rx="168" ry="54"/>
+    <ellipse cx="1145" cy="678" rx="140" ry="46"/>
+  </g>
+
+  <!-- 3. 远湾青山岛影 -->
+  <path d="M0 715L185 690L365 698L520 715Z" fill="url(#islandGrad)"/>
+  <path d="M1320 715L1515 684L1685 676L1840 695L1920 715Z" fill="url(#islandGrad)"/>
+
+  <!-- 4. 澄澈海湾与阳光碎银波光 -->
+  <rect y="712" width="1920" height="368" fill="url(#oceanGrad)"/>
+  <g stroke="#FFFDF9" stroke-linecap="round">
+    <line x1="1180" y1="734" x2="1520" y2="734" stroke-opacity="0.58" stroke-width="2.5"/>
+    <line x1="1120" y1="752" x2="1580" y2="752" stroke-opacity="0.46" stroke-width="2.2"/>
+    <line x1="1210" y1="772" x2="1495" y2="772" stroke-opacity="0.52" stroke-width="2.6"/>
+    <line x1="1260" y1="795" x2="1540" y2="795" stroke-opacity="0.38" stroke-width="2"/>
+    <line x1="1190" y1="820" x2="1460" y2="820" stroke-opacity="0.32" stroke-width="2.2"/>
+    <line x1="890" y1="744" x2="1040" y2="744" stroke-opacity="0.3" stroke-width="1.8"/>
+    <line x1="930" y1="766" x2="1090" y2="766" stroke-opacity="0.26" stroke-width="1.8"/>
+  </g>
+
+  <!-- 5. 前景海岸步道、白色护栏与日系坡道草坡剪影 -->
+  <!-- 远端防波堤与小灯塔剪影 -->
+  <path d="M540 778H910V786H540Z" fill="#1C4678" fill-opacity="0.82"/>
+  <path d="M902 752H908L910 778H900Z" fill="#F8FBFF" fill-opacity="0.9"/>
+  <circle cx="905" cy="749" r="3" fill="#FFE3EA"/>
+
+  <!-- 前景坡道与白色海岸栏杆 -->
+  <path d="M0 918L1920 872V1080H0Z" fill="#192D47"/>
+  <path d="M0 936C480 916 1180 896 1920 886V1080H0Z" fill="#132338"/>
+
+  <!-- 白色铁艺海堤护栏 -->
+  <g stroke="#E5F2FF" stroke-opacity="0.84" stroke-width="4.2">
+    <line x1="0" y1="862" x2="1920" y2="818"/>
+    <line x1="0" y1="890" x2="1920" y2="846"/>
+  </g>
+  <g stroke="#D3E7FC" stroke-opacity="0.78" stroke-width="4">
+    <line x1="90" y1="860" x2="90" y2="918"/>
+    <line x1="250" y1="856" x2="250" y2="914"/>
+    <line x1="410" y1="852" x2="410" y2="910"/>
+    <line x1="570" y1="849" x2="570" y2="906"/>
+    <line x1="730" y1="845" x2="730" y2="902"/>
+    <line x1="890" y1="841" x2="890" y2="899"/>
+    <line x1="1050" y1="838" x2="1050" y2="895"/>
+    <line x1="1210" y1="834" x2="1210" y2="891"/>
+    <line x1="1370" y1="830" x2="1370" y2="888"/>
+    <line x1="1530" y1="827" x2="1530" y2="884"/>
+    <line x1="1690" y1="823" x2="1690" y2="880"/>
+    <line x1="1850" y1="819" x2="1850" y2="876"/>
+  </g>
+
+  <!-- 右侧经典日系海边信号杆与细电线（极细克制，不干扰居中文字） -->
+  <rect x="1718" y="340" width="9" height="545" rx="3" fill="#1D3554" fill-opacity="0.78"/>
+  <rect x="1688" y="392" width="68" height="5" rx="2" fill="#1D3554" fill-opacity="0.78"/>
+  <rect x="1696" y="428" width="52" height="4" rx="2" fill="#1D3554" fill-opacity="0.72"/>
+  <path d="M1720 394Q1825 432 1920 416" stroke="#1D3554" stroke-opacity="0.38" stroke-width="1.6"/>
+  <path d="M1720 430Q1825 466 1920 452" stroke="#1D3554" stroke-opacity="0.32" stroke-width="1.4"/>
+
+  <!-- 飞鸟与微风樱瓣点缀 -->
+  <path d="M615 292Q623 284 631 291Q639 284 647 292" stroke="#FFFFFF" stroke-opacity="0.75" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M658 274Q664 268 670 273Q676 268 682 274" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="1.8" stroke-linecap="round"/>
+  <ellipse cx="380" cy="360" rx="7" ry="3.8" transform="rotate(-22 380 360)" fill="#FFE0EB" fill-opacity="0.82"/>
+  <ellipse cx="1470" cy="355" rx="6.5" ry="3.5" transform="rotate(19 1470 355)" fill="#FFE0EB" fill-opacity="0.82"/>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" fill="none">
+  <defs>
+    <linearGradient id="nightSky" x1="0" y1="0" x2="1280" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#132038"/>
+      <stop offset="55%" stop-color="#1E385C"/>
+      <stop offset="100%" stop-color="#35689C"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="800" fill="url(#nightSky)"/>
+  <!-- 柔和星点 -->
+  <g fill="#E2F2FF" fill-opacity="0.75">
+    <circle cx="190" cy="130" r="2.2"/>
+    <circle cx="340" cy="95" r="1.8"/>
+    <circle cx="520" cy="160" r="2.5"/>
+    <circle cx="780" cy="110" r="2"/>
+    <circle cx="1040" cy="145" r="2.6"/>
+    <circle cx="1140" cy="230" r="1.8"/>
+  </g>
+  <!-- 悬浮透明终端卡片意象 -->
+  <rect x="270" y="165" width="740" height="440" rx="22" fill="#172438" fill-opacity="0.92" stroke="#63B8F6" stroke-opacity="0.38" stroke-width="2"/>
+  <rect x="270" y="165" width="740" height="46" rx="22" fill="#20314B"/>
+  <circle cx="304" cy="188" r="7" fill="#FF6B6B"/>
+  <circle cx="328" cy="188" r="7" fill="#FECA57"/>
+  <circle cx="352" cy="188" r="7" fill="#1DD1A1"/>
+  <!-- 抽象代码行色块 -->
+  <rect x="316" y="252" width="160" height="14" rx="7" fill="#63B8F6"/>
+  <rect x="492" y="252" width="240" height="14" rx="7" fill="#98B3D1" fill-opacity="0.55"/>
+  <rect x="348" y="294" width="290" height="14" rx="7" fill="#A5D6A7" fill-opacity="0.82"/>
+  <rect x="654" y="294" width="150" height="14" rx="7" fill="#F29CB9" fill-opacity="0.8"/>
+  <rect x="348" y="336" width="420" height="14" rx="7" fill="#DCE8F8" fill-opacity="0.45"/>
+  <rect x="348" y="378" width="210" height="14" rx="7" fill="#FECA57" fill-opacity="0.75"/>
+  <rect x="574" y="378" width="260" height="14" rx="7" fill="#63B8F6" fill-opacity="0.7"/>
+  <rect x="316" y="420" width="130" height="14" rx="7" fill="#63B8F6"/>
+  <rect x="316" y="476" width="510" height="76" rx="12" fill="#101928" stroke="#63B8F6" stroke-opacity="0.24"/>
+  <text x="344" y="522" fill="#7CC6FE" font-family="monospace" font-size="24">$ cargo run --release -- check-notes ✓</text>
+</svg>

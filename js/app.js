@@ -1,0 +1,2217 @@
+/**
+ * ============================================================================
+ * 晴空手记 (Qingkong Notes) — 主应用与路由视图控制器 (app.js)
+ * ============================================================================
+ */
+
+import { SITE_CONFIG } from "./config.js";
+import { POSTS_DATA } from "./data/posts.js";
+import { LIFE_DATA, FRIENDS_DATA, ABOUT_DATA } from "./data/pages.js";
+import { SkyParticlesController } from "./modules/particles.js";
+import { GentleMusicPlayer } from "./modules/audio-player.js";
+import { SearchModalController } from "./modules/search.js";
+import { mountStudioView } from "./modules/studio.js";
+
+/* ------------------------------ 工具函数与 SVG 图标库 ------------------------------ */
+
+const ICONS = {
+  github: `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>`,
+  rss: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>`,
+  email: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>`,
+  bilibili: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="4"/><path d="m8 2 3 4"/><path d="m16 2-3 4"/><path d="M9 12v2"/><path d="M15 12v2"/></svg>`,
+  calendar: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`,
+  clock: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+  arrowRight: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`,
+  sparkle: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>`,
+  folder: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>`,
+  bell: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>`
+};
+
+function escapeHtml(str = "") {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function getAllTagsWithCount() {
+  const map = new Map();
+  POSTS_DATA.forEach((p) => {
+    p.tags.forEach((t) => map.set(t, (map.get(t) || 0) + 1));
+  });
+  return Array.from(map.entries()).sort((a, b) => b[1] - a[1]);
+}
+
+function getCategoryCounts() {
+  const counts = {};
+  SITE_CONFIG.categories.forEach((c) => {
+    counts[c.name] = 0;
+  });
+  POSTS_DATA.forEach((p) => {
+    counts[p.category] = (counts[p.category] || 0) + 1;
+  });
+  return counts;
+}
+
+/* ------------------------------ 全局状态与存储键 ------------------------------ */
+
+const THEME_KEY = "qk_theme_mode";
+const REDUCED_MOTION_KEY = "qk_reduced_motion";
+const LIKED_MOMENTS_KEY = "qk_liked_moments";
+const HERO_ALT_SCENE_KEY = "qk_hero_alt_scene";
+const LARGE_PROSE_KEY = "qk_large_prose";
+
+class QingkongBlogApp {
+  constructor() {
+    this.appRoot = document.getElementById("app-view");
+    this.headerEl = document.getElementById("site-header");
+    this.progressTrack = document.getElementById("reading-progress-track");
+    this.progressBar = document.getElementById("reading-progress-bar");
+    this.backToTopBtn = document.getElementById("back-to-top-btn");
+    this.mobileTocBtn = document.getElementById("mobile-toc-btn");
+    this.mobileTocSheet = document.getElementById("mobile-toc-sheet");
+    this.toastEl = document.getElementById("toast-pill");
+
+    this.currentRouteKey = "";
+    this.scrollMemory = new Map();
+    this.isProgrammaticNav = false;
+    this.hasPlayedTypewriter = false;
+    this.typewriterTimer = null;
+    this.revealObserver = null;
+    this.activeAlbumFilter = "全部";
+
+    this.likedMoments = new Set(
+      JSON.parse(localStorage.getItem(LIKED_MOMENTS_KEY) || "[]")
+    );
+
+    this.initThemeAndMotion();
+    this.renderStaticChrome();
+
+    this.particles = new SkyParticlesController(
+      document.getElementById("sky-particles")
+    );
+    this.musicPlayer = new GentleMusicPlayer(
+      document.getElementById("music-capsule"),
+      (msg) => this.showToast(msg)
+    );
+    this.searchModal = new SearchModalController(
+      document.getElementById("search-modal-backdrop"),
+      (targetHash) => this.navigate(targetHash)
+    );
+
+    this.syncParticleToggleUI();
+    this.bindGlobalEvents();
+    this.handleRouteChange(false);
+  }
+
+  /* ------------------------------ 主题与无障碍减动效 ------------------------------ */
+
+  initThemeAndMotion() {
+    const savedTheme = localStorage.getItem(THEME_KEY);
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const initialTheme =
+      savedTheme === "dark" || savedTheme === "light"
+        ? savedTheme
+        : SITE_CONFIG.appearance.defaultTheme === "dark" ||
+            (SITE_CONFIG.appearance.defaultTheme === "auto" && prefersDark)
+          ? "dark"
+          : "light";
+
+    document.documentElement.dataset.theme = initialTheme;
+
+    const savedReduced = localStorage.getItem(REDUCED_MOTION_KEY);
+    if (savedReduced === "true") {
+      document.documentElement.dataset.reducedMotion = "true";
+    }
+
+    requestAnimationFrame(() => {
+      document.documentElement.classList.add("motion-ready");
+    });
+  }
+
+  toggleTheme() {
+    const next =
+      document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem(THEME_KEY, next);
+    this.syncThemeToggleUI();
+
+    // 同步更新首页首屏昼夜插画（浅色海岸/窗景插画 <-> 深色薄暮街角书店）
+    const heroImg = document.querySelector("[data-hero-bg]");
+    if (heroImg) {
+      const useAlt = localStorage.getItem(HERO_ALT_SCENE_KEY) === "true";
+      const dayImg =
+        useAlt && SITE_CONFIG.brand.heroBannerAltImage
+          ? SITE_CONFIG.brand.heroBannerAltImage
+          : SITE_CONFIG.brand.heroBannerImage;
+      heroImg.src =
+        next === "dark" && SITE_CONFIG.brand.heroBannerDarkImage
+          ? SITE_CONFIG.brand.heroBannerDarkImage
+          : dayImg;
+    }
+
+    // 若已挂载 Giscus 评论 iframe，同步通知其切换昼夜主题
+    const giscusFrame = document.querySelector("iframe.giscus-frame");
+    giscusFrame?.contentWindow?.postMessage(
+      { giscus: { setConfig: { theme: next === "dark" ? "dark_dimmed" : "light" } } },
+      "https://giscus.app"
+    );
+
+    this.showToast(next === "dark" ? "已切换至静谧夜空深色模式" : "已切换至清透晴空浅色模式");
+  }
+
+  toggleReducedMotion() {
+    const current = document.documentElement.dataset.reducedMotion === "true";
+    const next = !current;
+    document.documentElement.dataset.reducedMotion = String(next);
+    localStorage.setItem(REDUCED_MOTION_KEY, String(next));
+    this.particles?.syncLoopState();
+    this.syncReducedMotionUI();
+    this.showToast(next ? "已开启减少动态效果模式（关闭粒子与位移动画）" : "已恢复柔和动态效果");
+  }
+
+  /* ------------------------------ 顶部导航、抽屉与页脚初始化 ------------------------------ */
+
+  renderStaticChrome() {
+    document.querySelectorAll("[data-brand-title]").forEach((el) => {
+      el.textContent = SITE_CONFIG.brand.title;
+    });
+
+    const navList = document.getElementById("desktop-nav-links");
+    const mobileList = document.getElementById("mobile-drawer-links");
+
+    const isLocalHost =
+      window.location.hostname === "localhost" ||
+      window.location.hostname === "127.0.0.1";
+    const navItems = isLocalHost
+      ? [...SITE_CONFIG.navigation, { key: "studio", label: "✍️ 写作台", path: "#/studio" }]
+      : SITE_CONFIG.navigation;
+
+    if (navList) {
+      navList.innerHTML = navItems
+        .map(
+          (item) => `
+          <li>
+            <a href="${item.path}" class="nav-link" data-nav-key="${item.key}" data-internal-link>
+              ${escapeHtml(item.label)}
+            </a>
+          </li>
+        `
+        )
+        .join("");
+    }
+
+    if (mobileList) {
+      mobileList.innerHTML = navItems
+        .map(
+          (item) => `
+          <li>
+            <a href="${item.path}" class="mobile-drawer-link" data-nav-key="${item.key}" data-internal-link>
+              <span>${escapeHtml(item.label)}</span>
+              ${ICONS.arrowRight}
+            </a>
+          </li>
+        `
+        )
+        .join("");
+    }
+
+    const footerNote = document.getElementById("footer-note");
+    if (footerNote) {
+      const yearNow = new Date().getFullYear();
+      footerNote.textContent = `© ${SITE_CONFIG.brand.sinceYear}–${yearNow} ${SITE_CONFIG.brand.title} · By ${SITE_CONFIG.author.name} · ${SITE_CONFIG.brand.icpOrNote}`;
+    }
+
+    this.syncThemeToggleUI();
+    this.syncReducedMotionUI();
+  }
+
+  syncThemeToggleUI() {
+    const isDark = document.documentElement.dataset.theme === "dark";
+    document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
+      btn.setAttribute("aria-label", isDark ? "切换为浅色模式" : "切换为深色模式");
+      btn.setAttribute("title", isDark ? "切换为浅色模式" : "切换为深色模式");
+      btn.innerHTML = isDark
+        ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>`
+        : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`;
+    });
+  }
+
+  syncParticleToggleUI() {
+    const on = this.particles?.userEnabled;
+    document.querySelectorAll("[data-particle-toggle]").forEach((btn) => {
+      btn.classList.toggle("is-off", !on);
+      btn.setAttribute("aria-pressed", String(Boolean(on)));
+      btn.setAttribute("title", on ? "关闭首页晴空微光花瓣装饰" : "开启首页晴空微光花瓣装饰");
+      btn.setAttribute("aria-label", on ? "关闭漂浮装饰粒子" : "开启漂浮装饰粒子");
+    });
+  }
+
+  syncReducedMotionUI() {
+    const isReduced = document.documentElement.dataset.reducedMotion === "true";
+    document.querySelectorAll("[data-motion-toggle-label]").forEach((el) => {
+      el.textContent = isReduced ? "动态效果：已精简" : "减少动态效果";
+    });
+  }
+
+  /* ------------------------------ 全局事件绑定 ------------------------------ */
+
+  bindGlobalEvents() {
+    // 记录点击内部链接触发的主动导航（区分浏览器后退/前进按钮）
+    document.addEventListener("click", (e) => {
+      const internalLink = e.target.closest("a[href^='#/']");
+      if (internalLink) {
+        this.saveCurrentScroll();
+        this.isProgrammaticNav = true;
+        this.closeMobileDrawer();
+        this.closeMobileToc();
+      }
+
+      // 社交动作：复制邮箱或查看 RSS 订阅提示
+      const actionBtn = e.target.closest("[data-social-action]");
+      if (actionBtn) {
+        e.preventDefault();
+        const act = actionBtn.dataset.socialAction;
+        if (act === "copy-email") {
+          this.copyText(
+            SITE_CONFIG.author.email,
+            `已复制联系邮箱：${SITE_CONFIG.author.email}`
+          );
+        } else if (act === "open-bilibili") {
+          const biliCfg = SITE_CONFIG.author.bilibili || {};
+          const uid = String(biliCfg.uid || "").trim();
+          const appScheme = uid
+            ? `bilibili://space/${uid}`
+            : biliCfg.appUrl || "bilibili://user_center";
+          const webUrl = uid
+            ? `https://space.bilibili.com/${uid}`
+            : biliCfg.webUrl || "https://space.bilibili.com";
+
+          try {
+            const wakeFrame = document.createElement("iframe");
+            wakeFrame.style.display = "none";
+            wakeFrame.src = appScheme;
+            document.body.appendChild(wakeFrame);
+            setTimeout(() => wakeFrame.remove(), 1200);
+          } catch {}
+
+          window.open(webUrl, "_blank", "noopener,noreferrer");
+          this.showToast(
+            uid
+              ? `正在打开忆宸的哔哩哔哩主页 (UID: ${uid})`
+              : "正在唤起本机哔哩哔哩 App / 个人空间（可在 config.js 补充 UID 供访客直达）"
+          );
+        } else if (act === "rss-info") {
+          this.navigate("#/about");
+          setTimeout(() => {
+            this.showToast("可在关于页底部复制 RSS 订阅地址或接入静态 feed.xml");
+          }, 180);
+        }
+      }
+
+      // 代码一键复制
+      const copyCodeBtn = e.target.closest("[data-copy-code]");
+      if (copyCodeBtn) {
+        const pre = copyCodeBtn.closest(".code-block-card")?.querySelector("pre");
+        if (pre) {
+          this.copyText(pre.innerText, "代码已复制到剪贴板").then(() => {
+            copyCodeBtn.textContent = "已复制 ✓";
+            copyCodeBtn.classList.add("is-copied");
+            setTimeout(() => {
+              copyCodeBtn.textContent = "复制代码";
+              copyCodeBtn.classList.remove("is-copied");
+            }, 1800);
+          });
+        }
+      }
+
+      // 图片放大灯箱
+      const lightboxTarget = e.target.closest("[data-lightbox]");
+      if (lightboxTarget) {
+        const src = lightboxTarget.dataset.lightbox || lightboxTarget.getAttribute("src");
+        const caption =
+          lightboxTarget.dataset.caption || lightboxTarget.getAttribute("alt") || "";
+        this.openLightbox(src, caption);
+      }
+
+      // 目录锚点平滑跳转（不破坏 #/post/slug 路由）
+      const tocLink = e.target.closest("[data-toc-target]");
+      if (tocLink) {
+        e.preventDefault();
+        const headingId = tocLink.dataset.tocTarget;
+        const targetHeading = document.getElementById(headingId);
+        if (targetHeading) {
+          targetHeading.scrollIntoView({ behavior: "smooth", block: "start" });
+          this.closeMobileToc();
+        }
+      }
+    });
+
+    // 导航栏右侧控制按钮
+    document.querySelectorAll("[data-search-open]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        this.closeMobileDrawer();
+        this.searchModal.open();
+      });
+    });
+
+    document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
+      btn.addEventListener("click", () => this.toggleTheme());
+    });
+
+    document.querySelectorAll("[data-particle-toggle]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const enabled = this.particles.toggle();
+        this.syncParticleToggleUI();
+        this.showToast(
+          enabled ? "已开启首页稀疏微光与樱瓣装饰" : "已关闭漂浮装饰，界面保持纯净静态"
+        );
+      });
+    });
+
+    document.querySelectorAll("[data-motion-toggle]").forEach((btn) => {
+      btn.addEventListener("click", () => this.toggleReducedMotion());
+    });
+
+    // 移动端抽屉开关
+    document
+      .getElementById("mobile-menu-open")
+      ?.addEventListener("click", () => this.openMobileDrawer());
+    document
+      .getElementById("mobile-menu-close")
+      ?.addEventListener("click", () => this.closeMobileDrawer());
+    document
+      .getElementById("mobile-drawer-backdrop")
+      ?.addEventListener("click", () => this.closeMobileDrawer());
+
+    // 移动端文章目录开关
+    this.mobileTocBtn?.addEventListener("click", () => {
+      this.mobileTocSheet?.classList.toggle("is-open");
+    });
+
+    // 回到顶部
+    this.backToTopBtn?.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // 灯箱关闭
+    const lightboxBackdrop = document.getElementById("lightbox-backdrop");
+    lightboxBackdrop?.addEventListener("click", (e) => {
+      if (
+        e.target === lightboxBackdrop ||
+        e.target.closest("[data-lightbox-close]")
+      ) {
+        this.closeLightbox();
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        this.closeLightbox();
+        this.closeMobileDrawer();
+        this.closeMobileToc();
+      }
+    });
+
+    // 滚动监听：更新固定导航样式、回到顶部按钮与文章阅读进度/目录高亮
+    window.addEventListener(
+      "scroll",
+      () => {
+        this.syncHeaderAndScrollUI();
+      },
+      { passive: true }
+    );
+
+    // 路由监听：保留浏览器返回时的阅读位置
+    window.addEventListener("hashchange", () => {
+      const isPop = !this.isProgrammaticNav;
+      this.isProgrammaticNav = false;
+      this.handleRouteChange(isPop);
+    });
+  }
+
+  /* ------------------------------ 路由解析与页面切换 ------------------------------ */
+
+  saveCurrentScroll() {
+    if (this.currentRouteKey) {
+      this.scrollMemory.set(this.currentRouteKey, window.scrollY);
+    }
+  }
+
+  navigate(targetHash) {
+    if (window.location.hash === targetHash) return;
+    this.saveCurrentScroll();
+    this.isProgrammaticNav = true;
+    window.location.hash = targetHash;
+  }
+
+  parseHash() {
+    const raw = window.location.hash || "#/";
+    const normalized = raw.startsWith("#/") ? raw.slice(1) : "/";
+    const [pathname, queryStr = ""] = normalized.split("?");
+    const params = new URLSearchParams(queryStr);
+    return { fullKey: raw || "#/", pathname, params };
+  }
+
+  handleRouteChange(isPopNavigation = false) {
+    // 若是通过浏览器后退/前进触发，先保存离开前路由的滚动高度
+    if (isPopNavigation && this.currentRouteKey) {
+      this.scrollMemory.set(this.currentRouteKey, window.scrollY);
+    }
+
+    const { fullKey, pathname, params } = this.parseHash();
+    this.currentRouteKey = fullKey;
+
+    let activeNavKey = "home";
+    let pageTitle = SITE_CONFIG.brand.title;
+    let isArticleDetail = false;
+
+    if (pathname === "/" || pathname === "") {
+      activeNavKey = "home";
+      pageTitle = `${SITE_CONFIG.brand.title} — ${SITE_CONFIG.brand.typewriterSubtitle}`;
+      this.renderHomeView();
+    } else if (pathname === "/posts") {
+      activeNavKey = "posts";
+      pageTitle = `文章列表 · ${SITE_CONFIG.brand.title}`;
+      this.renderPostsView(params);
+    } else if (pathname.startsWith("/post/")) {
+      const slug = decodeURIComponent(pathname.replace("/post/", "").trim());
+      const post = POSTS_DATA.find((p) => p.slug === slug);
+      if (post) {
+        activeNavKey = "posts";
+        isArticleDetail = true;
+        pageTitle = `${post.title} · ${SITE_CONFIG.brand.title}`;
+        this.renderPostDetailView(post, params);
+      } else {
+        activeNavKey = "";
+        pageTitle = `404 未找到页面 · ${SITE_CONFIG.brand.title}`;
+        this.renderNotFoundView(pathname);
+      }
+    } else if (pathname === "/studio") {
+      activeNavKey = "studio";
+      isArticleDetail = true; // 写作预览时同样静默漂浮粒子，保证专注创作
+      pageTitle = `晴空写作台 · ${SITE_CONFIG.brand.title}`;
+      this.renderStudioView();
+    } else if (pathname === "/life") {
+      activeNavKey = "life";
+      pageTitle = `生活记录 · ${SITE_CONFIG.brand.title}`;
+      this.renderLifeView();
+    } else if (pathname === "/archives") {
+      activeNavKey = "archives";
+      pageTitle = `时间归档 · ${SITE_CONFIG.brand.title}`;
+      this.renderArchivesView();
+    } else if (pathname === "/friends") {
+      activeNavKey = "friends";
+      pageTitle = `友人帐 · ${SITE_CONFIG.brand.title}`;
+      this.renderFriendsView();
+    } else if (pathname === "/about") {
+      activeNavKey = "about";
+      pageTitle = `关于站主 · ${SITE_CONFIG.brand.title}`;
+      this.renderAboutView();
+    } else {
+      activeNavKey = "";
+      pageTitle = `404 页面走丢了 · ${SITE_CONFIG.brand.title}`;
+      this.renderNotFoundView(pathname);
+    }
+
+    document.title = pageTitle;
+
+    // 更新导航激活态
+    document.querySelectorAll("[data-nav-key]").forEach((el) => {
+      const isMatch = el.dataset.navKey === activeNavKey;
+      el.classList.toggle("is-active", isMatch);
+      if (isMatch) {
+        el.setAttribute("aria-current", "page");
+      } else {
+        el.removeAttribute("aria-current");
+      }
+    });
+
+    // 正文阅读区域自动关闭持续漂浮装饰，保持阅读稳定
+    this.particles?.setReadingMode(isArticleDetail);
+    this.progressTrack?.classList.toggle("is-active", isArticleDetail);
+    if (!isArticleDetail) {
+      this.mobileTocBtn?.classList.add("is-hidden");
+      this.closeMobileToc();
+    }
+
+    // 页面切换简短淡入
+    this.appRoot.classList.remove("view-fade-enter");
+    void this.appRoot.offsetWidth;
+    this.appRoot.classList.add("view-fade-enter");
+
+    // 恢复滚动位置（后退时回到阅读原位，新打开页面回到顶部）
+    if (isPopNavigation && this.scrollMemory.has(fullKey)) {
+      const targetY = this.scrollMemory.get(fullKey);
+      requestAnimationFrame(() => {
+        window.scrollTo({ top: targetY, behavior: "instant" });
+        this.syncHeaderAndScrollUI();
+      });
+    } else {
+      window.scrollTo({ top: 0, behavior: "instant" });
+      this.syncHeaderAndScrollUI();
+    }
+
+    this.setupScrollReveal();
+  }
+
+  /* ------------------------------ 公共组件模板生成器 ------------------------------ */
+
+  renderSocialButtonsHtml(className) {
+    return SITE_CONFIG.author.socials
+      .map((item) => {
+        const icon = ICONS[item.id] || ICONS.sparkle;
+        if (item.action) {
+          return `<button type="button" class="${className}" data-social-action="${item.action}" aria-label="${escapeHtml(item.label)}" title="${escapeHtml(item.label)}">${icon}</button>`;
+        }
+        return `<a href="${item.url}" class="${className}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(item.label)}" title="${escapeHtml(item.label)}">${icon}</a>`;
+      })
+      .join("");
+  }
+
+  renderPostCardHtml(post, index, showPinnedBadge = false) {
+    const isReversed = index % 2 === 1;
+    return `
+      <article class="post-card reveal-item ${isReversed ? "is-reversed" : ""}">
+        <a href="#/post/${post.slug}" class="post-card-cover" aria-label="阅读全文：${escapeHtml(post.title)}">
+          ${
+            showPinnedBadge && post.featured
+              ? `<span class="post-pinned-ribbon">${ICONS.sparkle} 精选推荐</span>`
+              : ""
+          }
+          <img
+            src="${post.cover}"
+            alt="${escapeHtml(post.title)} 封面插画"
+            loading="lazy"
+            decoding="async"
+            width="520"
+            height="320"
+          />
+        </a>
+        <div class="post-card-body">
+          <div>
+            <div class="post-card-top-meta">
+              <a href="#/posts?cat=${encodeURIComponent(post.category)}" class="category-pill" data-cat="${escapeHtml(post.category)}">
+                ${escapeHtml(post.category)}
+              </a>
+              <span class="meta-dot-item">${ICONS.calendar} ${post.date}</span>
+              <span class="meta-dot-item">${ICONS.clock} 约 ${post.readingMinutes} 分钟</span>
+            </div>
+            <h3 class="post-card-title" style="margin-top:10px;">
+              <a href="#/post/${post.slug}">${escapeHtml(post.title)}</a>
+            </h3>
+            <p class="post-card-excerpt" style="margin-top:8px;">
+              ${escapeHtml(post.summary)}
+            </p>
+          </div>
+          <div class="post-card-footer">
+            <div class="post-tag-row">
+              ${post.tags
+                .slice(0, 3)
+                .map(
+                  (tag) =>
+                    `<a href="#/posts?tag=${encodeURIComponent(tag)}" class="tag-chip">#${escapeHtml(tag)}</a>`
+                )
+                .join("")}
+            </div>
+            <a href="#/post/${post.slug}" class="post-read-link">
+              阅读全文 ${ICONS.arrowRight}
+            </a>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  renderSidebarHtml() {
+    const catCounts = getCategoryCounts();
+    const allTags = getAllTagsWithCount();
+    const recentPosts = [...POSTS_DATA]
+      .sort((a, b) => b.updated.localeCompare(a.updated))
+      .slice(0, 4);
+
+    return `
+      <aside class="side-column" aria-label="站主资料与侧边栏导航">
+        <!-- 1. 个人名片 -->
+        <section class="side-card profile-card reveal-item">
+          <div class="profile-avatar-wrap">
+            <img
+              src="${SITE_CONFIG.author.avatar}"
+              alt="${escapeHtml(SITE_CONFIG.author.name)} 的头像"
+              class="profile-avatar"
+              width="88"
+              height="88"
+            />
+            <span class="profile-status-dot" title="持续写作更新中"></span>
+          </div>
+          <h2 class="profile-name">${escapeHtml(SITE_CONFIG.author.name)}</h2>
+          <p class="profile-role">${escapeHtml(SITE_CONFIG.author.role)}</p>
+          <p class="profile-bio">${escapeHtml(SITE_CONFIG.author.bio)}</p>
+          <div class="profile-stats">
+            <a href="#/posts" class="profile-stat-item">
+              <span class="profile-stat-num">${POSTS_DATA.length}</span>
+              <span class="profile-stat-label">文章</span>
+            </a>
+            <a href="#/archives" class="profile-stat-item">
+              <span class="profile-stat-num">${SITE_CONFIG.categories.length}</span>
+              <span class="profile-stat-label">分类</span>
+            </a>
+            <a href="#/archives" class="profile-stat-item">
+              <span class="profile-stat-num">${allTags.length}</span>
+              <span class="profile-stat-label">标签</span>
+            </a>
+          </div>
+          <a href="#/about" class="profile-btn-primary">
+            认识站主 · 关于晴空手记
+          </a>
+          <div class="profile-social-row">
+            ${this.renderSocialButtonsHtml("profile-social-icon")}
+          </div>
+        </section>
+
+        <!-- 2. 简短公告 -->
+        <section class="side-card reveal-item">
+          <h3 class="widget-title">
+            ${ICONS.bell}
+            <span>${escapeHtml(SITE_CONFIG.author.announcement.title)}</span>
+          </h3>
+          <p class="notice-text">${escapeHtml(SITE_CONFIG.author.announcement.content)}</p>
+          <div class="notice-meta">
+            <span>📍 ${escapeHtml(SITE_CONFIG.author.location)}</span>
+            <span>${escapeHtml(SITE_CONFIG.author.announcement.updatedAt)}</span>
+          </div>
+        </section>
+
+        <!-- 3. 文章分类 -->
+        <section class="side-card reveal-item">
+          <h3 class="widget-title">
+            ${ICONS.folder}
+            <span>文章分类</span>
+          </h3>
+          <ul class="side-cat-list">
+            ${SITE_CONFIG.categories
+              .map(
+                (cat) => `
+              <li>
+                <a href="#/posts?cat=${encodeURIComponent(cat.name)}" class="side-cat-link">
+                  <span>${escapeHtml(cat.name)}</span>
+                  <span class="side-cat-count">${catCounts[cat.name] || 0}</span>
+                </a>
+              </li>
+            `
+              )
+              .join("")}
+          </ul>
+        </section>
+
+        <!-- 4. 最近更新（移动端精简隐藏以控制底部滚动长度） -->
+        <section class="side-card side-widget-secondary-mobile reveal-item">
+          <h3 class="widget-title">
+            ${ICONS.clock}
+            <span>最近更新</span>
+          </h3>
+          <ul class="recent-post-list">
+            ${recentPosts
+              .map(
+                (p) => `
+              <li class="recent-post-item">
+                <a href="#/post/${p.slug}">
+                  <img src="${p.cover}" alt="" class="recent-post-thumb" loading="lazy" width="58" height="46"/>
+                  <div>
+                    <span class="recent-post-title">${escapeHtml(p.title)}</span>
+                    <span class="recent-post-date">更新于 ${p.updated}</span>
+                  </div>
+                </a>
+              </li>
+            `
+              )
+              .join("")}
+          </ul>
+        </section>
+      </aside>
+    `;
+  }
+
+  renderSubpageBannerHtml({ breadcrumb, title, desc, cover }) {
+    const bgSrc = cover || SITE_CONFIG.brand.subpageBannerImage;
+    return `
+      <section class="subpage-banner">
+        <img src="${bgSrc}" alt="" class="subpage-banner-bg" aria-hidden="true" />
+        <div class="subpage-banner-scrim"></div>
+        <div class="subpage-banner-inner">
+          <nav class="subpage-breadcrumb" aria-label="面包屑导航">
+            <a href="#/">首页</a>
+            <span aria-hidden="true">/</span>
+            <span>${breadcrumb}</span>
+          </nav>
+          <h1 class="subpage-title">${escapeHtml(title)}</h1>
+          ${desc ? `<p class="subpage-desc">${escapeHtml(desc)}</p>` : ""}
+        </div>
+      </section>
+    `;
+  }
+
+  /* ------------------------------ 1. 首页视图 (Home) ------------------------------ */
+
+  renderHomeView() {
+    const isDark = document.documentElement.dataset.theme === "dark";
+    const useAltScene = localStorage.getItem(HERO_ALT_SCENE_KEY) === "true";
+    const dayHeroImg =
+      useAltScene && SITE_CONFIG.brand.heroBannerAltImage
+        ? SITE_CONFIG.brand.heroBannerAltImage
+        : SITE_CONFIG.brand.heroBannerImage;
+    const heroImg =
+      isDark && SITE_CONFIG.brand.heroBannerDarkImage
+        ? SITE_CONFIG.brand.heroBannerDarkImage
+        : dayHeroImg;
+
+    const featuredPosts = POSTS_DATA.filter((p) => p.featured).slice(
+      0,
+      SITE_CONFIG.appearance.homeFeaturedCount
+    );
+    const featuredSlugs = new Set(featuredPosts.map((p) => p.slug));
+    const latestPosts = POSTS_DATA.filter((p) => !featuredSlugs.has(p.slug)).slice(
+      0,
+      SITE_CONFIG.appearance.homeLatestCount
+    );
+
+    const subtitleFull = SITE_CONFIG.brand.typewriterSubtitle;
+
+    this.appRoot.innerHTML = `
+      <!-- 全屏大图晴空首屏（无强制开场等待） -->
+      <section class="hero-banner" aria-label="站点欢迎区">
+        <img
+          src="${heroImg}"
+          alt="窗边晴空与积云插画背景"
+          class="hero-bg-media"
+          data-hero-bg
+          fetchpriority="high"
+        />
+        <div class="hero-scrim"></div>
+
+        <div class="hero-content">
+          <span class="hero-kicker hero-entrance">${escapeHtml(SITE_CONFIG.brand.kicker)}</span>
+          <h1 class="hero-title hero-entrance">${escapeHtml(SITE_CONFIG.brand.title)}</h1>
+          <p class="hero-intro hero-entrance-delay-1">${escapeHtml(SITE_CONFIG.brand.intro)}</p>
+
+          <div class="hero-typewriter-wrap hero-entrance-delay-1" aria-label="${escapeHtml(subtitleFull)}">
+            <span id="typewriter-text">${this.hasPlayedTypewriter ? escapeHtml(subtitleFull) : ""}</span>
+            <span id="typewriter-cursor" class="typewriter-cursor ${this.hasPlayedTypewriter ? "is-done" : ""}" aria-hidden="true"></span>
+          </div>
+
+          <div class="hero-socials hero-entrance-delay-2" aria-label="社交与订阅链接">
+            ${this.renderSocialButtonsHtml("hero-social-link")}
+          </div>
+
+          <div class="hero-cta-group hero-entrance-delay-2">
+            <button type="button" class="btn-primary-hero" id="hero-start-reading">
+              <span>开始阅读</span>
+              ${ICONS.arrowRight}
+            </button>
+            <button type="button" class="btn-secondary-hero" id="hero-random-post">
+              <span>随机漫步一篇</span>
+            </button>
+            <button type="button" class="btn-secondary-hero" id="hero-switch-scene" title="在「海岸步道」与「窗边书桌」首屏插画间切换">
+              <span>切换首屏窗景</span>
+            </button>
+          </div>
+        </div>
+
+        <button type="button" class="hero-scroll-cue" id="hero-scroll-down" aria-label="向下滚动进入文章列表">
+          <span>SCROLL</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6"/>
+          </svg>
+        </button>
+
+        <div class="hero-wave-edge" aria-hidden="true">
+          <svg viewBox="0 0 1440 48" preserveAspectRatio="none">
+            <path d="M0,22 C360,52 1080,-6 1440,24 L1440,48 L0,48 Z"></path>
+          </svg>
+        </div>
+      </section>
+
+      <!-- 主阅读容器：1200px 宽，主栏 : 侧栏 ≈ 3 : 1 -->
+      <div class="page-container" id="home-reading-start">
+        <div class="blog-two-col">
+          <div class="main-column">
+            <!-- 精选文章区块 -->
+            <section aria-labelledby="featured-heading">
+              <div class="section-header">
+                <div class="section-title-group">
+                  <h2 class="section-title" id="featured-heading">精选文章</h2>
+                  <span class="section-badge is-pink">站主置顶推荐</span>
+                </div>
+                <a href="#/posts" class="section-more-link">全部 ${POSTS_DATA.length} 篇文章 ${ICONS.arrowRight}</a>
+              </div>
+              <div class="post-card-list">
+                ${featuredPosts
+                  .map((post, idx) => this.renderPostCardHtml(post, idx, true))
+                  .join("")}
+              </div>
+            </section>
+
+            <!-- 最新文章区块 -->
+            <section aria-labelledby="latest-heading">
+              <div class="section-header">
+                <div class="section-title-group">
+                  <h2 class="section-title" id="latest-heading">最新更新</h2>
+                  <span class="section-badge">技术 · 学习 · 生活</span>
+                </div>
+                <a href="#/archives" class="section-more-link">按时间归档 ${ICONS.arrowRight}</a>
+              </div>
+              <div class="post-card-list">
+                ${latestPosts
+                  .map((post, idx) =>
+                    this.renderPostCardHtml(post, idx + featuredPosts.length, false)
+                  )
+                  .join("")}
+              </div>
+
+              <div style="text-align:center; margin-top:26px;">
+                <a href="#/posts" class="btn-outline-sky">
+                  浏览全部文章与标签筛选 ${ICONS.arrowRight}
+                </a>
+              </div>
+            </section>
+          </div>
+
+          ${this.renderSidebarHtml()}
+        </div>
+      </div>
+    `;
+
+    // 绑定首屏按钮行为
+    const scrollToReading = () => {
+      document
+        .getElementById("home-reading-start")
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    document
+      .getElementById("hero-start-reading")
+      ?.addEventListener("click", scrollToReading);
+    document
+      .getElementById("hero-scroll-down")
+      ?.addEventListener("click", scrollToReading);
+    document
+      .getElementById("hero-random-post")
+      ?.addEventListener("click", () => {
+        const random =
+          POSTS_DATA[Math.floor(Math.random() * POSTS_DATA.length)];
+        this.navigate(`#/post/${random.slug}`);
+      });
+    document
+      .getElementById("hero-switch-scene")
+      ?.addEventListener("click", () => {
+        if (document.documentElement.dataset.theme === "dark") {
+          this.showToast("当前为深色夜空模式（薄暮街角场景），切回浅色模式可浏览双晴空插画");
+          return;
+        }
+        const currentAlt = localStorage.getItem(HERO_ALT_SCENE_KEY) === "true";
+        const nextAlt = !currentAlt;
+        localStorage.setItem(HERO_ALT_SCENE_KEY, String(nextAlt));
+        const heroBg = document.querySelector("[data-hero-bg]");
+        if (heroBg) {
+          heroBg.src = nextAlt
+            ? SITE_CONFIG.brand.heroBannerAltImage
+            : SITE_CONFIG.brand.heroBannerImage;
+        }
+        this.showToast(nextAlt ? "已切换首屏为「午后窗边书桌」插画" : "已切换首屏为「晴空海岸步道」插画");
+      });
+
+    this.runTypewriterOnce(subtitleFull);
+  }
+
+  runTypewriterOnce(text) {
+    if (this.hasPlayedTypewriter) return;
+    const textEl = document.getElementById("typewriter-text");
+    const cursorEl = document.getElementById("typewriter-cursor");
+    if (!textEl || !cursorEl) return;
+
+    const prefersReduced =
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      document.documentElement.dataset.reducedMotion === "true";
+
+    if (prefersReduced) {
+      textEl.textContent = text;
+      cursorEl.classList.add("is-done");
+      this.hasPlayedTypewriter = true;
+      return;
+    }
+
+    if (this.typewriterTimer) clearInterval(this.typewriterTimer);
+    let idx = 0;
+    this.typewriterTimer = window.setInterval(() => {
+      idx += 1;
+      textEl.textContent = text.slice(0, idx);
+      if (idx >= text.length) {
+        clearInterval(this.typewriterTimer);
+        this.typewriterTimer = null;
+        this.hasPlayedTypewriter = true;
+        setTimeout(() => {
+          cursorEl.classList.add("is-done");
+        }, 550);
+      }
+    }, 75);
+  }
+
+  /* ------------------------------ 2. 文章列表视图 (Posts) ------------------------------ */
+
+  renderPostsView(params) {
+    const activeCat = params.get("cat") || "全部";
+    const activeTag = params.get("tag") || "";
+    const keyword = (params.get("q") || "").trim();
+    const currentPage = Math.max(1, parseInt(params.get("page") || "1", 10) || 1);
+
+    const catCounts = getCategoryCounts();
+    const allTags = getAllTagsWithCount();
+
+    const filtered = POSTS_DATA.filter((post) => {
+      if (activeCat !== "全部" && post.category !== activeCat) return false;
+      if (activeTag && !post.tags.includes(activeTag)) return false;
+      if (keyword) {
+        const q = keyword.toLowerCase();
+        const inMeta =
+          post.title.toLowerCase().includes(q) ||
+          post.summary.toLowerCase().includes(q) ||
+          post.tags.some((t) => t.toLowerCase().includes(q));
+        if (!inMeta) return false;
+      }
+      return true;
+    });
+
+    const perPage = SITE_CONFIG.appearance.postsPerPage;
+    const totalPages = Math.max(1, Math.ceil(filtered.length / perPage));
+    const safePage = Math.min(currentPage, totalPages);
+    const pagedPosts = filtered.slice(
+      (safePage - 1) * perPage,
+      safePage * perPage
+    );
+
+    const buildQueryUrl = (overrides = {}) => {
+      const next = new URLSearchParams();
+      const cat = overrides.cat !== undefined ? overrides.cat : activeCat;
+      const tag = overrides.tag !== undefined ? overrides.tag : activeTag;
+      const q = overrides.q !== undefined ? overrides.q : keyword;
+      const page = overrides.page !== undefined ? overrides.page : 1;
+
+      if (cat && cat !== "全部") next.set("cat", cat);
+      if (tag) next.set("tag", tag);
+      if (q) next.set("q", q);
+      if (page > 1) next.set("page", String(page));
+
+      const qs = next.toString();
+      return qs ? `#/posts?${qs}` : "#/posts";
+    };
+
+    this.appRoot.innerHTML = `
+      ${this.renderSubpageBannerHtml({
+        breadcrumb: "文章列表",
+        title: activeCat === "全部" ? "全部文章与手记" : `分类：${activeCat}`,
+        desc: "涵盖技术实践、读书推导与日常随笔。支持按分类、标签与关键词组合筛选。"
+      })}
+
+      <div class="page-container">
+        <div class="blog-two-col">
+          <div class="main-column">
+            <!-- 分类、标签与关键词筛选控制台 -->
+            <section class="filter-panel" aria-label="文章筛选工具栏">
+              <div class="filter-top-row">
+                <div class="filter-tabs" role="tablist" aria-label="文章分类筛选">
+                  <button
+                    type="button"
+                    class="filter-tab-btn ${activeCat === "全部" ? "is-active" : ""}"
+                    data-cat-select="全部"
+                  >
+                    全部 <span>(${POSTS_DATA.length})</span>
+                  </button>
+                  ${SITE_CONFIG.categories
+                    .map(
+                      (c) => `
+                    <button
+                      type="button"
+                      class="filter-tab-btn ${activeCat === c.name ? "is-active" : ""}"
+                      data-cat-select="${escapeHtml(c.name)}"
+                    >
+                      ${escapeHtml(c.name)} <span>(${catCounts[c.name] || 0})</span>
+                    </button>
+                  `
+                    )
+                    .join("")}
+                </div>
+
+                <form class="filter-search-box" id="posts-inline-search-form">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  <input
+                    type="search"
+                    class="filter-search-input"
+                    id="posts-inline-search-input"
+                    placeholder="筛选标题、摘要或标签…"
+                    value="${escapeHtml(keyword)}"
+                    aria-label="在文章列表中搜索关键词"
+                  />
+                  ${
+                    keyword
+                      ? `<button type="button" class="filter-clear-btn" id="posts-clear-keyword" aria-label="清空搜索词">✕</button>`
+                      : ""
+                  }
+                </form>
+              </div>
+
+              <div class="filter-tags-row">
+                <span class="filter-tags-label">标签筛选：</span>
+                <button type="button" class="tag-chip ${!activeTag ? "is-active" : ""}" data-tag-select="">全部标签</button>
+                ${allTags
+                  .map(
+                    ([tag, count]) => `
+                  <button
+                    type="button"
+                    class="tag-chip ${activeTag === tag ? "is-active" : ""}"
+                    data-tag-select="${escapeHtml(tag)}"
+                  >
+                    #${escapeHtml(tag)} (${count})
+                  </button>
+                `
+                  )
+                  .join("")}
+              </div>
+            </section>
+
+            <!-- 筛选结果统计条 -->
+            <div style="display:flex; align-items:center; justify-content:space-between; font-size:0.88rem; color:var(--text-muted); padding: 0 4px;">
+              <span>
+                共匹配到 <strong style="color:var(--text-heading);">${filtered.length}</strong> 篇文章
+                ${activeTag ? ` · 当前标签「#${escapeHtml(activeTag)}」` : ""}
+                ${keyword ? ` · 关键词「${escapeHtml(keyword)}」` : ""}
+              </span>
+              ${
+                activeCat !== "全部" || activeTag || keyword
+                  ? `<a href="#/posts" style="color:var(--color-primary); font-weight:600;">重置筛选</a>`
+                  : `<span>第 ${safePage} / ${totalPages} 页</span>`
+              }
+            </div>
+
+            <!-- 列表内容或无结果状态 -->
+            <div id="posts-results-slot">
+              ${
+                pagedPosts.length > 0
+                  ? `<div class="post-card-list">
+                      ${pagedPosts
+                        .map((post, idx) =>
+                          this.renderPostCardHtml(post, idx, true)
+                        )
+                        .join("")}
+                    </div>`
+                  : `<div class="empty-state-card">
+                      <div class="empty-state-icon" aria-hidden="true">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><path d="M12 13v4"/><path d="M12 9h.01"/></svg>
+                      </div>
+                      <h2 class="empty-state-title">没有找到符合当前筛选条件的文章</h2>
+                      <p class="empty-state-desc">可以尝试减少标签限制、更换搜索词，或一键重置查看全部文章。</p>
+                      <a href="#/posts" class="btn-outline-sky">重置全部筛选条件</a>
+                    </div>`
+              }
+            </div>
+
+            <!-- 分页器 -->
+            ${
+              totalPages > 1
+                ? `<nav class="pagination-bar" aria-label="文章列表分页">
+                    <button
+                      type="button"
+                      class="page-btn"
+                      ${safePage <= 1 ? "disabled" : ""}
+                      data-page-goto="${safePage - 1}"
+                    >
+                      ← 上一页
+                    </button>
+                    ${Array.from({ length: totalPages }, (_, i) => i + 1)
+                      .map(
+                        (pNum) => `
+                      <button
+                        type="button"
+                        class="page-btn ${pNum === safePage ? "is-active" : ""}"
+                        data-page-goto="${pNum}"
+                        aria-current="${pNum === safePage ? "page" : "false"}"
+                      >
+                        ${pNum}
+                      </button>
+                    `
+                      )
+                      .join("")}
+                    <button
+                      type="button"
+                      class="page-btn"
+                      ${safePage >= totalPages ? "disabled" : ""}
+                      data-page-goto="${safePage + 1}"
+                    >
+                      下一页 →
+                    </button>
+                  </nav>`
+                : ""
+            }
+          </div>
+
+          ${this.renderSidebarHtml()}
+        </div>
+      </div>
+    `;
+
+    // 绑定筛选与骨架轻微反馈
+    const applyFilterWithSkeleton = (targetHash) => {
+      const slot = document.getElementById("posts-results-slot");
+      if (slot && document.documentElement.dataset.reducedMotion !== "true") {
+        slot.innerHTML = `<div class="post-card-list"><div class="skeleton-card"></div><div class="skeleton-card"></div></div>`;
+        setTimeout(() => this.navigate(targetHash), 130);
+      } else {
+        this.navigate(targetHash);
+      }
+    };
+
+    this.appRoot.querySelectorAll("[data-cat-select]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        applyFilterWithSkeleton(
+          buildQueryUrl({ cat: btn.dataset.catSelect, page: 1 })
+        );
+      });
+    });
+
+    this.appRoot.querySelectorAll("[data-tag-select]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const chosen = btn.dataset.tagSelect;
+        const nextTag = chosen === activeTag ? "" : chosen;
+        applyFilterWithSkeleton(buildQueryUrl({ tag: nextTag, page: 1 }));
+      });
+    });
+
+    this.appRoot.querySelectorAll("[data-page-goto]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetPage = parseInt(btn.dataset.pageGoto, 10);
+        this.navigate(buildQueryUrl({ page: targetPage }));
+      });
+    });
+
+    const searchForm = document.getElementById("posts-inline-search-form");
+    const searchInput = document.getElementById("posts-inline-search-input");
+    searchForm?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      this.navigate(buildQueryUrl({ q: searchInput.value.trim(), page: 1 }));
+    });
+    document
+      .getElementById("posts-clear-keyword")
+      ?.addEventListener("click", () => {
+        this.navigate(buildQueryUrl({ q: "", page: 1 }));
+      });
+  }
+
+  /* ------------------------------ 3. 文章详情视图 (Post Detail) ------------------------------ */
+
+  renderPostDetailView(post, params = new URLSearchParams()) {
+    const idx = POSTS_DATA.findIndex((p) => p.slug === post.slug);
+    const prevPost = idx > 0 ? POSTS_DATA[idx - 1] : null;
+    const nextPost = idx < POSTS_DATA.length - 1 ? POSTS_DATA[idx + 1] : null;
+
+    const relatedPosts = POSTS_DATA.filter((p) => p.slug !== post.slug)
+      .map((p) => {
+        let score = p.category === post.category ? 2 : 0;
+        p.tags.forEach((t) => {
+          if (post.tags.includes(t)) score += 3;
+        });
+        return { post: p, score };
+      })
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 3)
+      .map((item) => item.post);
+
+    this.appRoot.innerHTML = `
+      <!-- 紧凑文章头图，快速进入正文 -->
+      <header class="subpage-banner">
+        <img src="${post.cover}" alt="" class="subpage-banner-bg" aria-hidden="true" />
+        <div class="subpage-banner-scrim"></div>
+        <div class="subpage-banner-inner" style="max-width: 1140px;">
+          <nav class="subpage-breadcrumb" aria-label="面包屑导航">
+            <a href="#/">首页</a>
+            <span aria-hidden="true">/</span>
+            <a href="#/posts?cat=${encodeURIComponent(post.category)}">${escapeHtml(post.category)}</a>
+            <span aria-hidden="true">/</span>
+            <span>正文阅读</span>
+          </nav>
+          <h1 class="subpage-title" style="max-width: 860px;">${escapeHtml(post.title)}</h1>
+          <div class="article-meta-bar">
+            <span class="article-meta-chip">${ICONS.calendar} 发布于 ${post.date}</span>
+            <span class="article-meta-chip">↻ 更新于 ${post.updated}</span>
+            <span class="article-meta-chip">${ICONS.clock} 约 ${post.readingMinutes} 分钟（${post.wordCount} 字）</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="article-layout">
+        <article class="article-main-surface">
+          <div class="article-prose-container">
+            <!-- 顶部标签条与阅读辅助小开关（字号调节 & 链接复制） -->
+            <div class="reading-assist-bar">
+              <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+                <a href="#/posts?cat=${encodeURIComponent(post.category)}" class="category-pill" data-cat="${escapeHtml(post.category)}">
+                  ${escapeHtml(post.category)}
+                </a>
+                ${post.tags
+                  .map(
+                    (t) =>
+                      `<a href="#/posts?tag=${encodeURIComponent(t)}" class="tag-chip">#${escapeHtml(t)}</a>`
+                  )
+                  .join("")}
+              </div>
+              <div class="reading-tools-group" aria-label="正文阅读辅助工具">
+                <button
+                  type="button"
+                  class="reading-tool-btn ${localStorage.getItem(LARGE_PROSE_KEY) === "true" ? "is-active" : ""}"
+                  id="toggle-prose-size-btn"
+                  title="切换标准字号或舒适大字模式"
+                >
+                  Aa ${localStorage.getItem(LARGE_PROSE_KEY) === "true" ? "大字阅读中" : "舒适大字"}
+                </button>
+                <button type="button" class="reading-tool-btn" id="copy-post-url-btn" title="复制本文分享链接">
+                  🔗 复制链接
+                </button>
+              </div>
+            </div>
+
+            <!-- 正文内容（760px 宽，17px 字号，1.82 行高） -->
+            <div class="prose ${localStorage.getItem(LARGE_PROSE_KEY) === "true" ? "is-large-font" : ""}" id="article-prose-body">
+              ${post.content}
+            </div>
+
+            <!-- 版权与署名说明 -->
+            <div class="article-license-box">
+              <div><strong>本文作者：</strong>${escapeHtml(SITE_CONFIG.author.name)}（${escapeHtml(SITE_CONFIG.brand.title)}）</div>
+              <div><strong>版权声明：</strong>除特别注明外，本站原创文章采用 CC BY-NC-SA 4.0 许可协议，转载请注明出处与原文链接。</div>
+            </div>
+
+            <!-- 上一篇 / 下一篇 -->
+            <nav class="prev-next-grid" aria-label="上一篇与下一篇文章">
+              ${
+                prevPost
+                  ? `<a href="#/post/${prevPost.slug}" class="prev-next-card">
+                      <span class="prev-next-label">← 上一篇（更新）</span>
+                      <span class="prev-next-title">${escapeHtml(prevPost.title)}</span>
+                    </a>`
+                  : `<div class="prev-next-card" style="opacity:0.6;">
+                      <span class="prev-next-label">← 上一篇</span>
+                      <span class="prev-next-title">已经是最新一篇文章啦</span>
+                    </div>`
+              }
+              ${
+                nextPost
+                  ? `<a href="#/post/${nextPost.slug}" class="prev-next-card" style="text-align:right;">
+                      <span class="prev-next-label">下一篇（更早） →</span>
+                      <span class="prev-next-title">${escapeHtml(nextPost.title)}</span>
+                    </a>`
+                  : `<div class="prev-next-card" style="text-align:right; opacity:0.6;">
+                      <span class="prev-next-label">下一篇 →</span>
+                      <span class="prev-next-title">已经是第一篇存档文章啦</span>
+                    </div>`
+              }
+            </nav>
+
+            <!-- 相关文章推荐 -->
+            <section style="margin-top:34px;" aria-labelledby="related-posts-heading">
+              <h2 class="widget-title" id="related-posts-heading" style="font-size:1.08rem;">
+                ${ICONS.sparkle}
+                <span>相关阅读推荐</span>
+              </h2>
+              <div class="related-posts-grid">
+                ${relatedPosts
+                  .map(
+                    (rp) => `
+                  <a href="#/post/${rp.slug}" class="related-mini-card">
+                    <img src="${rp.cover}" alt="${escapeHtml(rp.title)}" loading="lazy" />
+                    <div class="related-mini-body">
+                      <span style="font-size:0.74rem; color:var(--color-primary); font-weight:600;">${escapeHtml(rp.category)}</span>
+                      <div class="related-mini-title" style="margin-top:4px;">${escapeHtml(rp.title)}</div>
+                    </div>
+                  </a>
+                `
+                  )
+                  .join("")}
+              </div>
+            </section>
+
+            <!-- 外部评论服务接入位（支持配置后自动挂载真实 Giscus 评论组件） -->
+            <section id="article-comments-slot" style="margin-top:36px; padding:22px; border-radius:12px; border:1px dashed var(--border-strong); background:var(--bg-card-subtle);">
+              <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+                <strong style="color:var(--text-heading);">💬 读者留言区</strong>
+                <span class="section-badge">${escapeHtml(SITE_CONFIG.integrations.comments.provider)}</span>
+              </div>
+              <p style="margin:0; font-size:0.88rem; color:var(--text-secondary); line-height:1.68;">
+                ${escapeHtml(SITE_CONFIG.integrations.comments.guide)}
+              </p>
+            </section>
+          </div>
+        </article>
+
+        <!-- 右侧固定目录 (Sticky TOC) -->
+        <aside class="article-toc-aside" aria-label="文章章节目录">
+          <div class="toc-card">
+            <div class="toc-header">
+              <strong style="font-size:0.94rem; color:var(--text-heading);">文章目录</strong>
+              <span class="toc-progress-pill" data-reading-percent>0%</span>
+            </div>
+            <ul class="toc-list" id="desktop-toc-list"></ul>
+          </div>
+          <a href="#/posts" class="side-card" style="padding:14px 18px; font-size:0.88rem; font-weight:600; color:var(--text-secondary); display:flex; align-items:center; justify-content:space-between;">
+            <span>← 返回文章列表</span>
+            <span>${POSTS_DATA.length} 篇</span>
+          </a>
+        </aside>
+      </div>
+    `;
+
+    this.buildArticleToc(post.slug);
+    this.mountGiscusIfEnabled(post);
+
+    // 若 URL 带有 ?sec=章节ID，渲染后自动平滑滚动至对应小节
+    const targetSec = params.get("sec");
+    if (targetSec) {
+      setTimeout(() => {
+        document
+          .getElementById(targetSec)
+          ?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 120);
+    }
+
+    document
+      .getElementById("toggle-prose-size-btn")
+      ?.addEventListener("click", (e) => {
+        const proseEl = document.getElementById("article-prose-body");
+        if (!proseEl) return;
+        const isLarge = proseEl.classList.toggle("is-large-font");
+        localStorage.setItem(LARGE_PROSE_KEY, String(isLarge));
+        e.currentTarget.classList.toggle("is-active", isLarge);
+        e.currentTarget.textContent = isLarge ? "Aa 大字阅读中" : "Aa 舒适大字";
+        this.showToast(isLarge ? "已切换为 18.5px 舒适大字阅读模式" : "已恢复 17px 标准阅读字号");
+      });
+
+    document
+      .getElementById("copy-post-url-btn")
+      ?.addEventListener("click", () => {
+        this.copyText(window.location.href, "已复制本文分享链接");
+      });
+  }
+
+  buildArticleToc(postSlug = "") {
+    const prose = document.getElementById("article-prose-body");
+    const desktopToc = document.getElementById("desktop-toc-list");
+    if (!prose || !desktopToc) return;
+
+    const headings = Array.from(prose.querySelectorAll("h2, h3"));
+    if (headings.length === 0) {
+      desktopToc.innerHTML = `<li style="font-size:0.84rem; color:var(--text-muted);">本文为短篇随记，无多级章节</li>`;
+      this.mobileTocBtn?.classList.add("is-hidden");
+      return;
+    }
+
+    const itemsHtml = headings
+      .map((h, i) => {
+        if (!h.id) h.id = `heading-${i}`;
+        const cleanTitleText = h.textContent.trim();
+        const level = h.tagName === "H3" ? "3" : "2";
+
+        // 为正文小节标题挂载悬停可点击的 # 章节直达链接复制按钮
+        if (postSlug && !h.querySelector(".heading-anchor-btn")) {
+          const anchorBtn = document.createElement("button");
+          anchorBtn.type = "button";
+          anchorBtn.className = "heading-anchor-btn";
+          anchorBtn.textContent = "#";
+          anchorBtn.title = "复制本小节直达分享链接";
+          anchorBtn.setAttribute("aria-label", `复制章节「${cleanTitleText}」直达链接`);
+          anchorBtn.addEventListener("click", () => {
+            const base = `${window.location.origin}${window.location.pathname}`;
+            const deepUrl = `${base}#/post/${encodeURIComponent(postSlug)}?sec=${encodeURIComponent(h.id)}`;
+            this.copyText(deepUrl, `已复制章节直达链接：#${h.id}`);
+          });
+          h.appendChild(anchorBtn);
+        }
+
+        return `
+          <li>
+            <a href="#${h.id}" class="toc-link ${i === 0 ? "is-active" : ""}" data-toc-target="${h.id}" data-level="${level}">
+              ${escapeHtml(cleanTitleText)}
+            </a>
+          </li>
+        `;
+      })
+      .join("");
+
+    desktopToc.innerHTML = itemsHtml;
+
+    // 同步渲染移动端可收起目录面板
+    if (this.mobileTocSheet) {
+      this.mobileTocSheet.innerHTML = `
+        <div class="toc-header">
+          <strong style="font-size:0.92rem; color:var(--text-heading);">章节目录</strong>
+          <span class="toc-progress-pill" data-reading-percent>0%</span>
+        </div>
+        <ul class="toc-list">${itemsHtml}</ul>
+      `;
+    }
+
+    if (window.innerWidth <= 992) {
+      this.mobileTocBtn?.classList.remove("is-hidden");
+    } else {
+      this.mobileTocBtn?.classList.add("is-hidden");
+    }
+  }
+
+  mountGiscusIfEnabled(post) {
+    const cfg = SITE_CONFIG.integrations?.comments;
+    const slot = document.getElementById("article-comments-slot");
+    if (!cfg?.enabled || !cfg.repo || !cfg.repoId || !cfg.categoryId || !slot) {
+      return;
+    }
+
+    slot.style.borderStyle = "solid";
+    slot.innerHTML = `<div class="giscus"></div>`;
+    const script = document.createElement("script");
+    script.src = "https://giscus.app/client.js";
+    script.async = true;
+    script.crossOrigin = "anonymous";
+    script.setAttribute("data-repo", cfg.repo);
+    script.setAttribute("data-repo-id", cfg.repoId);
+    script.setAttribute("data-category", cfg.category || "Announcements");
+    script.setAttribute("data-category-id", cfg.categoryId);
+    script.setAttribute("data-mapping", "specific");
+    script.setAttribute("data-term", post.slug);
+    script.setAttribute("data-reactions-enabled", "1");
+    script.setAttribute("data-emit-metadata", "0");
+    script.setAttribute("data-input-position", "top");
+    script.setAttribute(
+      "data-theme",
+      document.documentElement.dataset.theme === "dark" ? "dark_dimmed" : "light"
+    );
+    script.setAttribute("data-lang", "zh-CN");
+    slot.appendChild(script);
+  }
+
+  renderStudioView() {
+    this.appRoot.innerHTML = `
+      ${this.renderSubpageBannerHtml({
+        breadcrumb: "本地写作台",
+        title: "晴空写作台 · Markdown 实时创作",
+        desc: "左侧编写 YAML 元信息与 Markdown，右侧 1:1 实时预览晴空手记排版效果，草稿自动保存不丢失。",
+        cover: "./assets/images/cover-study-desk.jpg"
+      })}
+      <div id="studio-mount-root"></div>
+    `;
+    const mountRoot = document.getElementById("studio-mount-root");
+    if (mountRoot) {
+      mountStudioView(mountRoot, {
+        showToast: (msg) => this.showToast(msg),
+        copyText: (txt, msg) => this.copyText(txt, msg)
+      });
+    }
+  }
+
+  /* ------------------------------ 4. 生活记录视图 (Life) ------------------------------ */
+
+  renderLifeView() {
+    const albumCategories = [
+      "全部",
+      ...new Set(LIFE_DATA.albums.map((a) => a.category))
+    ];
+
+    const filteredAlbums =
+      this.activeAlbumFilter === "全部"
+        ? LIFE_DATA.albums
+        : LIFE_DATA.albums.filter((a) => a.category === this.activeAlbumFilter);
+
+    this.appRoot.innerHTML = `
+      ${this.renderSubpageBannerHtml({
+        breadcrumb: "生活记录",
+        title: "晴空日常 · 说说与光影切片",
+        desc: "在代码之外，记录最近读过的书、散步遇见的云层，以及书桌与旅途里的微小欢喜。",
+        cover: "./assets/images/cover-sunset-town.jpg"
+      })}
+
+      <div class="page-container">
+        <!-- 最近在读、在看、在听 三张小卡片 -->
+        <section aria-labelledby="media-now-heading">
+          <div class="section-header">
+            <div class="section-title-group">
+              <h2 class="section-title" id="media-now-heading">最近在读 · 在看 · 在听</h2>
+              <span class="section-badge is-pink">近期精神食粮</span>
+            </div>
+          </div>
+          <div class="media-now-grid">
+            ${LIFE_DATA.mediaNow
+              .map(
+                (item) => `
+              <article class="media-now-card reveal-item">
+                <div class="media-now-header">
+                  <span>${escapeHtml(item.type)}</span>
+                  <span class="media-now-status">${escapeHtml(item.status)}</span>
+                </div>
+                <h3 class="media-now-title">${escapeHtml(item.title)}</h3>
+                <div class="media-now-creator">${escapeHtml(item.creator)}</div>
+                <p class="media-now-note">${escapeHtml(item.note)}</p>
+              </article>
+            `
+              )
+              .join("")}
+          </div>
+        </section>
+
+        <!-- 核心双栏：左侧说说时间线 + 右侧光影日常相册 -->
+        <div class="life-grid-layout">
+          <section aria-labelledby="moments-heading">
+            <div class="section-header">
+              <div class="section-title-group">
+                <h2 class="section-title" id="moments-heading">晴空碎碎念</h2>
+                <span class="section-badge">${LIFE_DATA.moments.length} 条瞬间</span>
+              </div>
+            </div>
+
+            <div class="moments-timeline">
+              ${LIFE_DATA.moments
+                .map((m) => {
+                  const isLiked = this.likedMoments.has(m.id);
+                  const count = m.likes + (isLiked ? 1 : 0);
+                  return `
+                  <article class="moment-card reveal-item">
+                    <div class="moment-header">
+                      <time class="moment-time">${escapeHtml(m.time)}</time>
+                      <span class="moment-mood">${escapeHtml(m.weather)}</span>
+                    </div>
+                    <p class="moment-text">${escapeHtml(m.text)}</p>
+                    ${
+                      m.image
+                        ? `<div class="moment-photo">
+                            <img
+                              src="${m.image}"
+                              alt="${escapeHtml(m.imageCaption || "日常随手拍")}"
+                              loading="lazy"
+                              data-lightbox="${m.image}"
+                              data-caption="${escapeHtml(m.imageCaption || m.text)}"
+                            />
+                          </div>`
+                        : ""
+                    }
+                    <div class="moment-footer">
+                      <span>来自 晴空手记 · 日常速记</span>
+                      <button
+                        type="button"
+                        class="moment-like-btn ${isLiked ? "is-liked" : ""}"
+                        data-like-moment="${m.id}"
+                        aria-pressed="${isLiked}"
+                      >
+                        <span>${isLiked ? "♥ 已喜欢" : "♡ 喜欢"}</span>
+                        <span>${count}</span>
+                      </button>
+                    </div>
+                  </article>
+                `;
+                })
+                .join("")}
+            </div>
+          </section>
+
+          <section aria-labelledby="album-heading">
+            <div class="section-header" style="flex-wrap:wrap;">
+              <div class="section-title-group">
+                <h2 class="section-title" id="album-heading">日常光影相册</h2>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px;" role="tablist" aria-label="相册主题筛选">
+                ${albumCategories
+                  .map(
+                    (cat) => `
+                  <button
+                    type="button"
+                    class="tag-chip ${this.activeAlbumFilter === cat ? "is-active" : ""}"
+                    data-album-cat="${escapeHtml(cat)}"
+                  >
+                    ${escapeHtml(cat)}
+                  </button>
+                `
+                  )
+                  .join("")}
+              </div>
+            </div>
+
+            <div class="album-grid">
+              ${filteredAlbums
+                .map(
+                  (alb) => `
+                <figure class="album-item reveal-item" style="margin:0;" data-lightbox="${alb.image}" data-caption="${escapeHtml(`${alb.title} · ${alb.location} (${alb.exif})`)}">
+                  <img src="${alb.image}" alt="${escapeHtml(alb.title)}" loading="lazy" />
+                  <figcaption class="album-caption">
+                    <h3 class="album-title">${escapeHtml(alb.title)}</h3>
+                    <div class="album-exif">
+                      <span>📍 ${escapeHtml(alb.location)}</span>
+                      <span>${escapeHtml(alb.exif)}</span>
+                    </div>
+                  </figcaption>
+                </figure>
+              `
+                )
+                .join("")}
+            </div>
+          </section>
+        </div>
+      </div>
+    `;
+
+    this.appRoot.querySelectorAll("[data-like-moment]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.likeMoment;
+        if (this.likedMoments.has(id)) {
+          this.likedMoments.delete(id);
+        } else {
+          this.likedMoments.add(id);
+          this.showToast("感谢喜欢这条日常碎片 ♡");
+        }
+        localStorage.setItem(
+          LIKED_MOMENTS_KEY,
+          JSON.stringify([...this.likedMoments])
+        );
+        this.renderLifeView();
+        this.setupScrollReveal();
+      });
+    });
+
+    this.appRoot.querySelectorAll("[data-album-cat]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        this.activeAlbumFilter = btn.dataset.albumCat;
+        this.renderLifeView();
+        this.setupScrollReveal();
+      });
+    });
+  }
+
+  /* ------------------------------ 5. 归档视图 (Archives) ------------------------------ */
+
+  renderArchivesView() {
+    const catCounts = getCategoryCounts();
+    const allTags = getAllTagsWithCount();
+
+    // 按 年 -> 月 分组排序
+    const sorted = [...POSTS_DATA].sort((a, b) => b.date.localeCompare(a.date));
+    const yearMap = new Map();
+
+    sorted.forEach((post) => {
+      const [year, month] = post.date.split("-");
+      if (!yearMap.has(year)) yearMap.set(year, new Map());
+      const monthMap = yearMap.get(year);
+      if (!monthMap.has(month)) monthMap.set(month, []);
+      monthMap.get(month).push(post);
+    });
+
+    const totalWords = POSTS_DATA.reduce((sum, p) => {
+      const n = parseInt(String(p.wordCount).replace(/,/g, ""), 10) || 0;
+      return sum + n;
+    }, 0);
+    const totalCount = Math.max(1, POSTS_DATA.length);
+    const techPct = Math.round(((catCounts["技术实践"] || 0) / totalCount) * 100);
+    const studyPct = Math.round(((catCounts["学习笔记"] || 0) / totalCount) * 100);
+    const lifePct = Math.max(0, 100 - techPct - studyPct);
+
+    this.appRoot.innerHTML = `
+      ${this.renderSubpageBannerHtml({
+        breadcrumb: "时间归档",
+        title: `文章归档 · 共 ${POSTS_DATA.length} 篇（累计约 ${totalWords.toLocaleString()} 字）`,
+        desc: "按年份与月份回溯写下的每一篇笔记，亦可直接通过分类占比或标签快速跳转。"
+      })}
+
+      <div class="page-container">
+        <div class="blog-two-col">
+          <div class="main-column" style="gap: 20px;">
+            <!-- 顶部长期写作积累比例条 + 快速分类与标签跳转面板 -->
+            <section class="side-card reveal-item" style="padding: 22px 26px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                <h2 class="widget-title" style="margin:0;">长期写作构成与标签速览</h2>
+                <span style="font-size:0.82rem; color:var(--text-muted);">累计 ${POSTS_DATA.length} 篇 · 约 ${totalWords.toLocaleString()} 字</span>
+              </div>
+              <div style="display:flex; height:8px; border-radius:999px; overflow:hidden; margin-bottom:16px; background:var(--bg-card-subtle);" aria-hidden="true">
+                <span style="width:${techPct}%; background:var(--color-primary);" title="技术实践 ${techPct}%"></span>
+                <span style="width:${studyPct}%; background:#3cb38a;" title="学习笔记 ${studyPct}%"></span>
+                <span style="width:${lifePct}%; background:var(--color-pink);" title="生活随记 ${lifePct}%"></span>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+                ${SITE_CONFIG.categories
+                  .map(
+                    (c) => `
+                  <a href="#/posts?cat=${encodeURIComponent(c.name)}" class="filter-tab-btn">
+                    ${escapeHtml(c.name)} <strong>${catCounts[c.name] || 0}</strong>
+                  </a>
+                `
+                  )
+                  .join("")}
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                ${allTags
+                  .map(
+                    ([tag, count]) => `
+                  <a href="#/posts?tag=${encodeURIComponent(tag)}" class="tag-chip">
+                    #${escapeHtml(tag)} (${count})
+                  </a>
+                `
+                  )
+                  .join("")}
+              </div>
+            </section>
+
+            <!-- 年份与月份归档卡片 -->
+            ${Array.from(yearMap.entries())
+              .map(([year, monthMap]) => {
+                let yearTotal = 0;
+                monthMap.forEach((arr) => (yearTotal += arr.length));
+                return `
+                  <section class="archive-year-card reveal-item" aria-label="${year} 年归档">
+                    <h2 class="archive-year-heading">
+                      <span>${year} 年</span>
+                      <span class="archive-year-count">共 ${yearTotal} 篇记录</span>
+                    </h2>
+                    ${Array.from(monthMap.entries())
+                      .map(
+                        ([month, list]) => `
+                      <div class="archive-month-group">
+                        <h3 class="archive-month-label">${parseInt(month, 10)} 月（${list.length} 篇）</h3>
+                        <ul class="archive-entry-list">
+                          ${list
+                            .map(
+                              (p) => `
+                            <li>
+                              <a href="#/post/${p.slug}" class="archive-entry-link">
+                                <div class="archive-entry-left">
+                                  <span class="archive-entry-date">${p.date.slice(5)}</span>
+                                  <span class="category-pill" data-cat="${escapeHtml(p.category)}">${escapeHtml(p.category)}</span>
+                                  <span class="archive-entry-title">${escapeHtml(p.title)}</span>
+                                </div>
+                                <span style="font-size:0.8rem; color:var(--text-muted); flex-shrink:0;">约 ${p.readingMinutes} 分钟</span>
+                              </a>
+                            </li>
+                          `
+                            )
+                            .join("")}
+                        </ul>
+                      </div>
+                    `
+                      )
+                      .join("")}
+                  </section>
+                `;
+              })
+              .join("")}
+          </div>
+
+          ${this.renderSidebarHtml()}
+        </div>
+      </div>
+    `;
+  }
+
+  /* ------------------------------ 6. 友链视图 (Friends) ------------------------------ */
+
+  renderFriendsView() {
+    const infoSnippet = `名称：${FRIENDS_DATA.mySiteInfo.name}\n简介：${FRIENDS_DATA.mySiteInfo.desc}\n地址：${FRIENDS_DATA.mySiteInfo.url}\n头像：${FRIENDS_DATA.mySiteInfo.avatar}`;
+
+    this.appRoot.innerHTML = `
+      ${this.renderSubpageBannerHtml({
+        breadcrumb: "友人帐",
+        title: "友人帐 · 互联网上的邻居们",
+        desc: "在各自独立的小站里认真写字的人，总会隔着晴空遥遥相遇。"
+      })}
+
+      <div class="page-container">
+        <div class="about-card reveal-item" style="padding: 16px 22px; background: var(--color-primary-soft); border-color: var(--color-primary-border);">
+          <p style="margin:0; font-size:0.9rem; color:var(--text-primary);">
+            <strong>📌 演示标注：</strong>${escapeHtml(FRIENDS_DATA.notice)}
+          </p>
+        </div>
+
+        <section aria-labelledby="friends-list-heading" style="margin-bottom:28px;">
+          <div class="section-header">
+            <h2 class="section-title" id="friends-list-heading">友站卡片（${FRIENDS_DATA.list.length}）</h2>
+          </div>
+          <div class="friends-grid">
+            ${FRIENDS_DATA.list
+              .map(
+                (f) => `
+              <a
+                href="${f.url}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="friend-card reveal-item"
+              >
+                <div class="friend-avatar" style="background: ${f.bg};" aria-hidden="true">
+                  ${escapeHtml(f.initial)}
+                </div>
+                <div class="friend-info">
+                  <div class="friend-name-row">
+                    <span class="friend-name">${escapeHtml(f.name)}</span>
+                    <span class="friend-visit-tag">访问 ↗</span>
+                  </div>
+                  <p class="friend-desc">${escapeHtml(f.desc)}</p>
+                  <span style="font-size:0.74rem; color:var(--text-muted); margin-top:2px;">#${escapeHtml(f.tag)}</span>
+                </div>
+              </a>
+            `
+              )
+              .join("")}
+          </div>
+        </section>
+
+        <!-- 友链申请说明与本站信息复制 -->
+        <section class="about-card reveal-item" aria-labelledby="apply-friend-heading">
+          <h2 class="section-title" id="apply-friend-heading" style="margin-bottom:14px;">交换友链说明</h2>
+          <ul style="margin:0 0 20px; padding-left:1.3em; color:var(--text-secondary); line-height:1.8;">
+            ${FRIENDS_DATA.requirements
+              .map((req) => `<li>${escapeHtml(req)}</li>`)
+              .join("")}
+          </ul>
+
+          <div class="code-block-card" style="margin-bottom:0;">
+            <div class="code-block-toolbar">
+              <span class="code-dots"><span></span><span></span><span></span></span>
+              <span>本站友链信息（点击右侧一键复制）</span>
+              <button type="button" class="code-copy-btn" id="copy-my-friend-info">复制本站信息</button>
+            </div>
+            <pre><code>${escapeHtml(infoSnippet)}</code></pre>
+          </div>
+        </section>
+      </div>
+    `;
+
+    document
+      .getElementById("copy-my-friend-info")
+      ?.addEventListener("click", () => {
+        this.copyText(infoSnippet, "已复制「晴空手记」友链四要素信息");
+      });
+  }
+
+  /* ------------------------------ 7. 关于站主视图 (About) ------------------------------ */
+
+  renderAboutView() {
+    this.appRoot.innerHTML = `
+      ${this.renderSubpageBannerHtml({
+        breadcrumb: "关于站主",
+        title: `关于我与「${SITE_CONFIG.brand.title}」`,
+        desc: "写代码、做笔记、拍晴天的云——保持好奇，慢一点也没关系。",
+        cover: "./assets/images/cover-library-light.jpg"
+      })}
+
+      <div class="page-container" style="max-width: 980px;">
+        <!-- 个人介绍卡片 -->
+        <section class="about-card reveal-item">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:22px; margin-bottom:20px; padding-bottom:20px; border-bottom:1px solid var(--border-subtle);">
+            <img
+              src="${SITE_CONFIG.author.avatar}"
+              alt="${escapeHtml(SITE_CONFIG.author.name)}"
+              style="width:92px; height:92px; border-radius:50%; object-fit:cover; box-shadow:0 6px 18px rgba(45,130,204,0.2);"
+            />
+            <div style="flex:1; min-width:220px;">
+              <h2 style="margin:0 0 6px; font-size:1.38rem; color:var(--text-heading);">
+                ${escapeHtml(SITE_CONFIG.author.name)}
+                <span style="font-size:0.9rem; font-weight:500; color:var(--color-primary); margin-left:8px;">${escapeHtml(SITE_CONFIG.author.handle)}</span>
+              </h2>
+              <p style="margin:0 0 6px; color:var(--text-secondary); font-size:0.94rem;">${escapeHtml(SITE_CONFIG.author.role)}</p>
+              <span style="font-size:0.84rem; color:var(--text-muted);">📍 ${escapeHtml(SITE_CONFIG.author.location)}</span>
+            </div>
+          </div>
+
+          <div style="color:var(--text-primary); line-height:1.85; font-size:1rem;">
+            ${ABOUT_DATA.storyParagraphs
+              .map((p) => `<p style="margin:0 0 1em;">${escapeHtml(p)}</p>`)
+              .join("")}
+          </div>
+        </section>
+
+        <!-- 技能与工具栈 -->
+        <section class="about-card reveal-item" aria-labelledby="skills-heading">
+          <h2 class="section-title" id="skills-heading" style="margin-bottom:16px;">技能栈与日常关注</h2>
+          <div class="skills-grid">
+            ${ABOUT_DATA.skillGroups
+              .map(
+                (group) => `
+              <div class="skill-group-box">
+                <strong style="color:var(--text-heading); font-size:0.98rem;">${escapeHtml(group.title)}</strong>
+                <ul style="margin:0; padding-left:1.2em; font-size:0.88rem; color:var(--text-secondary); line-height:1.75;">
+                  ${group.items.map((it) => `<li>${escapeHtml(it)}</li>`).join("")}
+                </ul>
+              </div>
+            `
+              )
+              .join("")}
+          </div>
+        </section>
+
+        <!-- 近期学习方向 -->
+        <section class="about-card reveal-item" aria-labelledby="learning-heading">
+          <h2 class="section-title" id="learning-heading" style="margin-bottom:16px;">近期学习主线</h2>
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            ${ABOUT_DATA.learningFocus
+              .map(
+                (item) => `
+              <div class="skill-group-box">
+                <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+                  <strong style="color:var(--text-heading);">${escapeHtml(item.topic)}</strong>
+                  <span class="section-badge">${escapeHtml(item.period)}</span>
+                </div>
+                <p style="margin:0; font-size:0.9rem; color:var(--text-secondary); line-height:1.68;">${escapeHtml(item.detail)}</p>
+              </div>
+            `
+              )
+              .join("")}
+          </div>
+        </section>
+
+        <!-- 代表项目 -->
+        <section class="about-card reveal-item" aria-labelledby="projects-heading">
+          <h2 class="section-title" id="projects-heading" style="margin-bottom:16px;">代表项目与实践</h2>
+          <div class="projects-grid">
+            ${ABOUT_DATA.projects
+              .map(
+                (proj) => `
+              <div class="project-item-card">
+                <div>
+                  <strong style="font-size:1rem; color:var(--text-heading); display:block;">${escapeHtml(proj.name)}</strong>
+                  <span style="font-size:0.78rem; color:var(--color-primary);">${escapeHtml(proj.role)}</span>
+                </div>
+                <p style="margin:0; font-size:0.87rem; color:var(--text-secondary); line-height:1.62; flex:1;">
+                  ${escapeHtml(proj.desc)}
+                </p>
+                <div style="display:flex; flex-wrap:wrap; gap:5px;">
+                  ${proj.tech.map((t) => `<span class="tag-chip">${escapeHtml(t)}</span>`).join("")}
+                </div>
+                <a href="${proj.url}" class="post-read-link" style="margin-top:4px;">
+                  ${escapeHtml(proj.linkText)} ${ICONS.arrowRight}
+                </a>
+              </div>
+            `
+              )
+              .join("")}
+          </div>
+        </section>
+
+        <!-- 联系方式与外部服务说明 -->
+        <section class="about-card reveal-item" aria-labelledby="contact-heading">
+          <h2 class="section-title" id="contact-heading" style="margin-bottom:12px;">联系方式与订阅接入</h2>
+          <p style="margin:0 0 16px; color:var(--text-secondary); font-size:0.93rem; line-height:1.72;">
+            无论是文章勘误、前端与 Rust 学习交流，还是单纯想分享一张你今天拍到的晴空照片，都很欢迎随时来信。
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:12px;">
+            <a href="${escapeHtml(SITE_CONFIG.author.githubUrl || "https://github.com/03jsc")}" target="_blank" rel="noopener noreferrer" class="btn-outline-sky">
+              ${ICONS.github} 访问 GitHub · 03jsc (忆宸)
+            </a>
+            <button type="button" class="btn-outline-sky" data-social-action="open-bilibili">
+              ${ICONS.bilibili} 哔哩哔哩（唤起已登录 App / 个人空间）
+            </button>
+            <button type="button" class="btn-outline-sky" data-social-action="copy-email">
+              ${ICONS.email} 复制邮箱：${escapeHtml(SITE_CONFIG.author.email)}
+            </button>
+            <a href="./feed.xml" target="_blank" rel="noopener noreferrer" class="btn-outline-sky">
+              ${ICONS.rss} 打开本站 RSS 订阅源 (feed.xml)
+            </a>
+          </div>
+        </section>
+      </div>
+    `;
+
+    document.getElementById("about-copy-rss")?.addEventListener("click", () => {
+      this.copyText(
+        `${window.location.origin}/feed.xml`,
+        "已复制 RSS 路径（部署时可通过构建脚本由 posts.js 自动生成标准 Atom/RSS XML）"
+      );
+    });
+  }
+
+  /* ------------------------------ 8. 404 未找到页面 ------------------------------ */
+
+  renderNotFoundView(missingPath) {
+    this.appRoot.innerHTML = `
+      ${this.renderSubpageBannerHtml({
+        breadcrumb: "404 Not Found",
+        title: "这片云层还没有写下内容",
+        desc: `你访问的路径「${missingPath}」似乎随海风飘远了，不如回到首页或翻翻归档目录。`
+      })}
+
+      <div class="page-container" style="max-width: 680px;">
+        <div class="empty-state-card">
+          <div class="empty-state-icon" style="width:76px; height:76px; font-size:1.5rem; font-weight:800;">
+            404
+          </div>
+          <h2 class="empty-state-title">页面走丢在晴空深处啦</h2>
+          <p class="empty-state-desc">
+            可能是旧书签链接已调整，或者地址栏拼写有误。你可以点击下方入口继续阅读，或按 <code>Ctrl + K</code> 直接检索全站文章。
+          </p>
+          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:8px;">
+            <a href="#/" class="btn-outline-sky">返回博客首页</a>
+            <a href="#/posts" class="btn-outline-sky">浏览文章列表</a>
+            <a href="#/archives" class="btn-outline-sky">查看时间归档</a>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  /* ------------------------------ 滚动联动、目录高亮与辅助弹层 ------------------------------ */
+
+  syncHeaderAndScrollUI() {
+    const scrollY = window.scrollY || window.pageYOffset;
+    const isHome =
+      this.currentRouteKey === "#/" || this.currentRouteKey === "";
+
+    // 首页首屏顶部保持轻盈，向下滚动超过 56px 或处于任意内页时切换为清晰背景固定导航
+    const useHeroTransparent = isHome && scrollY < 56;
+    this.headerEl?.classList.toggle("is-hero-top", useHeroTransparent);
+    this.headerEl?.classList.toggle("is-scrolled", !useHeroTransparent);
+
+    // 回到顶部按钮显隐
+    this.backToTopBtn?.classList.toggle("is-hidden", scrollY < 320);
+
+    // 文章详情页：阅读进度条与目录激活态同步
+    const prose = document.getElementById("article-prose-body");
+    if (prose && this.progressBar) {
+      const rect = prose.getBoundingClientRect();
+      const total = Math.max(1, prose.offsetHeight - window.innerHeight * 0.55);
+      const passed = Math.min(total, Math.max(0, -rect.top + 120));
+      const pct = Math.round((passed / total) * 100);
+
+      this.progressBar.style.width = `${pct}%`;
+      document.querySelectorAll("[data-reading-percent]").forEach((el) => {
+        el.textContent = `${pct}%`;
+      });
+
+      const headings = Array.from(prose.querySelectorAll("h2, h3"));
+      if (headings.length > 0) {
+        let activeId = headings[0].id;
+        for (const h of headings) {
+          if (h.getBoundingClientRect().top <= 115) {
+            activeId = h.id;
+          } else {
+            break;
+          }
+        }
+        document.querySelectorAll("[data-toc-target]").forEach((link) => {
+          link.classList.toggle(
+            "is-active",
+            link.dataset.tocTarget === activeId
+          );
+        });
+      }
+    }
+  }
+
+  setupScrollReveal() {
+    if (this.revealObserver) {
+      this.revealObserver.disconnect();
+    }
+
+    const items = Array.from(document.querySelectorAll(".reveal-item"));
+    if (items.length === 0) return;
+
+    const prefersReduced =
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      document.documentElement.dataset.reducedMotion === "true";
+
+    if (prefersReduced || !("IntersectionObserver" in window)) {
+      items.forEach((el) => {
+        el.classList.remove("will-animate");
+        el.classList.add("is-visible");
+      });
+      return;
+    }
+
+    this.revealObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -36px 0px", threshold: 0.06 }
+    );
+
+    items.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      // 已经在当前视口内的卡片直接显示，不设置延迟遮挡
+      if (rect.top < window.innerHeight * 0.92) {
+        el.classList.add("is-visible");
+      } else {
+        el.classList.add("will-animate");
+        this.revealObserver.observe(el);
+      }
+    });
+  }
+
+  openMobileDrawer() {
+    document.getElementById("mobile-drawer")?.classList.add("is-open");
+    document.getElementById("mobile-drawer-backdrop")?.classList.add("is-open");
+    document.body.style.overflow = "hidden";
+  }
+
+  closeMobileDrawer() {
+    document.getElementById("mobile-drawer")?.classList.remove("is-open");
+    document
+      .getElementById("mobile-drawer-backdrop")
+      ?.classList.remove("is-open");
+    if (!this.searchModal?.isOpen) {
+      document.body.style.overflow = "";
+    }
+  }
+
+  closeMobileToc() {
+    this.mobileTocSheet?.classList.remove("is-open");
+  }
+
+  openLightbox(src, caption) {
+    const backdrop = document.getElementById("lightbox-backdrop");
+    const img = document.getElementById("lightbox-img");
+    const cap = document.getElementById("lightbox-caption");
+    if (!backdrop || !img) return;
+
+    img.src = src;
+    img.alt = caption || "放大预览图";
+    if (cap) cap.textContent = caption || "";
+    backdrop.classList.add("is-open");
+    backdrop.setAttribute("aria-hidden", "false");
+  }
+
+  closeLightbox() {
+    const backdrop = document.getElementById("lightbox-backdrop");
+    if (!backdrop) return;
+    backdrop.classList.remove("is-open");
+    backdrop.setAttribute("aria-hidden", "true");
+  }
+
+  async copyText(text, successMsg) {
+    try {
+      await navigator.clipboard.writeText(text);
+      this.showToast(successMsg);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      this.showToast(successMsg);
+    }
+  }
+
+  showToast(message) {
+    if (!this.toastEl) return;
+    this.toastEl.textContent = message;
+    this.toastEl.classList.add("is-visible");
+    clearTimeout(this.toastTimer);
+    this.toastTimer = window.setTimeout(() => {
+      this.toastEl.classList.remove("is-visible");
+    }, 2600);
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  new QingkongBlogApp();
+});
