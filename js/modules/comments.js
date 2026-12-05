@@ -216,6 +216,7 @@ export function mountBiliComments(containerEl, options = {}) {
     templateLabel = "",
     templateText = "",
     extraHeaderHtml = "",
+    noticeHtml = "",
     friendApplyMode = false,
     onLocalApproveFriend = null,
     onCountChange = null,
@@ -292,6 +293,8 @@ export function mountBiliComments(containerEl, options = {}) {
           </div>
           ${extraHeaderHtml ? `<div class="bili-header-extra">${extraHeaderHtml}</div>` : ""}
         </div>
+
+        ${noticeHtml ? `<div class="bili-notice-tip">${noticeHtml}</div>` : ""}
 
         <!-- 顶部直接输入栏（免登录，支持昵称记忆与表情快捷插入） -->
         <div class="bili-composer">

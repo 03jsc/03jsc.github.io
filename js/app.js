@@ -2522,6 +2522,9 @@ class QingkongBlogApp {
             : "发一条友善的留言打个招呼吧…（支持 Ctrl + Enter 快捷发送）",
           templateLabel: isApply ? "📋 填入友链四要素模板" : "",
           templateText: isApply ? FRIEND_APPLY_TEMPLATE : "",
+          noticeHtml: isApply
+            ? `💡 <strong>自动解析申请提示：</strong>请直接按下方模板（或带 <code>https://</code> 网址的格式）在此发布留言。<strong>留言发布后，系统会自动解析你的站点名称、网址、简介与头像，并立即生成已自动填好全部信息的友链申请通道</strong>，一键即可提交自动审核，无需重复填写！`
+            : "",
           friendApplyMode: isApply,
           onLocalApproveFriend: isApply
             ? async (parsed) => {
