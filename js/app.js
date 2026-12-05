@@ -11,7 +11,7 @@ import { SkyParticlesController } from "./modules/particles.js";
 import { GentleMusicPlayer } from "./modules/audio-player.js";
 import { SearchModalController } from "./modules/search.js";
 import { mountStudioView } from "./modules/studio.js";
-import { mountBiliComments } from "./modules/comments.js";
+import { mountBiliComments, getThreadMessageCount } from "./modules/comments.js";
 
 /* ------------------------------ 工具函数与 SVG 图标库 ------------------------------ */
 
@@ -2321,9 +2321,20 @@ class QingkongBlogApp {
             <div class="section-title-group">
               <h2 class="section-title" id="friends-list-heading">友站卡片（${FRIENDS_DATA.list.length}）</h2>
             </div>
-            <button type="button" class="tag-chip local-action-chip" id="toggle-friend-composer" style="display:none;">
-              ＋ 添加新友链
-            </button>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+              <a
+                href="https://github.com/03jsc/03jsc.github.io/issues/new?template=friend-link.yml"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="tag-chip local-action-chip"
+                title="通过 GitHub Issue 表单自助提交友链，自动体检连通性，站主批准后自动上墙"
+              >
+                🤝 自助申请加入友人帐 ↗
+              </a>
+              <button type="button" class="tag-chip local-action-chip" id="toggle-friend-composer" style="display:none;">
+                ＋ 添加新友链
+              </button>
+            </div>
           </div>
 
           <!-- 本地直连模式下可用的可视化添加友链面板 -->
@@ -2429,7 +2440,7 @@ class QingkongBlogApp {
               .join("")}
           </ul>
 
-          <div class="code-block-card" style="margin-bottom:0;">
+          <div class="code-block-card" style="margin-bottom:16px;">
             <div class="code-block-toolbar">
               <span class="code-dots"><span></span><span></span><span></span></span>
               <span>本站友链信息（点击右侧一键复制）</span>
@@ -2437,19 +2448,109 @@ class QingkongBlogApp {
             </div>
             <pre><code>${escapeHtml(infoSnippet)}</code></pre>
           </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+            <a
+              href="https://github.com/03jsc/03jsc.github.io/issues/new?template=friend-link.yml"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="profile-btn-primary"
+              style="width:auto; padding:8px 18px; font-size:0.88rem;"
+            >
+              🚀 前往 GitHub 自助提交友链申请（自动审核上墙）↗
+            </a>
+            <button type="button" class="btn-outline-sky" id="jump-to-friend-apply-tab" style="padding:7px 16px; font-size:0.88rem;">
+              📝 或直接在下方「友链申请专区」留言 ↓
+            </button>
+          </div>
         </section>
 
-        <!-- 友人帐哔哩哔哩风格直接留言板 -->
-        <section id="friends-comments-slot" class="about-card reveal-item"></section>
+        <!-- 友人帐双分区哔哩哔哩风格留言板（访客闲聊打卡 / 友链申请与互换专区） -->
+        <section id="friends-comments-slot" class="about-card reveal-item">
+          <div class="bili-partition-bar" role="tablist" aria-label="留言板分区切换">
+            <button
+              type="button"
+              class="bili-partition-tab is-active"
+              data-friends-partition="chat"
+              role="tab"
+              aria-selected="true"
+            >
+              <span>💬 访客闲聊与打卡</span>
+              <span class="bili-partition-badge" data-partition-count="page:friends">${getThreadMessageCount("page:friends")}</span>
+            </button>
+            <button
+              type="button"
+              class="bili-partition-tab"
+              data-friends-partition="apply"
+              role="tab"
+              aria-selected="false"
+            >
+              <span>🤝 友链申请与互换专区</span>
+              <span class="bili-partition-badge" data-partition-count="page:friends-apply">${getThreadMessageCount("page:friends-apply")}</span>
+            </button>
+          </div>
+          <div id="friends-comments-body"></div>
+        </section>
       </div>
     `;
 
-    this.mountCommentsSection(
-      "friends-comments-slot",
-      "page:friends",
-      "友链互换与访客留言",
-      "发一条友善的留言或留下你的站点四要素申请互换友链…（支持 Ctrl + Enter 快捷发送）"
-    );
+    const FRIENDS_ISSUE_URL =
+      "https://github.com/03jsc/03jsc.github.io/issues/new?template=friend-link.yml";
+    const FRIEND_APPLY_TEMPLATE =
+      "站点名称：\n站点网址：https://\n一句话简介：\n头像链接（选填）：\n给忆宸的留言：";
+
+    const mountFriendsPartition = (mode = "chat") => {
+      const bodyEl = document.getElementById("friends-comments-body");
+      if (!bodyEl) return;
+
+      document.querySelectorAll("[data-friends-partition]").forEach((tab) => {
+        const active = tab.dataset.friendsPartition === mode;
+        tab.classList.toggle("is-active", active);
+        tab.setAttribute("aria-selected", String(active));
+      });
+
+      const isApply = mode === "apply";
+      const threadId = isApply ? "page:friends-apply" : "page:friends";
+
+      this.checkIsLocalStudio().then((isLocalOk) => {
+        if (!document.body.contains(bodyEl)) return;
+        mountBiliComments(bodyEl, {
+          threadId,
+          heading: isApply ? "友链申请与互换留言" : "访客闲聊与打卡",
+          placeholder: isApply
+            ? "留下你的站点名称、网址、简介与问候（也可点左下角一键填入模板）…"
+            : "发一条友善的留言打个招呼吧…（支持 Ctrl + Enter 快捷发送）",
+          templateLabel: isApply ? "📋 填入友链四要素模板" : "",
+          templateText: isApply ? FRIEND_APPLY_TEMPLATE : "",
+          extraHeaderHtml: isApply
+            ? `<a href="${FRIENDS_ISSUE_URL}" target="_blank" rel="noopener noreferrer" class="tag-chip local-action-chip" style="font-size:0.78rem; padding:3px 10px;">🚀 GitHub 自动审核通道 ↗</a>`
+            : "",
+          onCountChange: (cnt) => {
+            const badge = document.querySelector(`[data-partition-count="${threadId}"]`);
+            if (badge) badge.textContent = String(cnt);
+          },
+          isLocalStudio: isLocalOk,
+          showToast: (msg) => this.showToast(msg)
+        });
+      });
+    };
+
+    mountFriendsPartition("chat");
+
+    this.appRoot.querySelectorAll("[data-friends-partition]").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        mountFriendsPartition(tab.dataset.friendsPartition);
+      });
+    });
+
+    document
+      .getElementById("jump-to-friend-apply-tab")
+      ?.addEventListener("click", () => {
+        mountFriendsPartition("apply");
+        document
+          .getElementById("friends-comments-slot")
+          ?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
 
     document
       .getElementById("copy-my-friend-info")

@@ -1,0 +1,62 @@
+name: 🤝 申请加入「忆宸手记」友人帐
+description: 填写你的独立博客信息，机器人将自动校验格式与连通性，站主确认并贴上 approved 标签后自动上墙并同步至友链申请留言专区。
+title: "[友链申请] "
+labels: ["friend-link"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢来访 **忆宸手记**！提交前烦请先在贵站添加本站友链：
+        - **名称**：忆宸手记
+        - **网址**：`https://03jsc.github.io/`
+        - **简介**：晴空之下，拾起代码、学习与生活里的微光与星辰。
+        - **头像**：`https://avatars.githubusercontent.com/u/141252209?v=4`
+
+  - type: input
+    id: site_name
+    attributes:
+      label: 站点名称
+      placeholder: 例如：星绘手账铺
+    validations:
+      required: true
+
+  - type: input
+    id: site_url
+    attributes:
+      label: 站点网址（需支持 HTTPS）
+      placeholder: https://example.com/
+    validations:
+      required: true
+
+  - type: input
+    id: site_desc
+    attributes:
+      label: 一句话站点简介
+      placeholder: 例如：专注算法笔记、前端折腾与日常摄影的独立小站。
+    validations:
+      required: true
+
+  - type: input
+    id: site_tag
+    attributes:
+      label: 分类标签（2~6字）
+      placeholder: 例如：技术与生活
+      value: 独立博客
+    validations:
+      required: true
+
+  - type: input
+    id: site_avatar
+    attributes:
+      label: 头像图片链接（选填，留空将自动使用你的 GitHub 头像或渐变首字）
+      placeholder: https://avatars.githubusercontent.com/u/...
+    validations:
+      required: false
+
+  - type: textarea
+    id: apply_note
+    attributes:
+      label: 给忆宸的申请留言（选填，审核通过后将同步展示在「友链申请与互换专区」留言板）
+      placeholder: 你好忆宸！已添加贵站友链，很高兴认识你～
+    validations:
+      required: false

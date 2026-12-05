@@ -31,6 +31,19 @@ export const COMMENTS_DATA = {
       ]
     }
   ],
+  "page:friends-apply": [
+    {
+      "id": "cmt-apply-guide-1",
+      "author": "忆宸",
+      "isOwner": true,
+      "avatar": "./assets/images/github-avatar.jpg",
+      "website": "https://github.com/03jsc",
+      "content": "这里是「友链申请与互换专区」✨ 你可以点击上方「📋 填入友链四要素模板」直接留下你的站点信息，也可以点击右上角「🤝 GitHub 自动审核通道」自助提交表单——通过审核后你的友站卡片与申请留言会自动同步展示在这里！",
+      "createdAt": "2026-12-05 14:10",
+      "likes": 4,
+      "replies": []
+    }
+  ],
   "post:hello-yichen-notes-and-study-journey": [
     {
       "id": "cmt-welcome-hello-1",

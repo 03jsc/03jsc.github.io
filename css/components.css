@@ -2227,6 +2227,65 @@
   flex-wrap: wrap;
 }
 
+.bili-header-extra {
+  margin-left: auto;
+}
+
+/* 友人帐双分区切换条（闲聊打卡 / 友链申请专区） */
+.bili-partition-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.bili-partition-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card-subtle);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 180ms ease;
+}
+
+.bili-partition-tab:hover {
+  border-color: var(--color-primary-border);
+  color: var(--color-primary);
+}
+
+.bili-partition-tab.is-active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(73, 177, 245, 0.25);
+}
+
+.bili-partition-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.18);
+  font-size: 0.74rem;
+  font-family: var(--font-mono);
+}
+
+.bili-partition-tab.is-active .bili-partition-badge {
+  background: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
 .bili-title-group {
   display: inline-flex;
   align-items: baseline;

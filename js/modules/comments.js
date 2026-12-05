@@ -137,12 +137,24 @@ function renderAvatarHtml(author, avatarUrl, sizeClass = "", website = "") {
   return inner;
 }
 
+export function getThreadMessageCount(threadId) {
+  const list = Array.isArray(COMMENTS_DATA[threadId]) ? COMMENTS_DATA[threadId] : [];
+  return list.reduce(
+    (sum, c) => sum + 1 + (Array.isArray(c.replies) ? c.replies.length : 0),
+    0
+  );
+}
+
 export function mountBiliComments(containerEl, options = {}) {
   if (!containerEl) return;
   const {
     threadId = "page:friends",
     heading = "评论",
     placeholder = "发一条友善的评论见证当下…（支持 Ctrl + Enter 快捷发送）",
+    templateLabel = "",
+    templateText = "",
+    extraHeaderHtml = "",
+    onCountChange = null,
     isLocalStudio = false,
     showToast = () => {}
   } = options;
@@ -195,11 +207,14 @@ export function mountBiliComments(containerEl, options = {}) {
     const list = getThreadList();
     const sorted = getSortedList(list);
     const totalCount = countAllMessages(list);
+    if (typeof onCountChange === "function") {
+      onCountChange(totalCount);
+    }
     const previewAuthor = profile.author || "晴空访客";
 
     containerEl.innerHTML = `
       <div class="bili-comments-box">
-        <!-- 顶部：评论数 + 最热/最新切换 -->
+        <!-- 顶部：评论数 + 最热/最新切换 + 可选扩展操作 -->
         <div class="bili-header">
           <div class="bili-title-group">
             <h3 class="bili-title">${escapeHtml(heading)}</h3>
@@ -210,6 +225,7 @@ export function mountBiliComments(containerEl, options = {}) {
             <span class="bili-sort-sep" aria-hidden="true">|</span>
             <button type="button" class="bili-sort-btn ${sortMode === "new" ? "is-active" : ""}" data-bili-sort="new">最新</button>
           </div>
+          ${extraHeaderHtml ? `<div class="bili-header-extra">${extraHeaderHtml}</div>` : ""}
         </div>
 
         <!-- 顶部直接输入栏（免登录，支持昵称记忆与表情快捷插入） -->
@@ -252,6 +268,11 @@ export function mountBiliComments(containerEl, options = {}) {
                   (em) =>
                     `<button type="button" class="bili-emoji-btn" data-insert-emoji="${em}" title="插入表情 ${em}">${em}</button>`
                 ).join("")}
+                ${
+                  templateText
+                    ? `<button type="button" class="tag-chip local-action-chip" id="bili-fill-template-btn" style="margin-left:6px; font-size:0.78rem; padding:3px 10px;">${escapeHtml(templateLabel || "📋 填入申请模板")}</button>`
+                    : ""
+                }
               </div>
               <span class="bili-mode-hint">
                 ${isLocalStudio ? "● 本地已持久化至 comments.js" : "支持直接留言 · 点赞与楼中楼回复"}
@@ -606,8 +627,16 @@ export function mountBiliComments(containerEl, options = {}) {
       }
     });
 
-    // 表情快捷插入
+    // 表情快捷插入与友链申请模板一键填充
     const mainTextarea = containerEl.querySelector("#bili-main-textarea");
+    containerEl.querySelector("#bili-fill-template-btn")?.addEventListener("click", () => {
+      if (!mainTextarea || !templateText) return;
+      mainTextarea.value = mainTextarea.value.trim()
+        ? `${mainTextarea.value.trim()}\n\n${templateText}`
+        : templateText;
+      mainTextarea.focus();
+      showToast("✨ 已填入友链申请四要素模板，补全信息即可发布！");
+    });
     containerEl.querySelectorAll("[data-insert-emoji]").forEach((btn) => {
       btn.addEventListener("click", () => {
         if (!mainTextarea) return;

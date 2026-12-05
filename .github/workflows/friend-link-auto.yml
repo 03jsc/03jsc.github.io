@@ -1,0 +1,202 @@
+name: Friend Link Auto Review & Publish
+
+on:
+  issues:
+    types: [opened, edited, labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  check-or-publish:
+    if: contains(github.event.issue.labels.*.name, 'friend-link')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Parse, check, and publish friend link when approved
+        id: process
+        env:
+          EVENT_ACTION: ${{ github.event.action }}
+          ADDED_LABEL: ${{ github.event.label.name }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_USER: ${{ github.event.issue.user.login }}
+          ISSUE_USER_AVATAR: ${{ github.event.issue.user.avatar_url }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          python - << 'PY'
+          import datetime as dt
+          import json
+          import os
+          import re
+          import urllib.request
+          from pathlib import Path
+
+          body = os.environ.get("ISSUE_BODY", "")
+          action = os.environ.get("EVENT_ACTION", "")
+          added_label = os.environ.get("ADDED_LABEL", "")
+          gh_user = os.environ.get("ISSUE_USER", "访客")
+          gh_avatar = os.environ.get("ISSUE_USER_AVATAR", "")
+          issue_num = os.environ.get("ISSUE_NUMBER", "0")
+
+          def pick_field(heading: str) -> str:
+              pattern = rf"###\s+{re.escape(heading)}[^\n]*\n+([\s\S]*?)(?=\n###\s+|\Z)"
+              m = re.search(pattern, body)
+              if not m:
+                  return ""
+              val = m.group(1).strip()
+              return "" if val == "_No response_" else val
+
+          name = pick_field("站点名称")
+          url = pick_field("站点网址（需支持 HTTPS）")
+          desc = pick_field("一句话站点简介") or "认真记录技术与生活的独立小站。"
+          tag = (pick_field("分类标签（2~6字）") or "独立博客").lstrip("#")
+          avatar = pick_field("头像图片链接（选填，留空将自动使用你的 GitHub 头像或渐变首字）") or gh_avatar
+          apply_note = pick_field("给忆宸的申请留言（选填，审核通过后将同步展示在「友链申请与互换专区」留言板）")
+
+          # 1. 基础格式与连通性自动体检
+          checks = []
+          ok_format = bool(name and url and re.match(r"^https://[^\s]+$", url, re.I))
+          checks.append(f"- {'✅' if ok_format else '❌'} **基础格式与 HTTPS 校验**：`{name or '(缺失)'}` / `{url or '(缺失)'}`")
+
+          reachable = False
+          if ok_format:
+              try:
+                  req = urllib.request.Request(url, headers={"User-Agent": "YichenNotes-FriendCheck/1.0"})
+                  with urllib.request.urlopen(req, timeout=10) as resp:
+                      reachable = 200 <= resp.status < 400
+                      checks.append(f"- {'✅' if reachable else '⚠️'} **站点连通性探测**：HTTP {resp.status}")
+              except Exception as exc:
+                  checks.append(f"- ⚠️ **站点连通性探测**：访问超时或异常（`{exc}`），站主可人工复核")
+
+          pages_path = Path("js/data/pages.js")
+          pages_src = pages_path.read_text(encoding="utf-8")
+          m_life = re.search(r"export const LIFE_DATA\s*=\s*(\{[\s\S]*?\});\s*export const FRIENDS_DATA", pages_src)
+          m_friends = re.search(r"export const FRIENDS_DATA\s*=\s*(\{[\s\S]*?\});\s*export const ABOUT_DATA", pages_src)
+          m_about = re.search(r"export const ABOUT_DATA\s*=\s*(\{[\s\S]*?\});\s*$", pages_src)
+          life_obj = json.loads(m_life.group(1))
+          friends_obj = json.loads(m_friends.group(1))
+          about_obj = json.loads(m_about.group(1))
+
+          dup = any(f.get("url", "").rstrip("/") == url.rstrip("/") for f in friends_obj.get("list", []))
+          checks.append(f"- {'⚠️ 已存在相同网址' if dup else '✅ 未与现有友链重复'}")
+
+          summary_md = (
+              "### 🤖 忆宸手记 · 友链自动体检报告\n\n"
+              + "\n".join(checks)
+              + "\n\n> 站主确认无误后，只需为本 Issue 贴上 **`approved`** 标签，机器人将自动把友链写入站点并同步至「友链申请与互换专区」留言板！"
+          )
+
+          Path("/tmp/bot_comment.md").write_text(summary_md, encoding="utf-8")
+          should_publish = (action == "labeled" and added_label == "approved" and ok_format and not dup)
+
+          if should_publish:
+              gradients = [
+                  "linear-gradient(135deg, #49B1F5 0%, #6E8EF7 100%)",
+                  "linear-gradient(135deg, #56C596 0%, #379B86 100%)",
+                  "linear-gradient(135deg, #F08CAE 0%, #F5A97F 100%)",
+                  "linear-gradient(135deg, #74B9FF 0%, #A29BFE 100%)",
+              ]
+              f_list = friends_obj.setdefault("list", [])
+              f_list.append({
+                  "id": f"f-issue-{issue_num}",
+                  "name": name,
+                  "desc": desc,
+                  "url": url,
+                  "tag": tag,
+                  "avatarUrl": avatar,
+                  "bg": gradients[len(f_list) % len(gradients)],
+                  "initial": name[:1].upper(),
+              })
+              header = (
+                  "/**\n"
+                  " * ============================================================================\n"
+                  " * 忆宸手记 — 生活记录、友人帐与关于站主集中数据配置\n"
+                  " * 支持在本地预览网页端直接可视化增删「说说」「日常相册」与「友链卡片」\n"
+                  " * ============================================================================\n"
+                  " */\n\n"
+              )
+              pages_path.write_text(
+                  header
+                  + f"export const LIFE_DATA = {json.dumps(life_obj, ensure_ascii=False, indent=2)};\n\n"
+                  + f"export const FRIENDS_DATA = {json.dumps(friends_obj, ensure_ascii=False, indent=2)};\n\n"
+                  + f"export const ABOUT_DATA = {json.dumps(about_obj, ensure_ascii=False, indent=2)};\n",
+                  encoding="utf-8",
+              )
+
+              # 同步将申请留言写入「友链申请与互换专区」评论分区 (page:friends-apply)
+              comments_path = Path("js/data/comments.js")
+              c_src = comments_path.read_text(encoding="utf-8")
+              m_c = re.search(r"export const COMMENTS_DATA\s*=\s*(\{[\s\S]*\})\s*;", c_src)
+              c_store = json.loads(m_c.group(1)) if m_c else {}
+              now_str = dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).strftime("%Y-%m-%d %H:%M")
+              msg_body = apply_note or f"大家好，我是「{name}」站主，很高兴与忆宸手记互换友链！站点简介：{desc}"
+              c_store.setdefault("page:friends-apply", []).insert(0, {
+                  "id": f"cmt-friend-issue-{issue_num}",
+                  "author": f"{name} (@{gh_user})",
+                  "isOwner": False,
+                  "avatar": avatar,
+                  "website": url,
+                  "content": msg_body,
+                  "createdAt": now_str,
+                  "likes": 1,
+                  "replies": [],
+              })
+              c_header = (
+                  "/**\n"
+                  " * ============================================================================\n"
+                  " * 忆宸手记 — 哔哩哔哩风格评论区与留言板持久化数据 (comments.js)\n"
+                  " * 本地预览模式下的留言、楼中楼回复与点赞会自动实时写入此文件\n"
+                  " * ============================================================================\n"
+                  " */\n\n"
+              )
+              comments_path.write_text(
+                  c_header + f"export const COMMENTS_DATA = {json.dumps(c_store, ensure_ascii=False, indent=2)};\n",
+                  encoding="utf-8",
+              )
+              Path("/tmp/bot_comment.md").write_text(
+                  f"🎉 审核已通过！友站 **「{name}」** 已自动加入「忆宸手记」友人帐，申请留言亦同步展示在「友链申请与互换专区」。GitHub Pages 将在 1 分钟内自动完成部署更新！",
+                  encoding="utf-8",
+              )
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"published={'true' if should_publish else 'false'}\n")
+              fh.write(f"site_name={name}\n")
+          PY
+
+      - name: Commit and push approved friend link
+        if: steps.process.outputs.published == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add js/data/pages.js js/data/comments.js
+          git commit -m "feat(friends): approve and add ${{ steps.process.outputs.site_name }}"
+          git push
+
+      - name: Post check report or approval notice to Issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require("fs");
+            const body = fs.readFileSync("/tmp/bot_comment.md", "utf8");
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body
+            });
+            if ("${{ steps.process.outputs.published }}" === "true") {
+              await github.rest.issues.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                state: "closed"
+              });
+            }
