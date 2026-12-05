@@ -173,11 +173,13 @@ jobs:
 
       - name: Commit and push approved friend link
         if: steps.process.outputs.published == 'true'
+        env:
+          SITE_NAME: ${{ steps.process.outputs.site_name }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add js/data/pages.js js/data/comments.js
-          git commit -m "feat(friends): approve and add ${{ steps.process.outputs.site_name }}"
+          git commit -m "feat(friends): approve and add $SITE_NAME"
           git push
 
       - name: Post check report or approval notice to Issue
