@@ -99,14 +99,42 @@ function nowFormatted() {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
 
-function renderAvatarHtml(author, avatarUrl, sizeClass = "") {
-  const isOwner = author === "忆宸" || author === "03jsc";
-  const src = avatarUrl || (isOwner ? "./assets/images/github-avatar.jpg" : "");
-  if (src) {
-    return `<div class="bili-avatar ${sizeClass}"><img src="${escapeHtml(src)}" alt="${escapeHtml(author)}" loading="lazy" /></div>`;
+function normalizeSpaceUrl(raw = "") {
+  const s = String(raw || "").trim();
+  if (!s) return "";
+  if (/^@[A-Za-z0-9-]+$/.test(s)) {
+    return `https://github.com/${s.slice(1)}`;
   }
+  if (/^https?:\/\//i.test(s)) return s;
+  return `https://${s}`;
+}
+
+function extractGithubUsername(website = "") {
+  const url = normalizeSpaceUrl(website);
+  const m = url.match(/^https?:\/\/(?:www\.)?github\.com\/([A-Za-z0-9-]+)\/?$/i);
+  return m ? m[1] : "";
+}
+
+function renderAvatarHtml(author, avatarUrl, sizeClass = "", website = "") {
+  const isOwner = author === "忆宸" || author === "03jsc";
+  const linkUrl = normalizeSpaceUrl(website);
+  const ghUser = extractGithubUsername(linkUrl);
+  const src =
+    avatarUrl ||
+    (isOwner
+      ? "./assets/images/github-avatar.jpg"
+      : ghUser
+        ? `https://github.com/${encodeURIComponent(ghUser)}.png?size=96`
+        : "");
   const initial = (author || "访").trim().slice(0, 1).toUpperCase();
-  return `<div class="bili-avatar ${sizeClass}" style="background:${getGradientForName(author || "访客")};">${escapeHtml(initial)}</div>`;
+  const inner = src
+    ? `<div class="bili-avatar ${sizeClass}" style="background:${getGradientForName(author || "访客")};"><img src="${escapeHtml(src)}" alt="${escapeHtml(author)}" loading="lazy" onerror="this.remove()" /></div>`
+    : `<div class="bili-avatar ${sizeClass}" style="background:${getGradientForName(author || "访客")};">${escapeHtml(initial)}</div>`;
+
+  if (linkUrl) {
+    return `<a href="${escapeHtml(linkUrl)}" target="_blank" rel="noopener noreferrer" class="bili-avatar-link" title="访问 ${escapeHtml(author)} 的主页空间">${inner}</a>`;
+  }
+  return inner;
 }
 
 export function mountBiliComments(containerEl, options = {}) {
@@ -200,11 +228,11 @@ export function mountBiliComments(containerEl, options = {}) {
                 maxlength="32"
               />
               <input
-                type="url"
+                type="text"
                 class="bili-meta-input"
                 id="bili-website-input"
                 value="${escapeHtml(profile.website)}"
-                placeholder="个人主页/博客链接（选填）"
+                placeholder="GitHub @用户名 / 空间链接（选填，点头像可直达）"
                 maxlength="200"
               />
             </div>
@@ -256,7 +284,7 @@ export function mountBiliComments(containerEl, options = {}) {
 
     return `
       <article class="bili-item" data-comment-id="${escapeHtml(c.id)}">
-        ${renderAvatarHtml(c.author, c.avatar, "is-md")}
+        ${renderAvatarHtml(c.author, c.avatar, "is-md", c.website)}
         <div class="bili-item-body">
           <div class="bili-author-line">
             ${
@@ -334,7 +362,7 @@ export function mountBiliComments(containerEl, options = {}) {
     const isLiked = likedSet.has(r.id);
     return `
       <div class="bili-sub-item" data-comment-id="${escapeHtml(r.id)}">
-        ${renderAvatarHtml(r.author, r.avatar, "is-sm")}
+        ${renderAvatarHtml(r.author, r.avatar, "is-sm", r.website)}
         <div class="bili-sub-body">
           <div class="bili-sub-text">
             ${
@@ -390,8 +418,8 @@ export function mountBiliComments(containerEl, options = {}) {
     const authorInput = containerEl.querySelector("#bili-author-input");
     const websiteInput = containerEl.querySelector("#bili-website-input");
     const author = (authorInput?.value || "").trim() || "晴空访客";
-    const website = (websiteInput?.value || "").trim();
-    saveVisitorProfile(authorInput?.value || "", website);
+    const website = normalizeSpaceUrl(websiteInput?.value || "");
+    saveVisitorProfile(authorInput?.value || "", websiteInput?.value || "");
 
     const list = getThreadList();
 

@@ -2428,6 +2428,18 @@
   font-weight: 700;
   flex-shrink: 0;
   box-shadow: 0 3px 10px rgba(24, 52, 92, 0.12);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.bili-avatar-link {
+  display: inline-flex;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.bili-avatar-link:hover .bili-avatar {
+  transform: scale(1.06);
+  box-shadow: 0 0 0 2.5px var(--color-primary), 0 6px 14px rgba(73, 177, 245, 0.28);
 }
 
 .bili-avatar.is-md {
