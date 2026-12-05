@@ -734,6 +734,7 @@ export function mountBiliComments(containerEl, options = {}) {
         }
       }
     }
+    pendingParsedApply = null;
     showToast("已删除该条评论");
     render();
   }
