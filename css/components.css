@@ -2711,3 +2711,67 @@ a.bili-author-name:hover {
   justify-content: flex-end;
   gap: 8px;
 }
+
+.bili-auto-apply-banner {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--color-primary-soft);
+  border: 1px solid var(--color-primary-border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bili-auto-apply-info {
+  font-size: 0.88rem;
+  color: var(--text-heading);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.bili-auto-apply-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.bili-parsed-friend-bar {
+  margin: 4px 0 10px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  background: var(--color-primary-soft);
+  border: 1px dashed var(--color-primary-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.bili-parsed-link {
+  color: var(--color-primary);
+  font-weight: 650;
+}
+
+.bili-parsed-link:hover {
+  text-decoration: underline;
+}
+
+.bili-parsed-approve-btn {
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--cat-study-text);
+  background: var(--cat-study-bg);
+  color: var(--cat-study-text);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bili-parsed-approve-btn:hover {
+  filter: brightness(0.96);
+}

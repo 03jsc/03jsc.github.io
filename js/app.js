@@ -2518,12 +2518,41 @@ class QingkongBlogApp {
           threadId,
           heading: isApply ? "友链申请与互换留言" : "访客闲聊与打卡",
           placeholder: isApply
-            ? "留下你的站点名称、网址、简介与问候（也可点左下角一键填入模板）…"
+            ? "先在此留下你的站点名称、网址与简介（点左下角可一键填入模板），发布后将自动识别并生成一键自动审核入口…"
             : "发一条友善的留言打个招呼吧…（支持 Ctrl + Enter 快捷发送）",
           templateLabel: isApply ? "📋 填入友链四要素模板" : "",
           templateText: isApply ? FRIEND_APPLY_TEMPLATE : "",
+          friendApplyMode: isApply,
+          onLocalApproveFriend: isApply
+            ? async (parsed) => {
+                try {
+                  const resp = await fetch("/api/add-friend", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                      name: parsed.siteName,
+                      url: parsed.siteUrl,
+                      desc: parsed.siteDesc,
+                      tag: parsed.siteTag || "独立博客",
+                      avatarUrl: parsed.siteAvatar || ""
+                    })
+                  });
+                  const out = await resp.json();
+                  if (out?.ok && out.friend) {
+                    FRIENDS_DATA.list.push(out.friend);
+                    this.showToast(`🎉 已从留言一键收录「${out.friend.name}」至友站卡片！`);
+                    this.renderFriendsView();
+                    this.setupScrollReveal();
+                  } else {
+                    this.showToast(out?.error || "收录失败");
+                  }
+                } catch {
+                  this.showToast("收录失败，请检查本地预览服务");
+                }
+              }
+            : null,
           extraHeaderHtml: isApply
-            ? `<a href="${FRIENDS_ISSUE_URL}" target="_blank" rel="noopener noreferrer" class="tag-chip local-action-chip" style="font-size:0.78rem; padding:3px 10px;">🚀 GitHub 自动审核通道 ↗</a>`
+            ? `<a href="${FRIENDS_ISSUE_URL}" target="_blank" rel="noopener noreferrer" class="tag-chip local-action-chip" style="font-size:0.78rem; padding:3px 10px;">🚀 直接打开 GitHub 表单 ↗</a>`
             : "",
           onCountChange: (cnt) => {
             const badge = document.querySelector(`[data-partition-count="${threadId}"]`);

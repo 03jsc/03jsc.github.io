@@ -137,6 +137,68 @@ function renderAvatarHtml(author, avatarUrl, sizeClass = "", website = "") {
   return inner;
 }
 
+const FRIEND_ISSUE_BASE =
+  "https://github.com/03jsc/03jsc.github.io/issues/new";
+
+export function parseFriendApplication(content = "", author = "", website = "") {
+  const text = String(content || "").trim();
+  const pickLine = (labels) => {
+    for (const lb of labels) {
+      const m = text.match(
+        new RegExp(`(?:^|\\n)\\s*(?:[-*]\\s*)?${lb}(?:（[^）]*）)?\\s*[：:]\\s*([^\\n]+)`, "i")
+      );
+      if (m && m[1].trim()) return m[1].trim();
+    }
+    return "";
+  };
+
+  let siteUrl = pickLine(["站点网址", "博客地址", "网址", "地址", "链接", "url"]);
+  if (!siteUrl) {
+    const urlMatch = text.match(/https?:\/\/[^\s"'<>）)]+/i);
+    if (urlMatch) siteUrl = urlMatch[0];
+  }
+  if (!siteUrl && website) {
+    siteUrl = normalizeSpaceUrl(website);
+  }
+  siteUrl = normalizeSpaceUrl(siteUrl);
+
+  if (!siteUrl || !/^https?:\/\/.+\..+/i.test(siteUrl)) {
+    return null;
+  }
+
+  const siteName =
+    pickLine(["站点名称", "博客名称", "网站名称", "名称", "name"]) ||
+    (author && author !== "晴空访客" ? author : new URL(siteUrl).hostname);
+  const siteDesc =
+    pickLine(["一句话简介", "站点简介", "简介", "描述", "desc"]) ||
+    "认真记录技术与生活的独立小站。";
+  const siteTag = (pickLine(["分类标签", "标签", "tag"]) || "独立博客").replace(/^#/, "");
+  const siteAvatar = pickLine(["头像链接", "头像地址", "头像", "avatar"]);
+  const applyNote = pickLine(["给忆宸的留言", "补充留言", "申请留言", "留言"]) || text;
+
+  return {
+    siteName,
+    siteUrl,
+    siteDesc,
+    siteTag,
+    siteAvatar,
+    applyNote
+  };
+}
+
+export function buildPrefilledAutoReviewUrl(parsed) {
+  const qs = new URLSearchParams();
+  qs.set("template", "friend-link.yml");
+  qs.set("title", `[友链申请] ${parsed.siteName}`);
+  qs.set("site_name", parsed.siteName);
+  qs.set("site_url", parsed.siteUrl);
+  qs.set("site_desc", parsed.siteDesc);
+  qs.set("site_tag", parsed.siteTag || "独立博客");
+  if (parsed.siteAvatar) qs.set("site_avatar", parsed.siteAvatar);
+  if (parsed.applyNote) qs.set("apply_note", parsed.applyNote);
+  return `${FRIEND_ISSUE_BASE}?${qs.toString()}`;
+}
+
 export function getThreadMessageCount(threadId) {
   const list = Array.isArray(COMMENTS_DATA[threadId]) ? COMMENTS_DATA[threadId] : [];
   return list.reduce(
@@ -154,6 +216,8 @@ export function mountBiliComments(containerEl, options = {}) {
     templateLabel = "",
     templateText = "",
     extraHeaderHtml = "",
+    friendApplyMode = false,
+    onLocalApproveFriend = null,
     onCountChange = null,
     isLocalStudio = false,
     showToast = () => {}
@@ -161,6 +225,7 @@ export function mountBiliComments(containerEl, options = {}) {
 
   let sortMode = "hot"; // "hot" | "new"
   let activeReplyTarget = null; // { parentId, replyTo }
+  let pendingParsedApply = null; // 刚刚发布且成功解析出友链信息的对象
   const expandedThreads = new Set();
   const likedSet = loadLikedSet();
 
@@ -281,6 +346,34 @@ export function mountBiliComments(containerEl, options = {}) {
           </div>
         </div>
 
+        ${
+          friendApplyMode && pendingParsedApply
+            ? `<div class="bili-auto-apply-banner" id="bili-auto-apply-banner">
+                <div class="bili-auto-apply-info">
+                  <strong>✨ 已从你的留言自动识别友链信息：</strong>
+                  <span>「${escapeHtml(pendingParsedApply.siteName)}」(${escapeHtml(pendingParsedApply.siteUrl)})</span>
+                </div>
+                <div class="bili-auto-apply-actions">
+                  <a
+                    href="${escapeHtml(buildPrefilledAutoReviewUrl(pendingParsedApply))}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="profile-btn-primary"
+                    style="width:auto; padding:6px 14px; font-size:0.82rem;"
+                  >
+                    🚀 一键发起自动审核（已填好全部表单）↗
+                  </a>
+                  ${
+                    isLocalStudio && typeof onLocalApproveFriend === "function"
+                      ? `<button type="button" class="tag-chip local-action-chip" id="bili-banner-local-approve">✅ 本机直接收录为友站</button>`
+                      : ""
+                  }
+                  <button type="button" class="tag-chip" id="bili-banner-dismiss">收起</button>
+                </div>
+              </div>`
+            : ""
+        }
+
         <!-- 评论与楼中楼列表 -->
         <div class="bili-list">
           ${
@@ -316,6 +409,28 @@ export function mountBiliComments(containerEl, options = {}) {
             ${c.isOwner ? `<span class="bili-up-badge">UP</span>` : ""}
           </div>
           <p class="bili-content">${escapeHtml(c.content).replace(/\n/g, "<br />")}</p>
+          ${
+            friendApplyMode && !c.isOwner
+              ? (() => {
+                  const parsed = parseFriendApplication(c.content, c.author, c.website);
+                  if (!parsed) return "";
+                  const reviewUrl = buildPrefilledAutoReviewUrl(parsed);
+                  return `
+                    <div class="bili-parsed-friend-bar">
+                      <span>🔗 识别到友站：<strong>${escapeHtml(parsed.siteName)}</strong></span>
+                      <a href="${escapeHtml(reviewUrl)}" target="_blank" rel="noopener noreferrer" class="bili-parsed-link">
+                        🚀 一键发起自动审核 ↗
+                      </a>
+                      ${
+                        isLocalStudio && typeof onLocalApproveFriend === "function"
+                          ? `<button type="button" class="bili-parsed-approve-btn" data-approve-friend-comment="${escapeHtml(c.id)}">✅ 收录为友站卡片</button>`
+                          : ""
+                      }
+                    </div>
+                  `;
+                })()
+              : ""
+          }
           <div class="bili-actions">
             <span class="bili-time">${escapeHtml(c.createdAt)}</span>
             <button
@@ -473,9 +588,18 @@ export function mountBiliComments(containerEl, options = {}) {
         } else {
           list.unshift(out.item);
           sortMode = "new";
+          if (friendApplyMode) {
+            pendingParsedApply = parseFriendApplication(cleanContent, author, website);
+          }
         }
         activeReplyTarget = null;
-        showToast(parentId ? "✨ 回复已发布并同步写入 comments.js！" : "✨ 留言已发布并同步写入 comments.js！");
+        showToast(
+          !parentId && friendApplyMode && pendingParsedApply
+            ? "✨ 留言已发布并自动识别友链信息！点击下方按钮即可一键发起自动审核"
+            : parentId
+              ? "✨ 回复已发布并同步写入 comments.js！"
+              : "✨ 留言已发布并同步写入 comments.js！"
+        );
         render();
         return true;
       } catch {
@@ -522,9 +646,18 @@ export function mountBiliComments(containerEl, options = {}) {
       overlay[threadId].unshift(newObj);
       saveStaticOverlay(overlay);
       sortMode = "new";
+      if (friendApplyMode) {
+        pendingParsedApply = parseFriendApplication(cleanContent, author, website);
+      }
     }
     activeReplyTarget = null;
-    showToast(parentId ? "✨ 回复已发布！" : "✨ 留言已发布！");
+    showToast(
+      !parentId && friendApplyMode && pendingParsedApply
+        ? "✨ 留言已发布并自动识别友链信息！点击下方按钮即可一键发起自动审核"
+        : parentId
+          ? "✨ 回复已发布！"
+          : "✨ 留言已发布！"
+    );
     render();
     return true;
   }
@@ -606,6 +739,27 @@ export function mountBiliComments(containerEl, options = {}) {
   }
 
   function bindEvents() {
+    // 友链自动识别横幅与本机一键收录按钮
+    containerEl.querySelector("#bili-banner-dismiss")?.addEventListener("click", () => {
+      pendingParsedApply = null;
+      render();
+    });
+    containerEl.querySelector("#bili-banner-local-approve")?.addEventListener("click", () => {
+      if (pendingParsedApply && typeof onLocalApproveFriend === "function") {
+        onLocalApproveFriend(pendingParsedApply);
+        pendingParsedApply = null;
+      }
+    });
+    containerEl.querySelectorAll("[data-approve-friend-comment]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const cid = btn.dataset.approveFriendComment;
+        const target = getThreadList().find((c) => c.id === cid);
+        if (!target || typeof onLocalApproveFriend !== "function") return;
+        const parsed = parseFriendApplication(target.content, target.author, target.website);
+        if (parsed) onLocalApproveFriend(parsed);
+      });
+    });
+
     // 排序切换
     containerEl.querySelectorAll("[data-bili-sort]").forEach((btn) => {
       btn.addEventListener("click", () => {
