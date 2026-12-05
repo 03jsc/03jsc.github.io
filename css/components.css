@@ -2195,4 +2195,448 @@
     right: 12px;
     bottom: 12px;
   }
+
+  .bili-composer {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .bili-input-row {
+    flex-direction: column;
+  }
+
+  .bili-submit-btn {
+    width: 100%;
+    min-height: 40px;
+  }
+}
+
+/* ==========================================================================
+   哔哩哔哩风格直接留言与楼中楼互动评论区 (.bili-comments-box)
+   ========================================================================== */
+.bili-comments-box {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.bili-header {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.bili-title-group {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.bili-title {
+  margin: 0;
+  font-size: 1.18rem;
+  font-weight: 750;
+  color: var(--text-heading);
+}
+
+.bili-total-count {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.bili-sort-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.86rem;
+}
+
+.bili-sort-btn {
+  padding: 2px 4px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+
+.bili-sort-btn:hover,
+.bili-sort-btn.is-active {
+  color: var(--text-heading);
+  font-weight: 700;
+}
+
+.bili-sort-sep {
+  color: var(--border-strong);
+  font-size: 0.78rem;
+}
+
+.bili-composer {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.bili-composer-main {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.bili-composer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.bili-meta-input {
+  flex: 1;
+  min-width: 160px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card-subtle);
+  color: var(--text-primary);
+  font-size: 0.84rem;
+  font-family: inherit;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.bili-meta-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  background: var(--bg-card);
+}
+
+.bili-input-row {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.bili-textarea {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card-subtle);
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  font-family: inherit;
+  resize: vertical;
+  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.bili-textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  background: var(--bg-card);
+  box-shadow: 0 0 0 3px var(--color-primary-soft);
+}
+
+.bili-textarea.is-compact {
+  font-size: 0.86rem;
+  padding: 8px 12px;
+}
+
+.bili-submit-btn {
+  flex-shrink: 0;
+  min-width: 78px;
+  padding: 0 18px;
+  border-radius: 10px;
+  border: none;
+  background: var(--color-primary);
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background-color 160ms ease, transform 140ms ease, box-shadow 160ms ease;
+}
+
+.bili-submit-btn:hover {
+  background: var(--color-primary-hover);
+  box-shadow: 0 6px 16px rgba(73, 177, 245, 0.3);
+}
+
+.bili-submit-btn:active {
+  transform: scale(0.97);
+}
+
+.bili-submit-btn.is-sm {
+  min-width: 72px;
+  height: 32px;
+  padding: 0 14px;
+  font-size: 0.82rem;
+  border-radius: 8px;
+}
+
+.bili-composer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bili-emoji-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.bili-emoji-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 140ms ease, transform 140ms ease;
+}
+
+.bili-emoji-btn:hover {
+  background: var(--bg-card-subtle);
+  border-color: var(--border-subtle);
+  transform: scale(1.12);
+}
+
+.bili-mode-hint {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.bili-avatar {
+  border-radius: 50%;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-weight: 700;
+  flex-shrink: 0;
+  box-shadow: 0 3px 10px rgba(24, 52, 92, 0.12);
+}
+
+.bili-avatar.is-md {
+  width: 44px;
+  height: 44px;
+  font-size: 1rem;
+}
+
+.bili-avatar.is-sm {
+  width: 24px;
+  height: 24px;
+  font-size: 0.72rem;
+  margin-top: 2px;
+}
+
+.bili-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.bili-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.bili-empty {
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.bili-item {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 14px;
+  padding: 18px 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.bili-item-body {
+  min-width: 0;
+}
+
+.bili-author-line {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 6px;
+}
+
+.bili-author-name {
+  font-size: 0.88rem;
+  font-weight: 650;
+  color: var(--text-secondary);
+}
+
+a.bili-author-name:hover {
+  color: var(--color-primary);
+}
+
+.bili-author-name.is-owner {
+  color: #fb7299;
+}
+
+.bili-up-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #fb7299;
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+}
+
+.bili-content {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+  line-height: 1.68;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+.bili-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.bili-actions.is-sub {
+  margin-top: 4px;
+  gap: 14px;
+}
+
+.bili-time {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+}
+
+.bili-act-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  margin-left: -6px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: color 150ms ease, background-color 150ms ease, transform 140ms ease;
+}
+
+.bili-act-btn:hover {
+  color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+
+.bili-act-btn.is-liked {
+  color: var(--color-primary);
+  font-weight: 650;
+}
+
+.bili-act-btn.is-liked svg {
+  fill: var(--color-primary);
+}
+
+.bili-act-btn.is-danger:hover {
+  color: #e2556b;
+  background: rgba(226, 85, 107, 0.1);
+}
+
+.bili-sub-list {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--bg-card-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bili-sub-item {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+
+.bili-sub-body {
+  min-width: 0;
+}
+
+.bili-sub-text {
+  font-size: 0.88rem;
+  line-height: 1.62;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+.bili-reply-at {
+  margin: 0 4px;
+  color: var(--text-muted);
+  font-size: 0.84rem;
+}
+
+.bili-at-name {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.bili-expand-btn {
+  align-self: flex-start;
+  padding: 2px 6px;
+  border: none;
+  background: transparent;
+  color: var(--color-primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bili-expand-btn:hover {
+  text-decoration: underline;
+}
+
+.bili-reply-composer {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--bg-card-subtle);
+  border: 1px solid var(--color-primary-border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bili-reply-btns {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
 }

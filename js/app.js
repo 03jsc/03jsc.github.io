@@ -11,6 +11,7 @@ import { SkyParticlesController } from "./modules/particles.js";
 import { GentleMusicPlayer } from "./modules/audio-player.js";
 import { SearchModalController } from "./modules/search.js";
 import { mountStudioView } from "./modules/studio.js";
+import { mountBiliComments } from "./modules/comments.js";
 
 /* ------------------------------ 工具函数与 SVG 图标库 ------------------------------ */
 
@@ -1457,16 +1458,8 @@ class QingkongBlogApp {
               </div>
             </section>
 
-            <!-- 外部评论服务接入位（支持配置后自动挂载真实 Giscus 评论组件） -->
-            <section id="article-comments-slot" style="margin-top:36px; padding:22px; border-radius:12px; border:1px dashed var(--border-strong); background:var(--bg-card-subtle);">
-              <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
-                <strong style="color:var(--text-heading);">💬 读者留言区</strong>
-                <span class="section-badge">${escapeHtml(SITE_CONFIG.integrations.comments.provider)}</span>
-              </div>
-              <p style="margin:0; font-size:0.88rem; color:var(--text-secondary); line-height:1.68;">
-                ${escapeHtml(SITE_CONFIG.integrations.comments.guide)}
-              </p>
-            </section>
+            <!-- 哔哩哔哩风格直接评论与互动区 -->
+            <section id="article-comments-slot" style="margin-top:38px; padding-top:26px; border-top:1px solid var(--border-subtle);"></section>
           </div>
         </article>
 
@@ -1488,7 +1481,7 @@ class QingkongBlogApp {
     `;
 
     this.buildArticleToc(post.slug);
-    this.mountGiscusSlot("article-comments-slot", post.slug, "💬 读者留言区");
+    this.mountCommentsSection("article-comments-slot", `post:${post.slug}`, "评论", "发一条友善的评论交流想法…（支持 Ctrl + Enter 快捷发送）");
 
     // 若 URL 带有 ?sec=章节ID，渲染后自动平滑滚动至对应小节
     const targetSec = params.get("sec");
@@ -1583,56 +1576,50 @@ class QingkongBlogApp {
     }
   }
 
-  mountGiscusSlot(slotId, termKey, headingLabel = "💬 读者留言区") {
-    const cfg = SITE_CONFIG.integrations?.comments;
+  mountCommentsSection(slotId, threadId, headingLabel = "评论", placeholder = "") {
     const slot = document.getElementById(slotId);
     if (!slot) return;
+    const cfg = SITE_CONFIG.integrations?.comments;
 
-    if (!cfg?.enabled || !cfg.repo || !cfg.repoId || !cfg.categoryId) {
-      // 本地直连模式下，直接在留言区底部提供一键跳转至写作台绑定面板的按钮
-      this.checkIsLocalStudio().then((isLocalOk) => {
-        if (!isLocalOk || !document.body.contains(slot)) return;
-        if (slot.querySelector("[data-goto-giscus-wizard]")) return;
-        const bar = document.createElement("div");
-        bar.style.cssText = "margin-top:12px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;";
-        bar.innerHTML = `
-          <a href="#/studio?panel=giscus" class="tag-chip local-action-chip" data-goto-giscus-wizard>
-            ⚡ 前往写作台一键检测并开启 Giscus 评论 →
-          </a>
-          <span style="font-size:0.78rem; color:var(--text-muted);">无需手动粘贴脚本，输入仓库名即可自动获取 ID</span>
-        `;
-        slot.appendChild(bar);
+    this.checkIsLocalStudio().then((isLocalOk) => {
+      if (!document.body.contains(slot)) return;
+
+      // 优先渲染哔哩哔哩风格免登录直接留言与楼中楼互动区
+      mountBiliComments(slot, {
+        threadId,
+        heading: headingLabel,
+        placeholder: placeholder || "发一条友善的评论见证当下…（支持 Ctrl + Enter 快捷发送）",
+        isLocalStudio: isLocalOk,
+        showToast: (msg) => this.showToast(msg)
       });
-      return;
-    }
 
-    slot.style.borderStyle = "solid";
-    slot.innerHTML = `
-      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
-        <strong style="color:var(--text-heading); font-size:0.98rem;">${escapeHtml(headingLabel)}</strong>
-        <span class="section-badge">GitHub Discussions · ${escapeHtml(cfg.repo)}</span>
-      </div>
-      <div class="giscus"></div>
-    `;
-    const script = document.createElement("script");
-    script.src = "https://giscus.app/client.js";
-    script.async = true;
-    script.crossOrigin = "anonymous";
-    script.setAttribute("data-repo", cfg.repo);
-    script.setAttribute("data-repo-id", cfg.repoId);
-    script.setAttribute("data-category", cfg.category || "Announcements");
-    script.setAttribute("data-category-id", cfg.categoryId);
-    script.setAttribute("data-mapping", "specific");
-    script.setAttribute("data-term", termKey);
-    script.setAttribute("data-reactions-enabled", "1");
-    script.setAttribute("data-emit-metadata", "0");
-    script.setAttribute("data-input-position", "top");
-    script.setAttribute(
-      "data-theme",
-      document.documentElement.dataset.theme === "dark" ? "dark_dimmed" : "light"
-    );
-    script.setAttribute("data-lang", "zh-CN");
-    slot.appendChild(script);
+      // 若已配置 Giscus，在评论区底部附带可选的 GitHub Discussions 扩展入口
+      if (cfg?.enabled && cfg.repo && cfg.repoId && cfg.categoryId) {
+        const giscusWrap = document.createElement("div");
+        giscusWrap.style.cssText = "margin-top:24px; padding-top:18px; border-top:1px dashed var(--border-subtle);";
+        giscusWrap.innerHTML = `<div class="giscus"></div>`;
+        const script = document.createElement("script");
+        script.src = "https://giscus.app/client.js";
+        script.async = true;
+        script.crossOrigin = "anonymous";
+        script.setAttribute("data-repo", cfg.repo);
+        script.setAttribute("data-repo-id", cfg.repoId);
+        script.setAttribute("data-category", cfg.category || "Announcements");
+        script.setAttribute("data-category-id", cfg.categoryId);
+        script.setAttribute("data-mapping", "specific");
+        script.setAttribute("data-term", threadId);
+        script.setAttribute("data-reactions-enabled", "1");
+        script.setAttribute("data-emit-metadata", "0");
+        script.setAttribute("data-input-position", "top");
+        script.setAttribute(
+          "data-theme",
+          document.documentElement.dataset.theme === "dark" ? "dark_dimmed" : "light"
+        );
+        script.setAttribute("data-lang", "zh-CN");
+        giscusWrap.appendChild(script);
+        slot.appendChild(giscusWrap);
+      }
+    });
   }
 
   renderStudioView(params = new URLSearchParams()) {
@@ -2452,20 +2439,17 @@ class QingkongBlogApp {
           </div>
         </section>
 
-        <!-- 友人帐访客留言与友链申请区（与文章详情页共用同一套 Giscus 配置） -->
-        <section id="friends-comments-slot" class="about-card reveal-item" style="border-style:dashed; background:var(--bg-card-subtle);">
-          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
-            <strong style="color:var(--text-heading);">💬 友链互换与访客留言板</strong>
-            <span class="section-badge">${escapeHtml(SITE_CONFIG.integrations.comments.provider)}</span>
-          </div>
-          <p style="margin:0; font-size:0.88rem; color:var(--text-secondary); line-height:1.68;">
-            欢迎在此直接留下你的站点四要素申请互换友链，或写下一句路过问候。${escapeHtml(SITE_CONFIG.integrations.comments.guide)}
-          </p>
-        </section>
+        <!-- 友人帐哔哩哔哩风格直接留言板 -->
+        <section id="friends-comments-slot" class="about-card reveal-item"></section>
       </div>
     `;
 
-    this.mountGiscusSlot("friends-comments-slot", "friends-guestbook", "💬 友链互换与访客留言板");
+    this.mountCommentsSection(
+      "friends-comments-slot",
+      "page:friends",
+      "友链互换与访客留言",
+      "发一条友善的留言或留下你的站点四要素申请互换友链…（支持 Ctrl + Enter 快捷发送）"
+    );
 
     document
       .getElementById("copy-my-friend-info")

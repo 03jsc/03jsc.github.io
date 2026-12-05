@@ -35,6 +35,33 @@ PLAYLIST_JS_FILE = ROOT_DIR / "js" / "data" / "playlist.js"
 ALLOWED_IMG_EXTS = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg"}
 ALLOWED_AUDIO_EXTS = {".mp3", ".wav", ".ogg", ".m4a", ".flac"}
 PAGES_JS_FILE = ROOT_DIR / "js" / "data" / "pages.js"
+COMMENTS_JS_FILE = ROOT_DIR / "js" / "data" / "comments.js"
+
+
+def load_comments_store() -> dict[str, list[dict[str, Any]]]:
+    if not COMMENTS_JS_FILE.exists():
+        return {}
+    src = COMMENTS_JS_FILE.read_text(encoding="utf-8")
+    m = re.search(r"export const COMMENTS_DATA\s*=\s*(\{[\s\S]*\})\s*;", src)
+    if not m:
+        return {}
+    try:
+        return json.loads(m.group(1))
+    except Exception:
+        return {}
+
+
+def save_comments_store(store: dict[str, list[dict[str, Any]]]) -> None:
+    header = (
+        "/**\n"
+        " * ============================================================================\n"
+        " * 忆宸手记 — 哔哩哔哩风格评论区与留言板持久化数据 (comments.js)\n"
+        " * 本地预览模式下的留言、楼中楼回复与点赞会自动实时写入此文件\n"
+        " * ============================================================================\n"
+        " */\n\n"
+    )
+    body = f"export const COMMENTS_DATA = {json.dumps(store, ensure_ascii=False, indent=2)};\n"
+    COMMENTS_JS_FILE.write_text(header + body, encoding="utf-8")
 
 FRIEND_GRADIENTS = [
     "linear-gradient(135deg, #49B1F5 0%, #6E8EF7 100%)",
@@ -688,6 +715,138 @@ class QingkongDevHandler(http.server.SimpleHTTPRequestHandler):
                     return
                 cfg_file.write_text(updated_src, encoding="utf-8")
                 self.send_json({"ok": True, "enabled": enabled})
+            except Exception as exc:
+                self.send_json({"ok": False, "error": str(exc)}, 500)
+            return
+
+        if route == "/api/comments/add":
+            try:
+                data = self.read_json_body()
+                thread_id = str(data.get("threadId") or "").strip()
+                author = str(data.get("author") or "晴空访客").strip()[:32] or "晴空访客"
+                website = str(data.get("website") or "").strip()[:200]
+                content = str(data.get("content") or "").strip()[:1200]
+                parent_id = str(data.get("parentId") or "").strip()
+                reply_to = str(data.get("replyTo") or "").strip()[:32]
+
+                if not thread_id or not content:
+                    self.send_json({"ok": False, "error": "留言内容不能为空"}, 400)
+                    return
+                if website and not re.match(r"^https?://", website, flags=re.IGNORECASE):
+                    website = "https://" + website
+
+                store = load_comments_store()
+                thread_list = store.setdefault(thread_id, [])
+                now_str = dt.datetime.now().strftime("%Y-%m-%d %H:%M")
+                stamp = dt.datetime.now().strftime("%Y%m%d%H%M%S%f")[:18]
+                is_owner = author in ("忆宸", "03jsc", "忆宸 (UP)")
+
+                if parent_id:
+                    target_parent = next(
+                        (c for c in thread_list if str(c.get("id")) == parent_id),
+                        None,
+                    )
+                    if target_parent is None:
+                        self.send_json({"ok": False, "error": "未找到要回复的原评论"}, 404)
+                        return
+                    reply_obj = {
+                        "id": f"rep-{stamp}",
+                        "author": author,
+                        "isOwner": is_owner,
+                        "avatar": "./assets/images/github-avatar.jpg" if is_owner else "",
+                        "website": website,
+                        "replyTo": reply_to or str(target_parent.get("author") or ""),
+                        "content": content,
+                        "createdAt": now_str,
+                        "likes": 0,
+                    }
+                    target_parent.setdefault("replies", []).append(reply_obj)
+                    save_comments_store(store)
+                    self.send_json({"ok": True, "item": reply_obj, "parentId": parent_id})
+                else:
+                    comment_obj = {
+                        "id": f"cmt-{stamp}",
+                        "author": author,
+                        "isOwner": is_owner,
+                        "avatar": "./assets/images/github-avatar.jpg" if is_owner else "",
+                        "website": website,
+                        "content": content,
+                        "createdAt": now_str,
+                        "likes": 0,
+                        "replies": [],
+                    }
+                    thread_list.insert(0, comment_obj)
+                    save_comments_store(store)
+                    self.send_json({"ok": True, "item": comment_obj})
+            except Exception as exc:
+                self.send_json({"ok": False, "error": str(exc)}, 500)
+            return
+
+        if route == "/api/comments/like":
+            try:
+                data = self.read_json_body()
+                thread_id = str(data.get("threadId") or "").strip()
+                comment_id = str(data.get("commentId") or "").strip()
+                delta = 1 if int(data.get("delta") or 1) >= 0 else -1
+                if not thread_id or not comment_id:
+                    self.send_json({"ok": False, "error": "参数不完整"}, 400)
+                    return
+
+                store = load_comments_store()
+                thread_list = store.get(thread_id, [])
+                updated_likes = None
+                for c in thread_list:
+                    if str(c.get("id")) == comment_id:
+                        c["likes"] = max(0, int(c.get("likes") or 0) + delta)
+                        updated_likes = c["likes"]
+                        break
+                    for r in c.get("replies", []):
+                        if str(r.get("id")) == comment_id:
+                            r["likes"] = max(0, int(r.get("likes") or 0) + delta)
+                            updated_likes = r["likes"]
+                            break
+                    if updated_likes is not None:
+                        break
+
+                if updated_likes is None:
+                    self.send_json({"ok": False, "error": "未找到目标评论"}, 404)
+                    return
+                save_comments_store(store)
+                self.send_json({"ok": True, "likes": updated_likes})
+            except Exception as exc:
+                self.send_json({"ok": False, "error": str(exc)}, 500)
+            return
+
+        if route == "/api/comments/delete":
+            try:
+                data = self.read_json_body()
+                thread_id = str(data.get("threadId") or "").strip()
+                comment_id = str(data.get("commentId") or "").strip()
+                if not thread_id or not comment_id:
+                    self.send_json({"ok": False, "error": "参数不完整"}, 400)
+                    return
+
+                store = load_comments_store()
+                thread_list = store.get(thread_id, [])
+                found = False
+                kept_top = []
+                for c in thread_list:
+                    if str(c.get("id")) == comment_id:
+                        found = True
+                        continue
+                    replies = c.get("replies", [])
+                    new_replies = [r for r in replies if str(r.get("id")) != comment_id]
+                    if len(new_replies) != len(replies):
+                        found = True
+                        c["replies"] = new_replies
+                    kept_top.append(c)
+
+                if not found:
+                    self.send_json({"ok": False, "error": "未找到要删除的评论"}, 404)
+                    return
+                store[thread_id] = kept_top
+                save_comments_store(store)
+                self.send_json({"ok": True})
             except Exception as exc:
                 self.send_json({"ok": False, "error": str(exc)}, 500)
             return
