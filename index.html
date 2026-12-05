@@ -12,7 +12,7 @@
     <title>忆宸手记 — 记录代码、学习与生活里的微小发现。</title>
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
 
-    <!-- 首屏防闪烁主题预读取脚本 -->
+    <!-- 首屏防闪烁主题与开屏加载预读取脚本 -->
     <script>
       (function () {
         try {
@@ -23,12 +23,71 @@
               window.matchMedia &&
               window.matchMedia("(prefers-color-scheme: dark)").matches);
           document.documentElement.dataset.theme = dark ? "dark" : "light";
+          var reduced =
+            localStorage.getItem("qk_reduced_motion") === "true" ||
+            (window.matchMedia &&
+              window.matchMedia("(prefers-reduced-motion: reduce)").matches);
           if (localStorage.getItem("qk_reduced_motion") === "true") {
             document.documentElement.dataset.reducedMotion = "true";
           }
-        } catch (e) {}
+          var skipOnce = sessionStorage.getItem("yk_skip_next_splash") === "1";
+          if (skipOnce) {
+            sessionStorage.removeItem("yk_skip_next_splash");
+          }
+          if (reduced || skipOnce) {
+            document.documentElement.classList.add("splash-seen", "splash-skip");
+            window.__ykSplashFinished = true;
+          }
+        } catch (e) {
+          document.documentElement.classList.add("splash-seen", "splash-skip");
+          window.__ykSplashFinished = true;
+        }
       })();
     </script>
+
+    <!-- 开屏加载页首帧关键内联样式（零闪烁瞬时渲染） -->
+    <style>
+      html:not(.splash-seen) #site-header,
+      html:not(.splash-seen) #app-view,
+      html:not(.splash-seen) #music-capsule,
+      html:not(.splash-seen) .floating-dock {
+        opacity: 0;
+        pointer-events: none;
+      }
+      #site-header,
+      #app-view,
+      #music-capsule,
+      .floating-dock {
+        transition: opacity 0.85s ease;
+      }
+      html.splash-skip #splash-screen {
+        display: none !important;
+      }
+      .splash-screen {
+        position: fixed;
+        inset: 0;
+        z-index: 100000;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background-color: #ffffff;
+        user-select: none;
+        transition:
+          opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+          transform 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+          filter 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      html[data-theme="dark"] .splash-screen {
+        background-color: #020618;
+      }
+      .splash-screen.is-exiting {
+        opacity: 0;
+        transform: scale(1.1);
+        filter: blur(20px);
+        pointer-events: none;
+      }
+    </style>
 
     <link rel="stylesheet" href="./css/tokens.css" />
     <link rel="stylesheet" href="./css/layout.css" />
@@ -36,6 +95,61 @@
     <link rel="stylesheet" href="./css/article.css" />
   </head>
   <body>
+    <!-- 星绘同款开屏加载页（旋转流光光环头像 · 宽字距标题 · 极细发光进度条 · 放大模糊溶解退场） -->
+    <div id="splash-screen" class="splash-screen" title="点击可提前跳过加载动画">
+      <div class="splash-inner">
+        <div class="splash-avatar-box">
+          <div class="splash-halo" aria-hidden="true"></div>
+          <div class="splash-avatar-ring">
+            <img
+              src="./assets/images/github-avatar.jpg"
+              alt="忆宸"
+              class="splash-avatar-img"
+              data-splash-avatar
+              width="96"
+              height="96"
+            />
+          </div>
+        </div>
+        <h1 class="splash-title" data-splash-title>YICHEN · 忆宸手记</h1>
+        <p class="splash-subtitle">INITIALIZING SYSTEM</p>
+        <div class="splash-progress-track" aria-hidden="true">
+          <div class="splash-progress-fill" id="splash-progress-fill"></div>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var splash = document.getElementById("splash-screen");
+        if (!splash || document.documentElement.classList.contains("splash-skip")) {
+          if (splash) splash.remove();
+          window.__ykSplashFinished = true;
+          return;
+        }
+        var dismissed = false;
+        function triggerExit() {
+          if (dismissed) return;
+          dismissed = true;
+          splash.classList.add("is-exiting");
+          setTimeout(function () {
+            document.documentElement.classList.add("splash-seen");
+            window.__ykSplashFinished = true;
+            window.dispatchEvent(new CustomEvent("yk:splash-done"));
+          }, 360);
+          setTimeout(function () {
+            if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
+          }, 840);
+        }
+        var timer = setTimeout(triggerExit, 2100);
+        splash.addEventListener("click", function () {
+          clearTimeout(timer);
+          var fill = document.getElementById("splash-progress-fill");
+          if (fill) fill.style.width = "100%";
+          triggerExit();
+        });
+      })();
+    </script>
+
     <a href="#app-view" class="skip-link">跳至主要内容</a>
 
     <!-- 顶部阅读进度条（文章详情页激活） -->

@@ -972,7 +972,10 @@ export function mountStudioView(containerEl, { showToast, copyText, initialPanel
         editingFilename = "";
         localStorage.removeItem(DRAFT_STORAGE_KEY);
         showToast("已安全移入 content/.trash/ 并同步更新文章列表");
-        setTimeout(() => window.location.reload(), 600);
+        setTimeout(() => {
+          sessionStorage.setItem("yk_skip_next_splash", "1");
+          window.location.reload();
+        }, 600);
       }
     } catch {
       showToast("操作失败，请检查本地服务");
@@ -1393,7 +1396,10 @@ export function mountStudioView(containerEl, { showToast, copyText, initialPanel
             ? "🎉 Giscus 评论系统已启用并写入 js/config.js！正在刷新…"
             : "✓ Giscus 评论配置已保存（当前设为关闭）"
         );
-        setTimeout(() => window.location.reload(), 650);
+        setTimeout(() => {
+          sessionStorage.setItem("yk_skip_next_splash", "1");
+          window.location.reload();
+        }, 650);
       } else {
         showToast(out?.error || "保存评论配置失败");
       }
@@ -1437,7 +1443,10 @@ export function mountStudioView(containerEl, { showToast, copyText, initialPanel
       const out = await resp.json();
       if (out?.ok) {
         showToast("✓ 站点资料已更新并写入 js/config.js！正在刷新页面…");
-        setTimeout(() => window.location.reload(), 600);
+        setTimeout(() => {
+          sessionStorage.setItem("yk_skip_next_splash", "1");
+          window.location.reload();
+        }, 600);
       } else {
         showToast(out?.error || "保存失败");
       }

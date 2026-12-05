@@ -166,7 +166,11 @@ class QingkongBlogApp {
     this.particles?.syncLoopState();
     this.syncReducedMotionUI();
     if (this.currentRouteKey === "#/" || this.currentRouteKey === "") {
+      if (!window.__ykSplashFinished && document.getElementById("splash-screen")) {
+      window.addEventListener("yk:splash-done", () => this.startHeroTypewriter(), { once: true });
+    } else {
       this.startHeroTypewriter();
+    }
     }
     this.showToast(next ? "已开启减少动态效果模式（关闭粒子与位移动画）" : "已恢复柔和动态效果");
   }
@@ -177,6 +181,15 @@ class QingkongBlogApp {
     document.querySelectorAll("[data-brand-title]").forEach((el) => {
       el.textContent = SITE_CONFIG.brand.title;
     });
+    const splashAvatar = document.querySelector("[data-splash-avatar]");
+    if (splashAvatar && SITE_CONFIG.author?.avatar) {
+      splashAvatar.src = SITE_CONFIG.author.avatar;
+    }
+    const splashTitle = document.querySelector("[data-splash-title]");
+    if (splashTitle) {
+      const en = (SITE_CONFIG.brand.enTitle || "Yichen Notes").split(/\s+/)[0].toUpperCase();
+      splashTitle.textContent = `${en} · ${SITE_CONFIG.brand.title}`;
+    }
 
     const navList = document.getElementById("desktop-nav-links");
     const mobileList = document.getElementById("mobile-drawer-links");
@@ -961,7 +974,11 @@ class QingkongBlogApp {
         this.showToast(nextAlt ? "已切换首屏为「午后窗边书桌」插画" : "已切换首屏为「晴空海岸步道」插画");
       });
 
-    this.startHeroTypewriter();
+    if (!window.__ykSplashFinished && document.getElementById("splash-screen")) {
+      window.addEventListener("yk:splash-done", () => this.startHeroTypewriter(), { once: true });
+    } else {
+      this.startHeroTypewriter();
+    }
   }
 
   stopHeroTypewriter() {
