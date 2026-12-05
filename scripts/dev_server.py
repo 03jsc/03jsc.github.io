@@ -21,11 +21,13 @@ import re
 import shutil
 import subprocess
 import sys
+import threading
 import urllib.parse
 from pathlib import Path
 from typing import Any
 
 from build_blog import POSTS_MD_DIR, ROOT_DIR, build_all, parse_frontmatter
+from sync_bilibili_avatar import sync_bilibili_avatar
 
 TRASH_DIR = ROOT_DIR / "content" / ".trash"
 UPLOAD_IMG_DIR = ROOT_DIR / "assets" / "images" / "uploads"
@@ -167,8 +169,10 @@ class QingkongDevHandler(http.server.SimpleHTTPRequestHandler):
             pass
 
     def end_headers(self) -> None:
-        # 本地写作模式下禁用数据脚本缓存，确保每次保存编译后立即看到最新内容
-        if self.path.startswith(("/js/data/", "/api/", "/feed.xml")):
+        # 开发预览刷新时应同时读取最新页面、样式、配置和文章数据。
+        path = urllib.parse.urlparse(self.path).path
+        live_files = {"/", "/index.html", "/feed.xml", "/assets/images/bilibili-avatar.jpg"}
+        if path in live_files or path.startswith(("/js/", "/css/", "/api/")):
             self.send_header("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0")
         super().end_headers()
 
@@ -870,6 +874,7 @@ def main() -> None:
 
     build_all()
     server = ReusableThreadingHTTPServer((args.host, args.port), QingkongDevHandler)
+    threading.Thread(target=sync_bilibili_avatar, daemon=True).start()
     print(f"[Qingkong Studio] 本地创作服务已启动: http://{args.host}:{args.port}/#/", flush=True)
     print("   支持在「✍️ 写作台 (#/studio)」直接读取、保存发布文章，以及在「生活 (#/life)」直接发布说说！")
     try:

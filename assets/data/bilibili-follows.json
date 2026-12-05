@@ -1,0 +1,4107 @@
+{
+  "uid": "29051294",
+  "bangumi": {
+    "status": "ready",
+    "items": [
+      {
+        "seasonId": 1733,
+        "mediaId": 1733,
+        "title": "罗小黑战记",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/865bb2f354bf64cbd711190104c7557483e2fe11.png",
+        "progress": "",
+        "latestEpisode": "更新至第 46 话"
+      },
+      {
+        "seasonId": 358611,
+        "mediaId": 523052236,
+        "title": "灵笼:落子无悔",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/f2a00a099ca8313ac4d1af89165fd5e86dc05ec5.jpg",
+        "progress": "",
+        "latestEpisode": "即将开播"
+      },
+      {
+        "seasonId": 358615,
+        "mediaId": 523056109,
+        "title": "仙王的日常生活 第六季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/1d2aadb748a26058b37dcb5479419c662c360a02.jpg",
+        "progress": "",
+        "latestEpisode": "即将开播"
+      },
+      {
+        "seasonId": 26015,
+        "mediaId": 4308802,
+        "title": "王者？别闹！",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/0f74eddb7755ad86d8f6237e37510830b409a748.jpg",
+        "progress": "",
+        "latestEpisode": "更新至第89话"
+      },
+      {
+        "seasonId": 39947,
+        "mediaId": 28235647,
+        "title": "有兽焉",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/631192a9a5ab7fc56b37f585ef0874516c3f8337.jpg",
+        "progress": "",
+        "latestEpisode": "全72话"
+      },
+      {
+        "seasonId": 252364,
+        "mediaId": 416667340,
+        "title": "如果历史是一群喵 大明皇朝篇",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/4c2a09f24e1ede8d2746b548c28275701751b468.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 101854,
+        "mediaId": 26608960,
+        "title": "非人哉 第三季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/1dcb836ae4639385f46f18d5b56b65944e007f1d.jpg",
+        "progress": "",
+        "latestEpisode": "全36话"
+      },
+      {
+        "seasonId": 28320,
+        "mediaId": 28222061,
+        "title": "命运-冠位指定 绝对魔兽战线 巴比伦尼亚",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/ef60e620eb507d48c1e8e6002728fae4553f9161.png",
+        "progress": "",
+        "latestEpisode": "全22话"
+      },
+      {
+        "seasonId": 46085,
+        "mediaId": 21086686,
+        "title": "间谍过家家 第二季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/a524567f86ec21368731f6dc283f66bd1bd0af92.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 112827,
+        "mediaId": 27709925,
+        "title": "间谍过家家 第三季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/92da93b86cca3c48cd91adb5ec87cf1513920feb.png",
+        "progress": "",
+        "latestEpisode": ""
+      },
+      {
+        "seasonId": 2576,
+        "mediaId": 2576,
+        "title": "OVERLORD",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/b8e72ea69e57e0b7ac85d8b4d366554fd866df1a.jpg",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 2543,
+        "mediaId": 2543,
+        "title": "狐妖小红娘",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/cbb20ee03e97a9f3ad2e1506a10fd1271f1c584a.jpg",
+        "progress": "",
+        "latestEpisode": "全100话"
+      },
+      {
+        "seasonId": 41202,
+        "mediaId": 28236910,
+        "title": "降世神通 第一季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/9ac0b4da86f825ebbcf314e16a4132347e390259.png",
+        "progress": "",
+        "latestEpisode": "全20话"
+      },
+      {
+        "seasonId": 48027,
+        "mediaId": 22097224,
+        "title": "X特遣队的奇幻之旅",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/db55798b3c57622957a503a88b1dedd18ea249fd.png",
+        "progress": "",
+        "latestEpisode": "全10话"
+      },
+      {
+        "seasonId": 73972,
+        "mediaId": 23775603,
+        "title": "仙王的日常生活 第五季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/b6520cdb650bb2dc33366dc31f44f0692cfef28b.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 91812,
+        "mediaId": 25581526,
+        "title": "赛马娘 芦毛灰姑娘",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/6ecca5b948c1421da34890b2fc66ee4189b5e3dc.png",
+        "progress": "",
+        "latestEpisode": "全23话"
+      },
+      {
+        "seasonId": 102261,
+        "mediaId": 26650111,
+        "title": "葬送的芙莉莲 中配版",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/faf410ab7dd2fbf811dbacfbca9003da0a3903d0.png",
+        "progress": "",
+        "latestEpisode": "全28话"
+      },
+      {
+        "seasonId": 113506,
+        "mediaId": 27778473,
+        "title": "致不灭的你 第三季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/a8d01e12f973bf6470491e2939d116878211837d.png",
+        "progress": "",
+        "latestEpisode": "更新至第8话"
+      },
+      {
+        "seasonId": 1558,
+        "mediaId": 1558,
+        "title": "长门有希酱的消失",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/0185e95dab20828dcfa79a32a6797e1f4d17722d.jpg",
+        "progress": "",
+        "latestEpisode": "全16话"
+      },
+      {
+        "seasonId": 2809,
+        "mediaId": 2809,
+        "title": "凉宫春日的消失",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/395937e084d9a260702062ff02a3e8a088d0c54e.jpg",
+        "progress": "",
+        "latestEpisode": "全1话"
+      },
+      {
+        "seasonId": 4735,
+        "mediaId": 4735,
+        "title": "小凉宫春日的忧郁",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/649c562820255ec4fd7d166ae164c86b99b49947.jpg",
+        "progress": "",
+        "latestEpisode": "全25话"
+      },
+      {
+        "seasonId": 48811,
+        "mediaId": 23053814,
+        "title": "夏目友人帐 第七季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/6b431f3e7aef2fd476a11a59449096f20e5c34a4.jpg",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 102173,
+        "mediaId": 26641346,
+        "title": "薰香花朵凛然绽放",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/433fceda3574bb232ab7091cf9aacc049678e96a.png",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 76110,
+        "mediaId": 24004250,
+        "title": "地缚少年花子君 第二季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/23191952597141aaff1c8c564f137f2957ce0125.png",
+        "progress": "",
+        "latestEpisode": "全24话"
+      },
+      {
+        "seasonId": 100292,
+        "mediaId": 26432409,
+        "title": "如果历史是一群喵 元末明初篇",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/1d36a16910d9457ff8ac27587ea70fbbe66f2294.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 102130,
+        "mediaId": 26636946,
+        "title": "盾之勇者成名录 第四季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/9ab477d538d0f51623ab63b058c290b8a211cdf7.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 102891,
+        "mediaId": 26714035,
+        "title": "碧蓝之海 第二季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/dcd6e746842fdb988775c8b5f8217ad19b6d4de2.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 76122,
+        "mediaId": 24005479,
+        "title": "坂本日常",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/1e506c6fd985c85a4f72f865d581d2875a0f318a.png",
+        "progress": "",
+        "latestEpisode": "全22话"
+      },
+      {
+        "seasonId": 43554,
+        "mediaId": 28340128,
+        "title": "凸变英雄X",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/82568ec2918b7e266ec82ce485ea14018a2d4e71.png",
+        "progress": "",
+        "latestEpisode": "全24话"
+      },
+      {
+        "seasonId": 91575,
+        "mediaId": 25557812,
+        "title": "凸变英雄X 日语版",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/9580fba03884c8e0298683cb2302793324c787e1.png",
+        "progress": "",
+        "latestEpisode": "全24话"
+      },
+      {
+        "seasonId": 5556,
+        "mediaId": 5556,
+        "title": "奇异太郎少年的妖怪绘日记",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/15c587a046c6fa135410a978d00be87972c4cf66.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 46585,
+        "mediaId": 21123554,
+        "title": "灵笼 第二季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/08bf0c1e24e454de51b58d1e26c0a9aecbe9b0c1.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 48034,
+        "mediaId": 22099673,
+        "title": "你与我最后的战场，亦或是世界起始的圣战 第二季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/d4974b6f095f9362493f1ae79b36da8c96552f66.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 91305,
+        "mediaId": 25530455,
+        "title": "测不准的阿波连同学 第二季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/f56b2c9938b981bc6e029ce4d7b2bb0bd29948c4.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 91498,
+        "mediaId": 25550196,
+        "title": "打了300年的史莱姆，不知不觉就练到了满级 第二季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/d9727717ee6b507225b26ae367a43a444a6157ca.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 91513,
+        "mediaId": 25551648,
+        "title": "天才治疗师退队作为无照治疗师快乐过活",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/75d7c9d18faa0b792d8bfab181f1608184c32b8b.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 101105,
+        "mediaId": 26514364,
+        "title": "蜡笔小新：呼风唤雨！我与宇宙公主",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/590d6a0adf0945de91fea610fe03725fce150ccc.jpg",
+        "progress": "",
+        "latestEpisode": "全1话"
+      },
+      {
+        "seasonId": 101095,
+        "mediaId": 26513305,
+        "title": "蜡笔小新：呼风唤雨！金矛之勇者",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/f6d5fda2f59226a78c26644db8d9b5710e7f02ed.jpg",
+        "progress": "",
+        "latestEpisode": "全1话"
+      },
+      {
+        "seasonId": 101098,
+        "mediaId": 26513617,
+        "title": "蜡笔小新：呼唤传说！跳舞吧！朋友！",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/10c091ed16d66bf71812e4cf96b9709e89447d09.jpg",
+        "progress": "",
+        "latestEpisode": "全1话"
+      },
+      {
+        "seasonId": 101100,
+        "mediaId": 26513853,
+        "title": "蜡笔小新：爆发！温泉激烈大决战",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/1b7d6dc51f35ad95fb517324f930dfefff2c314f.jpg",
+        "progress": "",
+        "latestEpisode": "全1话"
+      },
+      {
+        "seasonId": 101101,
+        "mediaId": 26513975,
+        "title": "蜡笔小新：电击！猪之蹄大作战",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/083111c78e9f3d8cbeccf5c53f4658ace048e5af.jpg",
+        "progress": "",
+        "latestEpisode": "全1话"
+      },
+      {
+        "seasonId": 101104,
+        "mediaId": 26514205,
+        "title": "蜡笔小新：奇异乐园大冒险",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/2859a681dcaf7a7ac2feecdbfc135310465a4618.jpg",
+        "progress": "",
+        "latestEpisode": "全1话"
+      },
+      {
+        "seasonId": 1394,
+        "mediaId": 1394,
+        "title": "备长炭",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/34c6de7d3003dc7d86f7e3494cc03a14084725c1.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 24630,
+        "mediaId": 102112,
+        "title": "邪神与厨二病少女",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/4443c65e0b46e7c76f622e7a9f7c602a32ac1aac.png",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 48852,
+        "mediaId": 23154901,
+        "title": "关于我转生变成史莱姆这档事 第三季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/9c716a761afd055e6b65c96aac7880d2a960dd0b.png",
+        "progress": "",
+        "latestEpisode": "全24话"
+      },
+      {
+        "seasonId": 48001,
+        "mediaId": 22006270,
+        "title": "剧场版 咒术回战 0",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/0082a5c243151ef989439578e745785268c58e7d.png",
+        "progress": "",
+        "latestEpisode": "全1话"
+      },
+      {
+        "seasonId": 68641,
+        "mediaId": 23513915,
+        "title": "神之塔 工房战",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/3900123361558817895a7803c1e5c70590404349.png",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 35225,
+        "mediaId": 28230747,
+        "title": "山海绝伦",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/a0f98fc1e8b5db23538aafd1677b830ac34ba4c2.jpg",
+        "progress": "",
+        "latestEpisode": "全17话"
+      },
+      {
+        "seasonId": 46136,
+        "mediaId": 21090783,
+        "title": "四色战记 / RWBY 第九季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/1b64fa8dfacaa1c71705153796bff10b3003f393.png",
+        "progress": "",
+        "latestEpisode": "全10话"
+      },
+      {
+        "seasonId": 35195,
+        "mediaId": 28230717,
+        "title": "百妖谱 第二季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/5424062d0821f89ea549533d8a2c3cfff2076766.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 39895,
+        "mediaId": 28235589,
+        "title": "万圣街",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/c37c7cf03403a88cb0c3756842115ef1c0727279.jpg",
+        "progress": "",
+        "latestEpisode": "全24话"
+      },
+      {
+        "seasonId": 47348,
+        "mediaId": 21207243,
+        "title": "非人哉 第二季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/d7d2f4b98abc6e611c51bfd685e9aaa4e0095903.png",
+        "progress": "",
+        "latestEpisode": "全25话"
+      },
+      {
+        "seasonId": 45504,
+        "mediaId": 20290749,
+        "title": "白圣女与黑牧师",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/c1d15c7787105bbe31b0313690cca6203360b7a6.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 24298,
+        "mediaId": 13372924,
+        "title": "非人哉",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/8f96b3cb7a5018f7fb077549248568e2fcac3b2a.jpg",
+        "progress": "",
+        "latestEpisode": "全96话"
+      },
+      {
+        "seasonId": 48683,
+        "mediaId": 22951781,
+        "title": "重来吧、魔王大人！R",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/00983ca8e1aacfd44dad75509f1b5c1dcaefe508.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 42290,
+        "mediaId": 28338739,
+        "title": "幕末替身传说",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/e997fb81fbe0275b1d03cb8b3bc105011d5911ea.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 2760,
+        "mediaId": 2760,
+        "title": "终结的炽天使 名古屋决战篇",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/34a46a3d1504d05febaa14d0b5174015649974df.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 48574,
+        "mediaId": 22806007,
+        "title": "神之塔 王子的归来",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/8b382ce9751a4cc114d2fe99edf424e11877ad81.png",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 33394,
+        "mediaId": 28228791,
+        "title": "怪盗基德1412（中配）",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/a8297ae2b0099cfc287b321a4ef99cd3855f299e.png",
+        "progress": "",
+        "latestEpisode": "全24话"
+      },
+      {
+        "seasonId": 23850,
+        "mediaId": 78352,
+        "title": "超能力女儿",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/152c536f8ecaad8f3d7d568d33da81c963a4a722.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 33383,
+        "mediaId": 28228780,
+        "title": "怪盗基德",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/b4946cac2cbb8524541d500854e71e3d1cae6484.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 782,
+        "mediaId": 782,
+        "title": "一起一起这里那里",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/6de861925c772076a747844427bf49c252a8accf.jpg",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 47558,
+        "mediaId": 21231488,
+        "title": "老夫老妻重返青春",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/72765e6123ba08549b1a2f81b1e743be37f1f8c6.jpg",
+        "progress": "",
+        "latestEpisode": "全11话"
+      },
+      {
+        "seasonId": 46089,
+        "mediaId": 21087073,
+        "title": "葬送的芙莉莲",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/f3ebb500b701a387f5abde67516c5c96bbd2faff.png",
+        "progress": "",
+        "latestEpisode": "全28话"
+      },
+      {
+        "seasonId": 48310,
+        "mediaId": 22555303,
+        "title": "如果历史是一群喵 南宋金元篇",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/62d32205bd49822250565126f0c2109f0299581e.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 47996,
+        "mediaId": 21981326,
+        "title": "蜡笔小新 第八季（中文）",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/549116c113858d907cd9ee420c1d97127d2c9edc.jpg",
+        "progress": "",
+        "latestEpisode": "全84话"
+      },
+      {
+        "seasonId": 48512,
+        "mediaId": 22706753,
+        "title": "伊甸星原 EDENS ZERO 第二季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/b20ba36eb103a401b04c2a8e68d8362bbefba199.png",
+        "progress": "",
+        "latestEpisode": "全25话"
+      },
+      {
+        "seasonId": 5012,
+        "mediaId": 28229193,
+        "title": "ReLIFE",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/5d07b0a76dcbf7766df4bb498edfae15d52cbbc2.png",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 47836,
+        "mediaId": 21226899,
+        "title": "鬼灭之刃 柱训练篇",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/07a4ec8e2a95558a99859e1e374fe4b634e47aaf.png",
+        "progress": "",
+        "latestEpisode": "全8话"
+      },
+      {
+        "seasonId": 47794,
+        "mediaId": 21618488,
+        "title": "间谍过家家 第二季 中配版",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/db3f15b8e5a9eb21890447745ce1c8215a985d52.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 48031,
+        "mediaId": 22097772,
+        "title": "蜡笔小新 第七季（中文）",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/7163c73fc8309ba68154ec19c133c9071c94f1d9.jpg",
+        "progress": "",
+        "latestEpisode": "全312话"
+      },
+      {
+        "seasonId": 34432,
+        "mediaId": 28229901,
+        "title": "龙与魔女/BURN THE WITCH",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/d01c8128d44478373b846f1c0ce98dadfa15a99b.png",
+        "progress": "",
+        "latestEpisode": "全4话"
+      },
+      {
+        "seasonId": 43308,
+        "mediaId": 28339882,
+        "title": "汉化日记 第四季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/818d34e99d35573d9ac24bd69acbcd32a4ff7f29.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 45467,
+        "mediaId": 20286653,
+        "title": "冰海战记 第二季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/aee011bad699504f36d002c9c886d25d8fbc66da.jpg",
+        "progress": "",
+        "latestEpisode": "全24话"
+      },
+      {
+        "seasonId": 47388,
+        "mediaId": 21214905,
+        "title": "擅长捉弄的高木同学",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/27cf3257e5072bc389855636f97a801a66eee267.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 43340,
+        "mediaId": 28339914,
+        "title": "仙王的日常生活 第四季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/1598557843bdb253070c35dd22760026693e0a2c.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 1270,
+        "mediaId": 1270,
+        "title": "濑户的花嫁",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/d9963be5f1485752b1b288d8a5b0fe9cb64428da.png",
+        "progress": "",
+        "latestEpisode": "全26话"
+      },
+      {
+        "seasonId": 45574,
+        "mediaId": 20310848,
+        "title": "咒术回战 第二季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/69683aa3df3dbfc946afc0526296e8c80dfdfed3.png",
+        "progress": "",
+        "latestEpisode": "全23话"
+      },
+      {
+        "seasonId": 46084,
+        "mediaId": 21086581,
+        "title": "盾之勇者成名录 第三季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/dfe9d927f97b2531d32a8007ad4864c04acc0c6e.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 46083,
+        "mediaId": 21086401,
+        "title": "赛马娘 第三季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/a6d2fbcca2f1956bbe718670d1e7cefb785bf4c3.png",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 28758,
+        "mediaId": 28223054,
+        "title": "猫之茗",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/5d8d1f7613f9b5ffc3cec898a7daf032e67ae052.png",
+        "progress": "",
+        "latestEpisode": "全40话"
+      },
+      {
+        "seasonId": 45286,
+        "mediaId": 20264951,
+        "title": "如果历史是一群喵 宋辽金夏篇",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/d5b4c138ba2e1b000a41d24e1f6dfa0ac8a890a7.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 45487,
+        "mediaId": 20289192,
+        "title": "文豪野犬 第五季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/a2a75b23373e539f27ac1887fe12a0e5d2b1af13.png",
+        "progress": "",
+        "latestEpisode": "全11话"
+      },
+      {
+        "seasonId": 42107,
+        "mediaId": 28338495,
+        "title": "打工吧！魔王大人 第二季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/2e626b22ed7185cd1f5a3795c963ead1b3d9d322.png",
+        "progress": "",
+        "latestEpisode": "全24话"
+      },
+      {
+        "seasonId": 45624,
+        "mediaId": 20316645,
+        "title": "鬼灭之刃 游郭篇 中配版",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/3d7b25dd6c19e2b2be3600f8dda30d57f017a900.jpg",
+        "progress": "",
+        "latestEpisode": "全11话"
+      },
+      {
+        "seasonId": 45638,
+        "mediaId": 20318803,
+        "title": "赛马娘 巅峰之路",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/3743fe94dce05f82048864ce26f6764b4c195d70.png",
+        "progress": "",
+        "latestEpisode": "全4话"
+      },
+      {
+        "seasonId": 45305,
+        "mediaId": 20266559,
+        "title": "总之就是非常可爱 第二季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/2f57b2255f0b8608fabdca55612d40b4249d4dcb.png",
+        "progress": "",
+        "latestEpisode": "全16话"
+      },
+      {
+        "seasonId": 44860,
+        "mediaId": 20140389,
+        "title": "鬼灭之刃 刀匠村篇",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/6806055cb3a313ff70bb57f899ef49189e5d4c42.png",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 45512,
+        "mediaId": 20307504,
+        "title": "夏目友人帐 唤石者与怪异的访客（中配）",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/6cf43708b779cde84ad285ff4e3a080de98df0af.png",
+        "progress": "",
+        "latestEpisode": "全1话"
+      },
+      {
+        "seasonId": 45303,
+        "mediaId": 20266397,
+        "title": "命运之夜——天之杯Ⅲ：春之歌",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/03442c4de70f7f2a9c66914f728724b8e18e1770.png",
+        "progress": "",
+        "latestEpisode": "全1话"
+      },
+      {
+        "seasonId": 43814,
+        "mediaId": 28340407,
+        "title": "久保同学不放过我",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/58ba200c4205e00cf662800f942d547270dc1f91.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 44863,
+        "mediaId": 20140628,
+        "title": "国王排名 勇气的宝箱",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/56245da8a6f0c24e2cf966910ee336d41761a3a2.png",
+        "progress": "",
+        "latestEpisode": "全10话"
+      },
+      {
+        "seasonId": 44151,
+        "mediaId": 28412511,
+        "title": "因为太怕痛就全点防御力了 第二季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/f048b95d59391fab0c0b57d636bb03038b4cd9d8.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 43622,
+        "mediaId": 28340196,
+        "title": "间谍过家家 中配版",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/b35f2f8e9a445e1b7d1db1e9053ea0f70bd35527.png",
+        "progress": "",
+        "latestEpisode": "全25话"
+      },
+      {
+        "seasonId": 45273,
+        "mediaId": 20262319,
+        "title": "ULTRAMAN 机动奥特曼 终章（中配）",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/d2dd99f43e46d710a819d48f1da1d61faa28a06d.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 45272,
+        "mediaId": 20262212,
+        "title": "ULTRAMAN 机动奥特曼 终章",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/d2dd99f43e46d710a819d48f1da1d61faa28a06d.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 43148,
+        "mediaId": 28339716,
+        "title": "致不灭的你 第二季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/9f42a3f76429092b6011e5d9ebd2d7fe8100e21f.png",
+        "progress": "",
+        "latestEpisode": "全20话"
+      },
+      {
+        "seasonId": 24534,
+        "mediaId": 100772,
+        "title": "全金属狂潮 总集篇",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/582cf94cddc94b856d7bb893e516f633851dc282.jpg",
+        "progress": "",
+        "latestEpisode": "全3话"
+      },
+      {
+        "seasonId": 44152,
+        "mediaId": 28412512,
+        "title": "虚构推理 第二季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/e650639bebe4f41aa33816c509462072cc59c375.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 44910,
+        "mediaId": 20145263,
+        "title": "命运-冠位指定 -神圣圆桌领域卡美洛- 后篇 圣骑士银之臂",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/1f3c46ad8bbb8e7604f9674e90373f8722195f46.png",
+        "progress": "",
+        "latestEpisode": "全1话"
+      },
+      {
+        "seasonId": 44909,
+        "mediaId": 20145109,
+        "title": "命运-冠位指定 -神圣圆桌领域卡美洛- 前篇 漂泊的银之臂",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/a3d57c6370978e717f3a7f6c1d4cdcebf511cf83.png",
+        "progress": "",
+        "latestEpisode": "全1话"
+      },
+      {
+        "seasonId": 39722,
+        "mediaId": 28235416,
+        "title": "两不疑 第二季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/bdda25c152a93ac0b5e421f3a6c90900f393448c.jpg",
+        "progress": "",
+        "latestEpisode": "全24话"
+      },
+      {
+        "seasonId": 44082,
+        "mediaId": 28386017,
+        "title": "文豪野犬 第四季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/08f9d94594173131eea0766e4bfb4f5528b7f195.png",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 39694,
+        "mediaId": 28235388,
+        "title": "我家大师兄有点靠谱",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/c9fdb9775df3719798767a868834e4f6c61e262e.png",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 44864,
+        "mediaId": 20140758,
+        "title": "辉夜大小姐想让我告白 剧场版",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/9c730181da9d1e56c1ac6c345380ae619d781420.png",
+        "progress": "",
+        "latestEpisode": ""
+      },
+      {
+        "seasonId": 43056,
+        "mediaId": 28339619,
+        "title": "间谍过家家 粤配版",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/63bbcd872b765f2d76fbc353193bb09f59ed48a1.png",
+        "progress": "",
+        "latestEpisode": "全25话"
+      },
+      {
+        "seasonId": 41410,
+        "mediaId": 28237119,
+        "title": "间谍过家家",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/f50a08cc1562f2c1e933b656c00db3fcafd110e9.png",
+        "progress": "",
+        "latestEpisode": "全25话"
+      },
+      {
+        "seasonId": 43164,
+        "mediaId": 28339735,
+        "title": "孤独摇滚！",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/d9d6284e0919ecfda41981c1f9119f993db62935.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 44219,
+        "mediaId": 28435376,
+        "title": "擅长捉弄的高木同学 剧场版",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/8494b0785550977b99cd8bf94b11bec208baccca.png",
+        "progress": "",
+        "latestEpisode": "全1话"
+      },
+      {
+        "seasonId": 43052,
+        "mediaId": 28339616,
+        "title": "如果历史是一群喵 第9季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/209b1eedff3180e85f90797949922f86dee16970.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 43141,
+        "mediaId": 28339709,
+        "title": "路人超能100 III(灵能百分百 第三季)",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/f298e43fd9673abdaf86ecb30ba8197410ee3c3e.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 5430,
+        "mediaId": 5430,
+        "title": "凸变英雄 BABA",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/9d04af19a874d5724ff0e844ece2d052600d74f1.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 39696,
+        "mediaId": 28235390,
+        "title": "仙王的日常生活 第三季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/96f86387f98d5dfcb864925f419431eb00577651.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 23829,
+        "mediaId": 77812,
+        "title": "Comic Girls",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/4d14e521d22af0d0d9747e2f063d400a0646c8d5.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 39431,
+        "mediaId": 28235123,
+        "title": "JOJO的奇妙冒险 石之海",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/14ccd8457a9b7351e7be1d87db2719791108ddc0.png",
+        "progress": "",
+        "latestEpisode": "全38话"
+      },
+      {
+        "seasonId": 413,
+        "mediaId": 413,
+        "title": "变态王子与不笑猫",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/35870999aed7ba25eb31575ade143f39c888c1aa.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 42176,
+        "mediaId": 28338623,
+        "title": "莉可丽丝",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/53e6a08505b5a889feb14d2f5ee8a7f22b961847.png",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 41417,
+        "mediaId": 28237126,
+        "title": "夏日重现",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/4b2547ffdd6f40f997454b37c0ad48624a1730d9.jpg",
+        "progress": "",
+        "latestEpisode": "全25话"
+      },
+      {
+        "seasonId": 39719,
+        "mediaId": 28235413,
+        "title": "汉化日记 第三季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/206428990cb5b54f4c114c0b3fcc10d8f5724f7c.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 41642,
+        "mediaId": 28237351,
+        "title": "黑之召唤士",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/5ff116e56fcd30bddb0f4684fc4257b7566c74b3.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 41972,
+        "mediaId": 28338219,
+        "title": "阿衰 第八季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/1c8fc63188a54bcc56cbc08c8cce6ce8eeadc0f1.jpg",
+        "progress": "",
+        "latestEpisode": "全34话"
+      },
+      {
+        "seasonId": 41416,
+        "mediaId": 28237125,
+        "title": "式守同学不只可爱而已",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/9918f6e67c26d6bd1ddad8dab70bcc7af3bfae9b.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 41520,
+        "mediaId": 28237229,
+        "title": "街角魔族 第二季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/a29f3b00a94d1b4a029054f72963cc10d98bae99.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 38257,
+        "mediaId": 28233939,
+        "title": "水果篮子 最终季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/b76a7cc365bebda7f477b32e1f3ff13071705e9d.png",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 41411,
+        "mediaId": 28237120,
+        "title": "辉夜大小姐想让我告白 -究极浪漫-",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/ffe6ebdf6770e7975bf830bee73a03c79e81b690.png",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 1553,
+        "mediaId": 1553,
+        "title": "幻界战线",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/2bdc085a0b514276539fafda97e4043f5ea641bb.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 38952,
+        "mediaId": 28234644,
+        "title": "现实主义勇者的王国再建记",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/ddfeb0782515b3af39fb12818273b9ced5850f34.jpg",
+        "progress": "",
+        "latestEpisode": "全26话"
+      },
+      {
+        "seasonId": 6311,
+        "mediaId": 6311,
+        "title": "笨女孩",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/c897c607f6d2e40a18cb9656aed48ea26c252721.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 41423,
+        "mediaId": 28237132,
+        "title": "如果历史是一群喵 第8季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/ad249a4a1b67a83db0c24d7d16b31b3714373064.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 41413,
+        "mediaId": 28237122,
+        "title": "盾之勇者成名录 第二季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/5e95efd69d87286c5f21e8130b901788d7fc4921.png",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 3498,
+        "mediaId": 3498,
+        "title": "Anne Happy",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/f83fb7a34839ec18671c620e8c33d8b128b2787c.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 844,
+        "mediaId": 844,
+        "title": "日常",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/fffe7786ff143105dd859196181815bbb2dd5ade.png",
+        "progress": "",
+        "latestEpisode": "全26话"
+      },
+      {
+        "seasonId": 41418,
+        "mediaId": 28237127,
+        "title": "恋爱要在世界征服后",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/61e324e9ce28934e77e98a2502d988f89c74a119.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 41432,
+        "mediaId": 28237141,
+        "title": "约会大作战 第四季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/81c9dc929e6071a2d42f1b5a207bbcef4a1aead7.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 41558,
+        "mediaId": 28237267,
+        "title": "RPG不动产",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/92f45d70a0145f3cb292c79d9930db0cdea9c459.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 39180,
+        "mediaId": 28234872,
+        "title": "测不准的阿波连同学",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/91ec1f4bc4af307dbfbd68c9ba6d838b27adee0f.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 1512,
+        "mediaId": 1512,
+        "title": "路人女主的养成方法",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/20ee5a611f71b848d2136aa93ad8fbf5d1b2b23a.png",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 28595,
+        "mediaId": 28222693,
+        "title": "喜欢本大爷的竟然就你一个？",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/f15812ebce696a98ee0907c8e8ac32a07e29095f.png",
+        "progress": "",
+        "latestEpisode": "全14话"
+      },
+      {
+        "seasonId": 39725,
+        "mediaId": 28235419,
+        "title": "理科生坠入情网，故尝试证明。 第二季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/68aee547fc85b1eab8be3d5c7e946276e4252b79.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 5522,
+        "mediaId": 5522,
+        "title": "超心动！艺术之星",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/4ed80d634a035e1e5420f474300f8fa6b9870b20.jpg",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 38966,
+        "mediaId": 28234658,
+        "title": "人偶学园",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/043ebe56afa7a634a4c297c35dc3430d93f18c24.png",
+        "progress": "",
+        "latestEpisode": "全10话"
+      },
+      {
+        "seasonId": 39433,
+        "mediaId": 28235125,
+        "title": "鬼灭之刃 游郭篇",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/f641f81aa1933d73c91d5ef76b525acbcdbcf3e7.png",
+        "progress": "",
+        "latestEpisode": "全11话"
+      },
+      {
+        "seasonId": 38950,
+        "mediaId": 28234642,
+        "title": "魔法纪录 魔法少女小圆外传 第二季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/9eef1df9ab157be52d2c4d70d3500442f00cafc3.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 40773,
+        "mediaId": 28236479,
+        "title": "阿衰 第七季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/45e361bddb8989a863cd1b6c6976728d0fd5691d.jpg",
+        "progress": "",
+        "latestEpisode": "全34话"
+      },
+      {
+        "seasonId": 40242,
+        "mediaId": 28235946,
+        "title": "女孩的钓鱼慢活",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/22c33e1ecb7b8ddd4d1bc1e51c7763966b5b9023.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 38921,
+        "mediaId": 28234613,
+        "title": "小林家的龙女仆 第二季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/847e9dbb6876fb37a30199a5c88910704976d45b.png",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 41547,
+        "mediaId": 28237256,
+        "title": "ULTRAMAN 机动奥特曼 第二季（中配）",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/2917e3143971f8585a906e6440eb9f3a3ce7d6d9.png",
+        "progress": "",
+        "latestEpisode": "全6话"
+      },
+      {
+        "seasonId": 41511,
+        "mediaId": 28237220,
+        "title": "ULTRAMAN 机动奥特曼 第二季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/2917e3143971f8585a906e6440eb9f3a3ce7d6d9.png",
+        "progress": "",
+        "latestEpisode": "全6话"
+      },
+      {
+        "seasonId": 40516,
+        "mediaId": 28236221,
+        "title": "与变成了异世界美少女的好友一起冒险",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/314c9855b31b9acb35663598755243b87629a9f9.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 40142,
+        "mediaId": 28235846,
+        "title": "天才王子的赤字国家振兴术",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/ac2bf4cf0a0e661f0d497229f112470572240bb6.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 40153,
+        "mediaId": 28235857,
+        "title": "公主连结 与你重逢 第二季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/60d9685ebae04a4e2092857d5ee41a4de7316652.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 40156,
+        "mediaId": 28235860,
+        "title": "擅长捉弄的高木同学 第三季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/b56ed5170780b398a545fa0e142af678b90bfda8.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 4404,
+        "mediaId": 4404,
+        "title": "热血少年",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/ecc022fd47aa93b8b4861644e8d5cf6f3243e71c.jpg",
+        "progress": "",
+        "latestEpisode": "全10话"
+      },
+      {
+        "seasonId": 39462,
+        "mediaId": 28235154,
+        "title": "国王排名",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/8aead7650fb3ded88f24654b7b66823169cb9a8c.png",
+        "progress": "",
+        "latestEpisode": "全23话"
+      },
+      {
+        "seasonId": 40134,
+        "mediaId": 28235838,
+        "title": "里亚德录大地",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/a626e4d7c4e09018b2314ce0cb98881c7aa783c8.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 2546,
+        "mediaId": 2546,
+        "title": "言叶之庭",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/5b00c25e00b639194f51ead01c557c9709c3ea6a.jpg",
+        "progress": "",
+        "latestEpisode": "全1话"
+      },
+      {
+        "seasonId": 5980,
+        "mediaId": 28228037,
+        "title": "剑姬神圣谭 在地下城寻求邂逅是否搞错了什么 外传",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/d42812c60a06e0483119eb07412782d425789e35.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 28639,
+        "mediaId": 28222752,
+        "title": "梦幻之星 神谕篇",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/36f1fb278f060a7e1cfcae8b237e199ed6b26a45.jpg",
+        "progress": "",
+        "latestEpisode": "全26话"
+      },
+      {
+        "seasonId": 34404,
+        "mediaId": 28229872,
+        "title": "你与我最后的战场，亦或是世界起始的圣战",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/7ca81f8b795dea220b9db1e35bdb6f356f31f533.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 39463,
+        "mediaId": 28235155,
+        "title": "宿命回响：命运节拍",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/ee8f3e39a672d78f4bcadf35fbad281b1869cd91.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 4197,
+        "mediaId": 28223816,
+        "title": "俺物语！！",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/77da71f81a9bde18d20a9b1fddaa18fe51748f25.jpg",
+        "progress": "",
+        "latestEpisode": "全24话"
+      },
+      {
+        "seasonId": 39481,
+        "mediaId": 28235173,
+        "title": "世界顶尖的暗杀者,转生为异世界贵族",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/4f9b67c600242e6772072a152c48b18dba016864.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 40520,
+        "mediaId": 28236225,
+        "title": "命运-冠位指定 冠位时间神殿所罗门",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/c67cf37c9d722a50c7f75ffd6e81391fc9170f9d.jpg",
+        "progress": "",
+        "latestEpisode": "全1话"
+      },
+      {
+        "seasonId": 39460,
+        "mediaId": 28235152,
+        "title": "阿衰 第六季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/657342703686ea5017c612d9d2fcce8c6c51a0f5.jpg",
+        "progress": "",
+        "latestEpisode": "全34话"
+      },
+      {
+        "seasonId": 35201,
+        "mediaId": 28230723,
+        "title": "仙王的日常生活 第二季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/7f214783a3bb8d3e356ce8ee2bccbb1498e0a5df.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 39444,
+        "mediaId": 28235136,
+        "title": "鬼灭之刃 无限列车篇",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/7c100a22fe2e48c6eb9a739b4ed2999dd401dc8b.png",
+        "progress": "",
+        "latestEpisode": "全7话"
+      },
+      {
+        "seasonId": 39465,
+        "mediaId": 28235157,
+        "title": "如果历史是一群喵 第7季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/07e52bab805483772f8bd1baa723f7436f6373d6.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 38955,
+        "mediaId": 28234647,
+        "title": "白沙的水族馆",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/03983c1766f9d911044da1f8488212861602bc92.png",
+        "progress": "",
+        "latestEpisode": "全24话"
+      },
+      {
+        "seasonId": 38947,
+        "mediaId": 28234639,
+        "title": "命运-冠位嘉年华",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/c660976f4502a544d990a882ae62194b57753a71.png",
+        "progress": "",
+        "latestEpisode": "全2话"
+      },
+      {
+        "seasonId": 6260,
+        "mediaId": 6260,
+        "title": "蜡笔小新 第一季（中文）",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/a406781e410c84bc58154f666ffb409f79c22f57.jpg",
+        "progress": "",
+        "latestEpisode": "全479话"
+      },
+      {
+        "seasonId": 28757,
+        "mediaId": 28223053,
+        "title": "两不疑",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/044b8d76ab4398e18155ccf16c700ba64835d887.jpg",
+        "progress": "",
+        "latestEpisode": "全24话"
+      },
+      {
+        "seasonId": 38220,
+        "mediaId": 28233902,
+        "title": "极主夫道",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/3297e09905d239b1424423f0273c7f0a6bf8a56b.png",
+        "progress": "",
+        "latestEpisode": "全10话"
+      },
+      {
+        "seasonId": 38230,
+        "mediaId": 28233912,
+        "title": "伊甸星原 EDENS ZERO",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/bf4a1663af3ec5315da7555a334808ae52cd48fa.jpg",
+        "progress": "",
+        "latestEpisode": "全25话"
+      },
+      {
+        "seasonId": 38958,
+        "mediaId": 28234650,
+        "title": "漂流少年",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/5ab04233a441e3b5cc68d0c88bd39d1e5a89cc33.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 39258,
+        "mediaId": 28234950,
+        "title": "命运-冠位指定 -月光／失落之室-",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/3fa5fd2b7afae827b0bf150d7f0cbfc54eda1ff2.png",
+        "progress": "",
+        "latestEpisode": "全1话"
+      },
+      {
+        "seasonId": 39458,
+        "mediaId": 28235150,
+        "title": "阿衰 第二季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/3daf9e1ab9d36e36d0c8ffee7a154f0061dc12cf.jpg",
+        "progress": "",
+        "latestEpisode": "全34话"
+      },
+      {
+        "seasonId": 38963,
+        "mediaId": 28234655,
+        "title": "歌剧少女！！",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/6420f2f534f1e7149f56592e4bcbc58a7d4f9945.png",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 38865,
+        "mediaId": 28234556,
+        "title": "我们的重制人生",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/b3b01c4d5249a5717fa8e6d4b268f9819fa9c23b.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 38881,
+        "mediaId": 28234572,
+        "title": "阿衰 第五季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/1b5558e98b61890c28c3ad6d5da20862069fcb58.jpg",
+        "progress": "",
+        "latestEpisode": "全34话"
+      },
+      {
+        "seasonId": 36170,
+        "mediaId": 28231812,
+        "title": "关于我转生变成史莱姆这档事 第二季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/fd492888df64bbc3b821dac5d516dbc1c2fe5f08.png",
+        "progress": "",
+        "latestEpisode": "全26话"
+      },
+      {
+        "seasonId": 38722,
+        "mediaId": 28234412,
+        "title": "死神少爷与黑女仆",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/296f03bfa0ac1befb43c79cabcc67d305741a41c.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 38945,
+        "mediaId": 28234637,
+        "title": "侦探已死",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/5064d5adf17f281e351b5846b7b274be6f080b93.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 38964,
+        "mediaId": 28234656,
+        "title": "我，小怼",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/d56b5884481398db9e2f71b9793ea64231a0f0fa.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 38214,
+        "mediaId": 28233896,
+        "title": "致不灭的你",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/1ae94fbb35d8e23bb84926b694509f8b057f96e6.png",
+        "progress": "",
+        "latestEpisode": "全20话"
+      },
+      {
+        "seasonId": 39288,
+        "mediaId": 28234980,
+        "title": "星之梦～雪圈球～",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/b847c8fab1d30b1df21ff869997fec84628a504c.jpg",
+        "progress": "",
+        "latestEpisode": "全1话"
+      },
+      {
+        "seasonId": 34230,
+        "mediaId": 28229676,
+        "title": "总之就是非常可爱",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/3b97bfc609e08417eb391ef975a8648c28c55e04.png",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 3116,
+        "mediaId": 3116,
+        "title": "房东青春期！",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/2c4612ae6f880172826a4e974407777dc2b06bb1.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 193,
+        "mediaId": 193,
+        "title": "龙娘七七七埋藏的宝藏",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/3bc752c31a8bbb2b6c8da615201b56d228c312e2.jpg",
+        "progress": "",
+        "latestEpisode": "全11话"
+      },
+      {
+        "seasonId": 38995,
+        "mediaId": 28234687,
+        "title": "隐瞒之事 电影剪辑版",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/9721cd9c29edc6e6c92ceb8e25936dd5667f3025.png",
+        "progress": "",
+        "latestEpisode": "全1话"
+      },
+      {
+        "seasonId": 5534,
+        "mediaId": 5534,
+        "title": "我太受欢迎了该怎么办",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/b3633d2e5cafa0d048f4beef63618c92cfac4c4c.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 36198,
+        "mediaId": 28231840,
+        "title": "堀与宫村",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/039c4e0b14e27c7a9e5cce2f20a6efd3c8909401.png",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 38229,
+        "mediaId": 28233911,
+        "title": "打了300年的史莱姆，不知不觉就练到了满级",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/8ee46c5dd04d04bd1e5986a3706b1bc8cc7b055e.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 36165,
+        "mediaId": 28231807,
+        "title": "弱势角色友崎君",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/2850e7ec13e856a65832f772151a6087fb94e868.png",
+        "progress": "",
+        "latestEpisode": "全14话"
+      },
+      {
+        "seasonId": 3540,
+        "mediaId": 3540,
+        "title": "番剧茶会",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/d1368222612f8f3ead99ef7c4af8bf900ddd2ea2.jpg",
+        "progress": "",
+        "latestEpisode": "全1000话"
+      },
+      {
+        "seasonId": 38222,
+        "mediaId": 28233904,
+        "title": "青梅竹马绝对不会输的恋爱喜剧",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/df0fde25bd72422fed3bee8d536d63165b974857.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 36290,
+        "mediaId": 28231933,
+        "title": "偶像荣耀/IDOLY PRIDE",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/3926335134e162b6b3f12b4808265e4b14753152.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 28007,
+        "mediaId": 28221404,
+        "title": "街角魔族",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/8fa97d1f68517724a0afcb1ca536bfe5b818e0d8.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 38221,
+        "mediaId": 28233903,
+        "title": "关于我转生变成史莱姆这档事 转生史莱姆日记",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/cac1699418451387f93572066b7e5d14d799d3cd.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 1340,
+        "mediaId": 1340,
+        "title": "逮捕令 第一季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/a63957e2eafa1d426ec1a96887077645419901b3.jpg",
+        "progress": "",
+        "latestEpisode": "全51话"
+      },
+      {
+        "seasonId": 26766,
+        "mediaId": 21984454,
+        "title": "水果篮子 (2019)",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/d07029e4116a7a424c922d9b85173915d4287fe0.png",
+        "progress": "",
+        "latestEpisode": "全25话"
+      },
+      {
+        "seasonId": 33803,
+        "mediaId": 28229234,
+        "title": "没落要塞 / DECA-DENCE",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/d5d7441c20614dc5ddc69f333f1906a09eddcee2.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 5532,
+        "mediaId": 5532,
+        "title": "少女编号",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/783bcdb50d9702b23e3aef2e6a5bbd0508465a87.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 441,
+        "mediaId": 8672,
+        "title": "来自风平浪静的明天",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/1a106bb8dd6d1cd17a635e7f43fce11d270a7d04.jpg",
+        "progress": "",
+        "latestEpisode": "全26话"
+      },
+      {
+        "seasonId": 59,
+        "mediaId": 59,
+        "title": "青春之旅",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/19c1294d6a70134e65cc6f66169fcccf25893f88.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 21744,
+        "mediaId": 12392,
+        "title": "三颗星彩色冒险",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/de7f1f8897207133101af7047c792ac9e95a0c5a.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 23834,
+        "mediaId": 77972,
+        "title": "赛马娘",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/07baf44beaddcfdeb31a7bda5ac8149c48a4ea98.png",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 982,
+        "mediaId": 982,
+        "title": "花丸幼稚园",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/1ccec5ad4734f2b59e7912aa4e37f307a9e60bc3.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 862,
+        "mediaId": 862,
+        "title": "丹特丽安的书架",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/cb7f3f5082bc540404f41df5c628b963ab63cc38.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 6340,
+        "mediaId": 6340,
+        "title": "GAMERS电玩咖！",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/c4b692ad88d42f18d3c55acf8cf2204dc6b0086c.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 981,
+        "mediaId": 981,
+        "title": "大神与七位伙伴",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/ffe3f432d5bc995d72c0d8289df60d5e76508991.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 4181,
+        "mediaId": 4181,
+        "title": "漆黑的子弹",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/8f540cf989b02e2db4e7de1e2fdf1ab2886b4e64.jpg",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 5985,
+        "mediaId": 28229470,
+        "title": "武装少女",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/bd71b6ddfc7c5d0fcaaafe3ba9185a43dc12f24d.png",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 26304,
+        "mediaId": 4760998,
+        "title": "笑容的代价",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/d440596780c00e6240fee635f5a823eeadd89342.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 5513,
+        "mediaId": 5513,
+        "title": "终末的伊泽塔",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/27b426240a5cef004b98ba9825cc1dced1f3e8ea.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 713,
+        "mediaId": 713,
+        "title": "恋爱随意链接",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/8274f1107032a6fe0843dc9cf875d887d6ad0f03.jpg",
+        "progress": "",
+        "latestEpisode": "全17话"
+      },
+      {
+        "seasonId": 1672,
+        "mediaId": 1672,
+        "title": "龙与虎",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/144910805f172d16c5f544f43939a05d8ca20576.jpg",
+        "progress": "",
+        "latestEpisode": "全26话"
+      },
+      {
+        "seasonId": 34407,
+        "mediaId": 28229876,
+        "title": "在魔王城说晚安",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/43cebed282c8af72960ece8a35826467c2501d77.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 5788,
+        "mediaId": 5788,
+        "title": "小魔女学园 TV版",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/1aa1cee348544dbd677e05cbeaa85c52c11e1a06.jpg",
+        "progress": "",
+        "latestEpisode": "全25话"
+      },
+      {
+        "seasonId": 38627,
+        "mediaId": 28234316,
+        "title": "夏目友人帐 唤石者与怪异的访客",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/6cf43708b779cde84ad285ff4e3a080de98df0af.png",
+        "progress": "",
+        "latestEpisode": "全1话"
+      },
+      {
+        "seasonId": 22088,
+        "mediaId": 23432,
+        "title": "灵笼 第一季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/cfab7e0fbdb4786ff4e885d050b7cf37f8829486.png",
+        "progress": "",
+        "latestEpisode": "全16话"
+      },
+      {
+        "seasonId": 2747,
+        "mediaId": 2747,
+        "title": "终物语",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/9ba055dbffa735c6f466215cd73384afca56d186.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 6419,
+        "mediaId": 28230229,
+        "title": "食戟之灵 餐之皿",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/ba2d5db28415558a577f71b4f845fcea45ea1bac.jpg",
+        "progress": "",
+        "latestEpisode": "全24话"
+      },
+      {
+        "seasonId": 26769,
+        "mediaId": 21988886,
+        "title": "文豪野犬 第三季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/956d61c245c5ac99ac8063f92402ce9c89243475.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 34430,
+        "mediaId": 28229899,
+        "title": "咒术回战",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/91e9534cc55aa1a6dc959e7d6d33bde970208232.png",
+        "progress": "",
+        "latestEpisode": "全24话"
+      },
+      {
+        "seasonId": 36210,
+        "mediaId": 28231852,
+        "title": "约定的梦幻岛 第二季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/4e259309f0746011c54d5882e3ab8aabdee3d2ad.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 36166,
+        "mediaId": 28231808,
+        "title": "五等分的新娘∬",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/2a0dc651a4ffca1cfe915dbc7eb2c8c65256813d.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 36429,
+        "mediaId": 28232073,
+        "title": "Re：从零开始的异世界生活 第二季 后半",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/4f3edbede7fc0bdb52842075cf8faaa1c5953eaa.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 36191,
+        "mediaId": 28231833,
+        "title": "好比是最终迷宫前的少年到新手村生活一般的故事",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/86b7857fe724f62e8000c5759b6561cfeb9a2ee7.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 3766,
+        "mediaId": 3766,
+        "title": "今天开始做魔王 第三季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/1f5c6ee93a3fe3a9acffab7b923f48a9ae7c51b8.jpg",
+        "progress": "",
+        "latestEpisode": "全39话"
+      },
+      {
+        "seasonId": 27395,
+        "mediaId": 28220475,
+        "title": "冰海战记",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/c30401817895e67399094b4e669785a104270cdf.jpg",
+        "progress": "",
+        "latestEpisode": "全24话"
+      },
+      {
+        "seasonId": 33046,
+        "mediaId": 28228434,
+        "title": "水果篮子 第二季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/240846e734ce79b6f8d4a4b4a11798e409ec9564.jpg",
+        "progress": "",
+        "latestEpisode": "全25话"
+      },
+      {
+        "seasonId": 38130,
+        "mediaId": 28233811,
+        "title": "阿衰 四川话版",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/6db253985ec842db4a710aefa38546468515f8a4.jpg",
+        "progress": "",
+        "latestEpisode": "全34话"
+      },
+      {
+        "seasonId": 36174,
+        "mediaId": 28231816,
+        "title": "工作细胞 第二季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/cece1d7eaabd0fac10480efec3d879c542247734.png",
+        "progress": "",
+        "latestEpisode": "全8话"
+      },
+      {
+        "seasonId": 38035,
+        "mediaId": 28233715,
+        "title": "岸边露伴 一动也不动",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/9b89d0fa9c44fdc791407847d3556f4cb8f157e4.png",
+        "progress": "",
+        "latestEpisode": "全4话"
+      },
+      {
+        "seasonId": 5987,
+        "mediaId": 28230162,
+        "title": "不正经的魔术讲师与禁忌教典",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/63292e22da25c09619f09a47d4a7efd514b936d8.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 33962,
+        "mediaId": 28229401,
+        "title": "阿衰 第三季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/d34c15b1af88c2ce0c1e66e25fffb5645ffdeb9e.jpg",
+        "progress": "",
+        "latestEpisode": "全34话"
+      },
+      {
+        "seasonId": 6435,
+        "mediaId": 6435,
+        "title": "Code:Realize ～创世的姬君～",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/1cd822b620ec5b82f6336a3cca9b4b90696403ca.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 34062,
+        "mediaId": 28229502,
+        "title": "汉化日记 第二季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/9c8a87bdc83d0db7909300099b911beff5e1e543.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 26196,
+        "mediaId": 4313822,
+        "title": "我家大师兄是个反派",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/80b37298d6aa9c5d687c0446b5f63f6407a3ee2a.jpg",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 34412,
+        "mediaId": 28229881,
+        "title": "魔女之旅",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/09533e0b510630235326a818adabb6c64c1abce2.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 34415,
+        "mediaId": 28229884,
+        "title": "请问您今天要来点兔子吗？BLOOM",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/45812fddaeb60e33cfd327280661e02238697aaa.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 34715,
+        "mediaId": 28230234,
+        "title": "One Room 第三季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/2f5f1903ca9e30cb85efd51d341c29f11ea207b3.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 34405,
+        "mediaId": 28229874,
+        "title": "约战狂三外传",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/faf7334f2e62698f852db315e10dcacfe80748f3.jpg",
+        "progress": "",
+        "latestEpisode": "全2话"
+      },
+      {
+        "seasonId": 34004,
+        "mediaId": 28229443,
+        "title": "鬼灭之刃 中配版",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/962b27ff452b5daf98038a10a6dad3c134916e7d.png",
+        "progress": "",
+        "latestEpisode": "全26话"
+      },
+      {
+        "seasonId": 34401,
+        "mediaId": 28229869,
+        "title": "在地下城寻求邂逅是否搞错了什么 第三季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/bf8b064feb1384d3ff4436030d7bb270a19c62af.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 3365,
+        "mediaId": 3365,
+        "title": "境界的彼方",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/92824bc6a8c7aabbf494c0b276d4aa7b70842976.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 35182,
+        "mediaId": 28230704,
+        "title": "Love Live! 学园偶像 电影",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/acef270ac7ef40df3c6970d40904e4a7fc8123a3.png",
+        "progress": "",
+        "latestEpisode": "全1话"
+      },
+      {
+        "seasonId": 919,
+        "mediaId": 919,
+        "title": "架向星空之桥",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/a462dba300b93eba189dc9d1f4a98c77db0e5e01.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 444,
+        "mediaId": 444,
+        "title": "魔王勇者",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/6920b7c4a888154c47b1d8c9b40a4c3524be2007.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 25739,
+        "mediaId": 139252,
+        "title": "关于我转生变成史莱姆这档事",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/a4c0e0ccc44fe3949a734f546cf5bb07da925bad.png",
+        "progress": "",
+        "latestEpisode": "全28话"
+      },
+      {
+        "seasonId": 5053,
+        "mediaId": 5053,
+        "title": "Ange Vierge",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/b4b5e51b8bed79edcedb5a3a598164dee6a8495c.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 33802,
+        "mediaId": 28229233,
+        "title": "Re：从零开始的异世界生活 第二季 前半",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/f2425cbdb07cc93bd0d3ba1c0099bfe78f5dc58a.png",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 33712,
+        "mediaId": 28229141,
+        "title": "大王不高兴 第二季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/80150e4f0bd11d3427a47d48d579707a3f1f1ef2.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 29325,
+        "mediaId": 28224095,
+        "title": "某科学的超电磁炮T",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/85c6e348a00a54d0b86d538efb186e006a027e21.png",
+        "progress": "",
+        "latestEpisode": "全25话"
+      },
+      {
+        "seasonId": 32998,
+        "mediaId": 28228386,
+        "title": "我的青春恋爱物语果然有问题。完",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/82d628408f5472f1440982e880b0b4f0146862ad.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 32781,
+        "mediaId": 28228119,
+        "title": "刀剑神域 爱丽丝篇 异界战争 -终章-",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/54d9ca94ca84225934e0108417c2a1cc16be38fb.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 33688,
+        "mediaId": 28229117,
+        "title": "女武神的餐桌 第二季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/05257c5235d8d39385c73c8e2644c44d955a7587.jpg",
+        "progress": "",
+        "latestEpisode": "全8话"
+      },
+      {
+        "seasonId": 29109,
+        "mediaId": 28223859,
+        "title": "22/7",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/ddea3bbc9913be96245709aca36e8bdf19285b26.png",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 3553,
+        "mediaId": 3553,
+        "title": "幻想嘉年华 Special Season",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/f2a495150e957064cf38621172757d04163ea57a.jpg",
+        "progress": "",
+        "latestEpisode": "全1话"
+      },
+      {
+        "seasonId": 33060,
+        "mediaId": 28228448,
+        "title": "高达创形者 再起 第二季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/db5ae2366a11ec7b6bff351c1748acadabc0ddd4.png",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 3786,
+        "mediaId": 3786,
+        "title": "绝园的暴风雨",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/eec6dc6e75d9a9c0bd89931db172b020c75834df.jpg",
+        "progress": "",
+        "latestEpisode": "全24话"
+      },
+      {
+        "seasonId": 26794,
+        "mediaId": 22503880,
+        "title": "贤者之孙",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/d1f2baf4ea8217dd89d1aa3e45a75301b345b306.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 32963,
+        "mediaId": 28228339,
+        "title": "公主连结Re:Dive",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/d8a6884c2f839a5ffe5a0637608eec7910763411.png",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 32956,
+        "mediaId": 28228332,
+        "title": "格莱普尼尔",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/f1140e330bc5993aafcea1087c542a640e4ba459.png",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 32982,
+        "mediaId": 28228367,
+        "title": "辉夜大小姐想让我告白？～天才们的恋爱头脑战～",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/83ad052250e9a803e4ebaa47bef971cb079e0543.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 32974,
+        "mediaId": 28228355,
+        "title": "神之塔",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/b7ce6fd3aacb2edd1bd75e368e8838c2d768dab8.png",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 29339,
+        "mediaId": 28224117,
+        "title": "星掠者",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/23523b8986885db62bcc7874e294aa7b5fb767f2.png",
+        "progress": "",
+        "latestEpisode": "全24话"
+      },
+      {
+        "seasonId": 33050,
+        "mediaId": 28228438,
+        "title": "爱书的下克上：为了成为图书管理员不择手段！ 第二季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/3e5ee79e40f5514f9aeeca9751ebaadfd376b15d.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 4340,
+        "mediaId": 4340,
+        "title": "中二病也要谈恋爱！",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/9b2fadeebea37c5da20ec9215fc4056caee69584.jpg",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 31151,
+        "mediaId": 28226009,
+        "title": "Re：从零开始的异世界生活 冰结之绊",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/05859fac3ad9be31373e2d2b548a2f14fd472de2.png",
+        "progress": "",
+        "latestEpisode": "全1话"
+      },
+      {
+        "seasonId": 1555,
+        "mediaId": 1555,
+        "title": "终结的炽天使",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/1540c4050bd0f9ba48f59d9c1056acf1d6e26492.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 1172,
+        "mediaId": 28220978,
+        "title": "轻音少女 第一季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/8aa0bfce050c72c6626b63d3093a88527c251026.jpg",
+        "progress": "",
+        "latestEpisode": "全14话"
+      },
+      {
+        "seasonId": 5800,
+        "mediaId": 5800,
+        "title": "小林家的龙女仆",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/c72a95c3cae82f58f8fa25facd40960aa2003d26.png",
+        "progress": "",
+        "latestEpisode": "全14话"
+      },
+      {
+        "seasonId": 29590,
+        "mediaId": 28224394,
+        "title": "Re：从零开始的异世界生活 新编集版",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/3c125e1aad08643e3eff2fb7d45e740c1a052725.png",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 27999,
+        "mediaId": 28221395,
+        "title": "在地下城寻求邂逅是否搞错了什么 第二季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/cbda2ba01bdc1e99db1f732dd3d2b963789039dc.png",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 29366,
+        "mediaId": 28224145,
+        "title": "虚构推理",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/0310ac2b537fb8aed2eccd95a2762cf48bab0904.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 29076,
+        "mediaId": 28223817,
+        "title": "魔法纪录 魔法少女小圆外传",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/3ca057b46ee8d536e6d86895e976c883223c33d0.png",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 26194,
+        "mediaId": 4313802,
+        "title": "仙王的日常生活",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/54bb0aa41490093244c33422883729dc36efe146.jpg",
+        "progress": "",
+        "latestEpisode": "全15话"
+      },
+      {
+        "seasonId": 29342,
+        "mediaId": 28224120,
+        "title": "地缚少年花子君",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/0318e1b5349c7c3714846723f6b64a50dc0b49ac.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 29358,
+        "mediaId": 28224137,
+        "title": "因为太怕痛就全点防御力了",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/8021d3f6b0df6dbba6d32f76eb9cfe2531e166c4.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 1539,
+        "mediaId": 1539,
+        "title": "我的青春恋爱物语果然有问题。",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/8d1200b8c8b795dd3a7baae33afcec42fbd1947c.png",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 1540,
+        "mediaId": 1540,
+        "title": "我的青春恋爱物语果然有问题。续",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/8844c9bea1c5ff2371b47181785084c9650a1402.png",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 29310,
+        "mediaId": 28224080,
+        "title": "异度侵入 ID:INVADED",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/9bf9e66968f85b33ec3769a16c86b36dc984abbc.png",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 26208,
+        "mediaId": 4314342,
+        "title": "大王不高兴",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/3f8da538f4e550041672eae176647a645beb5537.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 28546,
+        "mediaId": 28222624,
+        "title": "爱书的下克上：为了成为图书管理员不择手段！",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/cdb0d208529f11602070069c372fa073eb4e4286.png",
+        "progress": "",
+        "latestEpisode": "全15话"
+      },
+      {
+        "seasonId": 800,
+        "mediaId": 800,
+        "title": "圣斗士星矢 THE LOST CANVAS 冥王神话",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/55d1b9b8a095e0855dd161ac6dfa9bf155657ae6.jpg",
+        "progress": "",
+        "latestEpisode": "全26话"
+      },
+      {
+        "seasonId": 856,
+        "mediaId": 856,
+        "title": "GOSICK",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/0099eed28f8389f979dc6c66a49a0d83c7e76e42.jpg",
+        "progress": "",
+        "latestEpisode": "全24话"
+      },
+      {
+        "seasonId": 1530,
+        "mediaId": 1530,
+        "title": "关于完全听不懂老公在说什么的事 第一季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/f4535567ee32b0e96bd912e775bb5f98658694c9.jpg",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 815,
+        "mediaId": 815,
+        "title": "圣诞之吻SS",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/0cf19817077713b638513b1636e4d86989bff9c7.jpg",
+        "progress": "",
+        "latestEpisode": "全26话"
+      },
+      {
+        "seasonId": 2667,
+        "mediaId": 2667,
+        "title": "我女友与青梅竹马的惨烈修罗场",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/654466a6f0cf9aa9b73b800da152a460bfabbb89.jpg",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 3398,
+        "mediaId": 3398,
+        "title": "冰菓",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/f623059d4e370a5b09a7c27b5a035895b40d18f8.png",
+        "progress": "",
+        "latestEpisode": "全23话"
+      },
+      {
+        "seasonId": 281,
+        "mediaId": 281,
+        "title": "甘城光辉游乐园",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/d15c7b1a5b6e90abeea78844ff97f9443fc2588c.png",
+        "progress": "",
+        "latestEpisode": "全14话"
+      },
+      {
+        "seasonId": 6427,
+        "mediaId": 6427,
+        "title": "Just Because!",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/6194f3436d4447a0d6aef90c87013db8daf57605.jpg",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 26303,
+        "mediaId": 4316462,
+        "title": "不吉波普不笑",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/bd27b817e42ad39739251bb7347c3868af10b626.png",
+        "progress": "",
+        "latestEpisode": "全18话"
+      },
+      {
+        "seasonId": 26283,
+        "mediaId": 4316382,
+        "title": "五等分的新娘",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/6fbd8eba88bbe5ea90b760771e5fca61117c00e9.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 28011,
+        "mediaId": 28221410,
+        "title": "COP CRAFT",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/fb27390d4f300e0b7afea4ec20e4d5c664863e66.png",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 28004,
+        "mediaId": 28221401,
+        "title": "重来吧，魔王大人！",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/6dc385fee54865a0bd673ecfbb711997fffffd6c.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 964,
+        "mediaId": 964,
+        "title": "魔法禁书目录 第二季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/fd9befa36466ffd6d6580a8a904f212c73af932a.jpg",
+        "progress": "",
+        "latestEpisode": "全24话"
+      },
+      {
+        "seasonId": 26767,
+        "mediaId": 21986963,
+        "title": "我们无法一起学习",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/7625ac0a9409923bd3b285a978aeba04db4fd406.png",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 24581,
+        "mediaId": 102312,
+        "title": "碧蓝之海",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/7c9002f893f1a9debde1c38b860d64ef31c20d03.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 2932,
+        "mediaId": 2932,
+        "title": "打工吧！魔王大人",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/15992a6e1d737ae0319ab3788f598c223501d043.jpg",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 3481,
+        "mediaId": 3481,
+        "title": "我的朋友很少 OAD",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/bc121314c70ac4291eb2e593354676a3d1c5630e.jpg",
+        "progress": "",
+        "latestEpisode": "全1话"
+      },
+      {
+        "seasonId": 5856,
+        "mediaId": 5856,
+        "title": "银之守墓人",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/465effa90d0dc3d916fe9d51a73ec066c831bce9.jpg",
+        "progress": "",
+        "latestEpisode": "全23话"
+      },
+      {
+        "seasonId": 29110,
+        "mediaId": 28223860,
+        "title": "理科生坠入情网，故尝试证明。",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/977d915210fda50930ca824bd0711a11dda945ab.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 25469,
+        "mediaId": 129152,
+        "title": "如果历史是一群喵 1-3季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/e6cf75db82e292f7b5ca29c96767464c686dc94d.jpg",
+        "progress": "",
+        "latestEpisode": "全38话"
+      },
+      {
+        "seasonId": 686,
+        "mediaId": 686,
+        "title": "加速世界",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/1ec94c38346b1d36475e2f34e5fe17a0e12ce912.jpg",
+        "progress": "",
+        "latestEpisode": "全24话"
+      },
+      {
+        "seasonId": 26875,
+        "mediaId": 24097891,
+        "title": "CAROLE & TUESDAY",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/b7de3941ff421c3942e8b73649318773e029a5d6.png",
+        "progress": "",
+        "latestEpisode": "全25话"
+      },
+      {
+        "seasonId": 31150,
+        "mediaId": 28226008,
+        "title": "Re：从零开始的异世界生活 Memory Snow(雪之回忆)",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/137c9c239aed5d7666f35ab1d28528547d05544f.png",
+        "progress": "",
+        "latestEpisode": "全1话"
+      },
+      {
+        "seasonId": 29052,
+        "mediaId": 28223748,
+        "title": "齐木楠雄的灾难 始动篇",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/ba59822eded39b5254fb01448a7f1502101d5624.png",
+        "progress": "",
+        "latestEpisode": "全6话"
+      },
+      {
+        "seasonId": 28615,
+        "mediaId": 28222723,
+        "title": "刀剑神域 爱丽丝篇 异界战争",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/327056a886f2c7cba6175a80eed2f78098cec5b1.png",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 28625,
+        "mediaId": 28222736,
+        "title": "这个勇者明明超强却过分慎重",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/0ede47280762947ab83ce1a8269ce05f2b0a87e6.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 28543,
+        "mediaId": 28222619,
+        "title": "刺客守则",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/63f236818c51f8f52dcf1b14c1892ed68affc4f3.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 28593,
+        "mediaId": 28222691,
+        "title": "高达创形者 再起",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/e30e5cb03d9fcf772fcf5a686590b33fb8cea4a2.png",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 28544,
+        "mediaId": 28222622,
+        "title": "我，不是说了能力要平均值么！",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/9a3ce7ccfb2f20bf1cee49c5859add6f41bdec4c.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 30288,
+        "mediaId": 28225115,
+        "title": "请问您今天要来点兔子吗？？～Sing for You～",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/348d999193f1a537061fad7aa0cbee3e7bb4cc3b.jpg",
+        "progress": "",
+        "latestEpisode": "全1话"
+      },
+      {
+        "seasonId": 28634,
+        "mediaId": 28222745,
+        "title": "超人高中生们即便在异世界也能从容生存！",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/537ae7517d8b798e689792fbc2b0f5dfb47f084d.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 4213,
+        "mediaId": 28223483,
+        "title": "JOJO的奇妙冒险 星尘远征军 埃及篇",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/f6709b76e88f50aa132d1e09e2d8de9663a09b3e.png",
+        "progress": "",
+        "latestEpisode": "全24话"
+      },
+      {
+        "seasonId": 4185,
+        "mediaId": 28223481,
+        "title": "JOJO的奇妙冒险 星尘远征军",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/47c0108259355d6d2c517ed97f6b90fb777f844f.png",
+        "progress": "",
+        "latestEpisode": "全24话"
+      },
+      {
+        "seasonId": 4334,
+        "mediaId": 28223479,
+        "title": "JOJO的奇妙冒险",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/9d8d2922b08f3d08d018e6e59e49607cf16d39e6.png",
+        "progress": "",
+        "latestEpisode": "全26话"
+      },
+      {
+        "seasonId": 2743,
+        "mediaId": 2743,
+        "title": "落第骑士英雄谭",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/22a01c03926869ab31e7b158ffe15e783930da71.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 3463,
+        "mediaId": 3463,
+        "title": "百武装战记",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/296a1d5fd863c94c4a0b7d8e60afd7a1cab19ff7.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 26765,
+        "mediaId": 21971025,
+        "title": "ULTRAMAN 机动奥特曼",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/86dd95a3aa0ab78e1b7ccc2934e1dd3a6c30fcbe.png",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 23859,
+        "mediaId": 78572,
+        "title": "多田君不恋爱",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/493877cdb06040c52886d6ebef19ac94dcde96b6.jpg",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 28965,
+        "mediaId": 28223480,
+        "title": "青春猪头少年不会梦到怀梦美少女",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/cfafce51c36912bbe0b25993c7fd9489456c7120.png",
+        "progress": "",
+        "latestEpisode": "全1话"
+      },
+      {
+        "seasonId": 27995,
+        "mediaId": 28221390,
+        "title": "平凡职业造就世界最强",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/ce55ba2772db23fcf816ac7f82afc2f6eb2c26c9.png",
+        "progress": "",
+        "latestEpisode": "全14话"
+      },
+      {
+        "seasonId": 25681,
+        "mediaId": 135652,
+        "title": "JOJO的奇妙冒险 黄金之风",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/f34ff3975c39913af936c133ae60a5891babba08.png",
+        "progress": "",
+        "latestEpisode": "全39话"
+      },
+      {
+        "seasonId": 1857,
+        "mediaId": 1857,
+        "title": "鸦KARAS",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/f7567337537c0e2a6882ebeb46756b7b4e8106c2.jpg",
+        "progress": "",
+        "latestEpisode": "全6话"
+      },
+      {
+        "seasonId": 26228,
+        "mediaId": 4314622,
+        "title": "汉化日记",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/2aec3712f01aeadaa45bc4796f3145eda3cf3bf5.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 26363,
+        "mediaId": 5912238,
+        "title": "君主·埃尔梅罗二世事件簿 魔眼收集列车 Grace note",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/1a017ba38809a4939bae1ef65cd2815832fc3a80.jpg",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 26801,
+        "mediaId": 22718131,
+        "title": "鬼灭之刃",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/4179b4398bad6f92e876e352cae21be7b8ceb8bf.png",
+        "progress": "",
+        "latestEpisode": "全26话"
+      },
+      {
+        "seasonId": 28610,
+        "mediaId": 28222715,
+        "title": "路人超能100 第一次灵能咨询所员工旅游～舒缓心灵的疗愈之旅~（OVA2）",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/1271324d51634b68980704731987724a1afc60aa.jpg",
+        "progress": "",
+        "latestEpisode": "全1话"
+      },
+      {
+        "seasonId": 28006,
+        "mediaId": 28221403,
+        "title": "擅长捉弄的高木同学 第二季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/4c7324327dd9ae035007c3e9bc40cd2ce08635b1.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 27796,
+        "mediaId": 28220992,
+        "title": "阿衰",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/8d1afb44a4bb4552cfb77af7147b9fc1a6c39f8a.jpg",
+        "progress": "",
+        "latestEpisode": "全34话"
+      },
+      {
+        "seasonId": 28016,
+        "mediaId": 28221415,
+        "title": "女高中生的虚度日常",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/4bcc16c200fc2fb67372d65bfdd8960f99874edc.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 28013,
+        "mediaId": 28221412,
+        "title": "流汗吧！健身少女",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/9eb430664aeee7d91a55ee5aa9c9de35c594658b.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 27063,
+        "mediaId": 28220105,
+        "title": "魔法少女小圆 剧场版 [新篇] 叛逆的物语",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/cac23c77d69673e8ea86570d4f618a31e14cfe5b.png",
+        "progress": "",
+        "latestEpisode": "全1话"
+      },
+      {
+        "seasonId": 4317,
+        "mediaId": 28220104,
+        "title": "魔法少女小圆 剧场版 [后篇] 永远的物语",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/f08563c79e63e329869aed6bf4743df5d4a63bd4.jpg",
+        "progress": "",
+        "latestEpisode": "全1话"
+      },
+      {
+        "seasonId": 4316,
+        "mediaId": 28220103,
+        "title": "魔法少女小圆 剧场版 [前篇] 起始的物语",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/1447de69cc6c425683217ca3805a6e0c72104f35.jpg",
+        "progress": "",
+        "latestEpisode": "全1话"
+      },
+      {
+        "seasonId": 27991,
+        "mediaId": 28221384,
+        "title": "女武神的餐桌",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/f0ca3a855d90b27e7cdb5e5becb3f919edf87d65.jpg",
+        "progress": "",
+        "latestEpisode": "全10话"
+      },
+      {
+        "seasonId": 6012,
+        "mediaId": 6012,
+        "title": "快把我哥带走",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/ce51a0827eebf15e577c2c1dae9cba2073b45754.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 297,
+        "mediaId": 297,
+        "title": "银仙",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/39bfc409fe95db6812624f378194612de89c143d.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 930,
+        "mediaId": 930,
+        "title": "+TIC模型姐妹",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/bdebe95b9bdfa837b682048556ad50477fcaf6e5.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 4367,
+        "mediaId": 4367,
+        "title": "魔法战争",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/af885752ec7a6b818fec752d100e3d9c9fcc2b49.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 5069,
+        "mediaId": 5069,
+        "title": "齐木楠雄的灾难",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/7449bdd3c8067fec587a0cf2a8f7f1f5275b757f.jpg",
+        "progress": "",
+        "latestEpisode": "全24话"
+      },
+      {
+        "seasonId": 4239,
+        "mediaId": 27127860,
+        "title": "刀剑神域 Extra Edition",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/f7350f6b21c8192cda53dcd582f8394905a4f0d6.jpg",
+        "progress": "",
+        "latestEpisode": "全1话"
+      },
+      {
+        "seasonId": 4498,
+        "mediaId": 57752,
+        "title": "妖精的尾巴 剧场版 凤凰巫女",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/6546704531d69d8d2127cdba6269e088b8c16ea5.jpg",
+        "progress": "",
+        "latestEpisode": "全1话"
+      },
+      {
+        "seasonId": 687,
+        "mediaId": 687,
+        "title": "樱花庄的宠物女孩",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/7bf8baf33c1ecd4a7fea91e81d0143aabe1e1b7c.jpg",
+        "progress": "",
+        "latestEpisode": "全24话"
+      },
+      {
+        "seasonId": 26291,
+        "mediaId": 4316442,
+        "title": "天使降临到我身边",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/e1015a803ad97406f9eddfbc6ad608cc965f8b05.png",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 26281,
+        "mediaId": 5267750,
+        "title": "约定的梦幻岛",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/65f89e0a0d050ff987159829fcf565faae199d08.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 6463,
+        "mediaId": 6463,
+        "title": "少女终末旅行",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/1431ca5bb2f7143062e3df8f21b8448cf8cccc13.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 5989,
+        "mediaId": 5989,
+        "title": "月色真美",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/5ce66f68d54052e3a305524b9b06a76977e974fc.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 173,
+        "mediaId": 173,
+        "title": "一周的朋友。",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/d30e6af3ce38f09dedb56a6e3235bcd780ca8c2c.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 26274,
+        "mediaId": 5267730,
+        "title": "辉夜大小姐想让我告白～天才们的恋爱头脑战～",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/451037aabcdce0379752e087720673609894161a.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 439,
+        "mediaId": 439,
+        "title": "问题儿童都来自异世界？",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/96704d5ef94722dca15f7fe07d8c004a0c770e25.jpg",
+        "progress": "",
+        "latestEpisode": "全10话"
+      },
+      {
+        "seasonId": 6339,
+        "mediaId": 6339,
+        "title": "欢迎来到实力至上主义的教室",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/a79e331b7443ed5df5a2acd345dc41d598d46ff9.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 5998,
+        "mediaId": 5998,
+        "title": "Re：创造主",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/3944fe0b84a5763cde6b0573773b89ba86b4321d.jpg",
+        "progress": "",
+        "latestEpisode": "全22话"
+      },
+      {
+        "seasonId": 6330,
+        "mediaId": 6330,
+        "title": "NEW GAME!!",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/5190b555298eb99c7d7f62eb2ca3891389bd00f8.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 6312,
+        "mediaId": 6312,
+        "title": "徒然喜欢你",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/cb4dde6d68cf3a826538d84925e123a1148b779d.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 6301,
+        "mediaId": 6301,
+        "title": "Fate/Apocrypha",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/1804e361cc9fefad1fd8be8245f3b35ff685ae1a.jpg",
+        "progress": "",
+        "latestEpisode": "全25话"
+      },
+      {
+        "seasonId": 5786,
+        "mediaId": 5786,
+        "title": "猫咪日常",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/94b8e40429614d34374da619f0fc433e7c91a278.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 5747,
+        "mediaId": 5747,
+        "title": "Fate/Grand Order ‐First Order‐",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/b75c55d209d156c8631f5ceb21e5c52c834dbb60.jpg",
+        "progress": "",
+        "latestEpisode": "全1话"
+      },
+      {
+        "seasonId": 1293,
+        "mediaId": 1293,
+        "title": "幸运星",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/70f18db49c45e7d338f95602f4c12d97e26479f9.png",
+        "progress": "",
+        "latestEpisode": "全25话"
+      },
+      {
+        "seasonId": 26284,
+        "mediaId": 4316482,
+        "title": "盾之勇者成名录",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/de944b7c9306932d8dd3dcaeaf2eeec8670deec5.png",
+        "progress": "",
+        "latestEpisode": "全25话"
+      },
+      {
+        "seasonId": 26146,
+        "mediaId": 4312482,
+        "title": "多罗罗",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/3fc16a667502cbff226e585eb660a96a20c7458c.png",
+        "progress": "",
+        "latestEpisode": "全24话"
+      },
+      {
+        "seasonId": 5058,
+        "mediaId": 5058,
+        "title": "路人超能100(灵能百分百)",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/e2b46584e29f2349748b48c5fb26ce02fcbca4e8.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 25617,
+        "mediaId": 134912,
+        "title": "魔法禁书目录 第三季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/a92892921f3209f7784a954c37467c9869a1d4c1.png",
+        "progress": "",
+        "latestEpisode": "全26话"
+      },
+      {
+        "seasonId": 25510,
+        "mediaId": 130412,
+        "title": "刀剑神域 Alicization",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/473b8f1c7e23c79b868ef46df3f3cff67362f285.jpg",
+        "progress": "",
+        "latestEpisode": "全25话"
+      },
+      {
+        "seasonId": 23837,
+        "mediaId": 78052,
+        "title": "斩兽之刃",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/7751442848f88978538c301a1930bdedf6bc0ea6.png",
+        "progress": "",
+        "latestEpisode": "全18话"
+      },
+      {
+        "seasonId": 26308,
+        "mediaId": 4762754,
+        "title": "约会大作战 第三季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/fd61c0a8680678960446a849f2079e0de09d4290.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 3495,
+        "mediaId": 3495,
+        "title": "线上游戏的队友不可能是女生？",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/fcc9bf486424577d517b29624562f71cb1a4ac01.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 3292,
+        "mediaId": 3292,
+        "title": "快要坏掉的八音盒",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/c22e59c082dae3ff578f573fcf74686a5eee111d.png",
+        "progress": "",
+        "latestEpisode": "全3话"
+      },
+      {
+        "seasonId": 818,
+        "mediaId": 818,
+        "title": "零之使魔",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/7fe6ad684ad228b7d9d643160b40fae4b9694c72.jpg",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 22504,
+        "mediaId": 33512,
+        "title": "卫宫家今天的饭",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/f24f032372642f35257f66478ccfa51800b504a8.jpg",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 25622,
+        "mediaId": 138832,
+        "title": "终将成为你",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/9254b0bafd699c1a778c42658497948ba3038a77.png",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 25720,
+        "mediaId": 139412,
+        "title": "叛逆性百万亚瑟王",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/ac72dc1c91cec71ce1633083435320173e2d8c68.jpg",
+        "progress": "",
+        "latestEpisode": "全10话"
+      },
+      {
+        "seasonId": 25697,
+        "mediaId": 139272,
+        "title": "只要贝尔哲布布大小姐喜欢就好",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/468ebdb93491b6fa263cf5eb829a0ec65ed266ab.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 25733,
+        "mediaId": 134932,
+        "title": "青春猪头少年不会梦到兔女郎学姐",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/1cc333ff578e5ea9fded7e454953a4e2291440c2.png",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 24588,
+        "mediaId": 102392,
+        "title": "工作细胞",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/f5d5f51b941c01f8b90b361b412dc75ecc2608d3.png",
+        "progress": "",
+        "latestEpisode": "全14话"
+      },
+      {
+        "seasonId": 25588,
+        "mediaId": 140132,
+        "title": "战斗吧歌姬！ 第一季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/04016c181e9cc1a6be8c939fac3553627a0880ce.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 24611,
+        "mediaId": 102632,
+        "title": "中间管理录利根川",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/781d16fc2aef145b5386ff2b088fdd3dbb6b32df.jpg",
+        "progress": "",
+        "latestEpisode": "全24话"
+      },
+      {
+        "seasonId": 25619,
+        "mediaId": 139632,
+        "title": "邻家索菲",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/a8952774284afd111f12dee6fb78fdfdb5c47b90.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 25717,
+        "mediaId": 139612,
+        "title": "我喜欢的是小说里的你",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/93800a3560fa26f3f63ea8ac0cd5c4bfa9e3d4ea.png",
+        "progress": "",
+        "latestEpisode": "全10话"
+      },
+      {
+        "seasonId": 24625,
+        "mediaId": 102792,
+        "title": "Angels of Death",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/0f11dfac18d744518669b2d211263f03d41d619c.png",
+        "progress": "",
+        "latestEpisode": "全16话"
+      },
+      {
+        "seasonId": 6491,
+        "mediaId": 7132,
+        "title": "幻界王",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/6ac89e4c8cdc09c0a3f04835f92f0ad5c310e60d.jpg",
+        "progress": "",
+        "latestEpisode": "全20话"
+      },
+      {
+        "seasonId": 21542,
+        "mediaId": 8892,
+        "title": "紫罗兰永恒花园",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/6565f297b31fb4a4a0337557033426930c3b88c0.png",
+        "progress": "",
+        "latestEpisode": "全14话"
+      },
+      {
+        "seasonId": 23595,
+        "mediaId": 78132,
+        "title": "高达创形者",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/dc17f4a6a4859e0ca7372b41fefdc4326fc29c9f.png",
+        "progress": "",
+        "latestEpisode": "全25话"
+      },
+      {
+        "seasonId": 24628,
+        "mediaId": 102772,
+        "title": "百炼霸王与圣约女武神",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/a36c510217610bf3e8486b3b02c7d3db1a6b288c.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 24571,
+        "mediaId": 102292,
+        "title": "ISLAND",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/db6e926d8860a995905845a8f592669840942344.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 1376,
+        "mediaId": 1376,
+        "title": "家庭教师HITMAN REBORN!",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/e46cc26d95a6b09541a8bda484f041eebb474c1a.png",
+        "progress": "",
+        "latestEpisode": "全203话"
+      },
+      {
+        "seasonId": 184,
+        "mediaId": 184,
+        "title": "NO GAME NO LIFE 游戏人生",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/f7175cd20de509e2bfd43255c28cf4e24841480d.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 1635,
+        "mediaId": 1635,
+        "title": "EVA 新世纪福音战士",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/03cd3e02df47b9200cf566c1d4048baf26f504c8.jpg",
+        "progress": "",
+        "latestEpisode": "全26话"
+      },
+      {
+        "seasonId": 23836,
+        "mediaId": 78032,
+        "title": "我的逆天神器",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/99983613c1660b942d68892049d6de10120b2f72.jpg",
+        "progress": "",
+        "latestEpisode": "全16话"
+      },
+      {
+        "seasonId": 1523,
+        "mediaId": 1523,
+        "title": "元气少女缘结神◎",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/2b1aa93137e60ffc61d2376b9aba49def796149b.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 1177,
+        "mediaId": 1177,
+        "title": "CLANNAD",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/c2eba075e21ef065706137c68462465622a084c5.png",
+        "progress": "",
+        "latestEpisode": "全23话"
+      },
+      {
+        "seasonId": 25152,
+        "mediaId": 119312,
+        "title": "NEKOPARA EXTRA 小猫篇（猫娘乐园）",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/ed3262e5dddb8747d83632ddec093db1342e5c60.jpg",
+        "progress": "",
+        "latestEpisode": "全1话"
+      },
+      {
+        "seasonId": 21464,
+        "mediaId": 8772,
+        "title": "Fate/EXTRA Last Encore",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/140bacf044bb0c0841bd1f0e4fc682d037f73f88.jpg",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 1843,
+        "mediaId": 1843,
+        "title": "凉风",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/b19ffa15c51921fec26a85f6f51af054caf73fab.jpg",
+        "progress": "",
+        "latestEpisode": "全26话"
+      },
+      {
+        "seasonId": 959,
+        "mediaId": 959,
+        "title": "Angel Beats!",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/803ee7dc0e151ea3f634fe49e73d3b3fb93ca433.jpg",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 1816,
+        "mediaId": 1816,
+        "title": "AIR",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/6ce4e85797b511f9c77734af7360bda53719df7d.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 445,
+        "mediaId": 445,
+        "title": "翠星之加尔刚蒂亚",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/017351e9503e87700250b1274d568e6fd78db82d.jpg",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 6432,
+        "mediaId": 6432,
+        "title": "属性咖啡厅",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/f0043f638a4ce8307e0a299349d6d6beb4e7b97b.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 2539,
+        "mediaId": 2539,
+        "title": "魔法少女小圆",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/7fcaa0e98b561611538ae4deba7949cec4ca39a8.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 6304,
+        "mediaId": 6304,
+        "title": "骑士&魔法",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/0b06b207c8f1dbbccdc475ed387ef8873deb21ac.jpg",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 425,
+        "mediaId": 425,
+        "title": "某科学的超电磁炮",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/aad797f1f0212aba5578a1ed1c992ef1b9ff7c4b.jpg",
+        "progress": "",
+        "latestEpisode": "全24话"
+      },
+      {
+        "seasonId": 6445,
+        "mediaId": 6445,
+        "title": "3月的狮子 第二季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/14cf90e4ea9a05cda2bc3e5ffcb54ab3a839da84.jpg",
+        "progress": "",
+        "latestEpisode": "全22话"
+      },
+      {
+        "seasonId": 5523,
+        "mediaId": 5523,
+        "title": "3月的狮子",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/7bfd5b9a4aabee8df09df12939d2f32c2f41a0d7.jpg",
+        "progress": "",
+        "latestEpisode": "全22话"
+      },
+      {
+        "seasonId": 1699,
+        "mediaId": 1699,
+        "title": "四月是你的谎言",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/ec912249f5bf1fe1521c9a2df5ae655567bd85ef.png",
+        "progress": "",
+        "latestEpisode": "全22话"
+      },
+      {
+        "seasonId": 6440,
+        "mediaId": 6440,
+        "title": "如果能写小说就好了",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/bdcab81683bf4f048de4fa4fe0754c3650e93fea.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 257,
+        "mediaId": 257,
+        "title": "稻荷恋之歌",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/c2476f937bbd11a18a73aca48a2ecebe8db192b3.jpg",
+        "progress": "",
+        "latestEpisode": "全11话"
+      },
+      {
+        "seasonId": 1732,
+        "mediaId": 1732,
+        "title": "幻想嘉年华",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/db9e9aad429724c83b2e3668ea0ba84838b4b77b.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 667,
+        "mediaId": 667,
+        "title": "死灵编码",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/846b627f7e173091ba1310897152aca97f117451.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 1983,
+        "mediaId": 1983,
+        "title": "真月谭月姬",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/1a889029cc4101afba7e3babcf7d950fb881aa45.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 5997,
+        "mediaId": 5997,
+        "title": "埃罗芒阿老师",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/a223b1376633625be1cd214c34d8bf34a1e03770.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 21554,
+        "mediaId": 8932,
+        "title": "龙王的工作！",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/b0207dd5dd7a1ce700b9e8f4dbbcfe03c922be6a.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 21466,
+        "mediaId": 8792,
+        "title": "OVERLORD Ⅱ",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/851f979c8ebcc7583a43abd4b786c4e2e66b746b.jpg",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 21911,
+        "mediaId": 17632,
+        "title": "我家大师兄脑子有坑",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/f4c9fba5f64cca02190d8723c7e99c2f46e6436f.jpg",
+        "progress": "",
+        "latestEpisode": "全26话"
+      },
+      {
+        "seasonId": 21469,
+        "mediaId": 8812,
+        "title": "齐木楠雄的灾难 第二季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/5e32e992cbb666d42b931a1ab8e3752f9d490b93.jpg",
+        "progress": "",
+        "latestEpisode": "全24话"
+      },
+      {
+        "seasonId": 3449,
+        "mediaId": 3449,
+        "title": "命运石之门 境界面上的迷失之链",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/9e3f73d65bfc53750ea1c2f2ee3c314c0cae4f1b.jpg",
+        "progress": "",
+        "latestEpisode": "全1话"
+      },
+      {
+        "seasonId": 2682,
+        "mediaId": 2682,
+        "title": "萝球社！",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/a7e022f902f06cdcc88a66a1848c6be65c2a5a42.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 6434,
+        "mediaId": 6434,
+        "title": "宝石之国",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/146b2d991c87c333553d2b7b6e15f009f9359517.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 21778,
+        "mediaId": 13032,
+        "title": "比宇宙更远的地方",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/c9eca3cbc386c63b27461074b8b218898cb7440e.jpg",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 5776,
+        "mediaId": 5776,
+        "title": "URARA迷路帖",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/055fcccf87dd9b2ff6d86adc43711fce5df78e44.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 3450,
+        "mediaId": 3450,
+        "title": "在下坂本，有何贵干？",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/14ba6643f22405e2777cca992002cc6411601334.jpg",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 620,
+        "mediaId": 620,
+        "title": "南家三姐妹",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/b3e6d6a7248f67d6763c9a3adcd031f90cc1b5fe.jpg",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 6446,
+        "mediaId": 6446,
+        "title": "干物妹！小埋R",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/e4edc4b821e92840453fe6e36ade81d92e85d0bc.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 2762,
+        "mediaId": 2762,
+        "title": "请问您今天要来点兔子吗？？",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/b8cf93d74af443f8dfcd2adc808a1a2545264254.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 6000,
+        "mediaId": 6000,
+        "title": "时钟机关之星",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/9d1657d52788eed1c5fa6a6f0d605226928c1137.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 3375,
+        "mediaId": 3375,
+        "title": "她和她的猫",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/7bbdbb0814042a8046c5c83b3c3c22dd70e83fd6.jpg",
+        "progress": "",
+        "latestEpisode": "全4话"
+      },
+      {
+        "seasonId": 1072,
+        "mediaId": 1072,
+        "title": "狼与香辛料 第二季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/4450901e43abebe134bf5508a7e89d61115fb40e.jpg",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 877,
+        "mediaId": 877,
+        "title": "全职猎人",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/10d63b650e4b033e305f67dac47f3d0df0b94623.jpg",
+        "progress": "",
+        "latestEpisode": "全92话"
+      },
+      {
+        "seasonId": 3421,
+        "mediaId": 3421,
+        "title": "干物妹！小埋 OVA",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/c80bbbb0104e7f60c1df67eebf684917880ab7b2.jpg",
+        "progress": "",
+        "latestEpisode": "全2话"
+      },
+      {
+        "seasonId": 5993,
+        "mediaId": 5993,
+        "title": "雏子的笔记",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/2298bee824a966a44b3dcff6c2f9377aa1d95fa8.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 4341,
+        "mediaId": 4341,
+        "title": "旋风管家 CAN'T TAKE MY EYES OFF YOU",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/f90101c14c757c12e8525b1f813406bed4e66141.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 1665,
+        "mediaId": 1665,
+        "title": "黑岩射手 / BLACK★ROCK SHOOTER",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/4e0fbafad83ee9cbb7ee344c3968d79d44f2b2f1.png",
+        "progress": "",
+        "latestEpisode": "全8话"
+      },
+      {
+        "seasonId": 5793,
+        "mediaId": 5793,
+        "title": "珈百璃的堕落",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/7b9a5a6e6c5ca157a4c18b01093a7bb1701f4606.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 1588,
+        "mediaId": 1588,
+        "title": "罪恶王冠",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/93e0aaf760327bbf074aff33f6ea3adf2c84ab5c.jpg",
+        "progress": "",
+        "latestEpisode": "全22话"
+      },
+      {
+        "seasonId": 1662,
+        "mediaId": 1662,
+        "title": "夏目友人帐 第三季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/88f879ff41c48361f1d2b3caf3c6dc93f0376894.jpg",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 1586,
+        "mediaId": 1586,
+        "title": "Fate/stay night [Unlimited Blade Works] 第一季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/e67e09c9e48a32371a81100e0f65a61b18aabb24.png",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 1080,
+        "mediaId": 1080,
+        "title": "东京地震8.0",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/d01abb00e896df6af294c894cce760fd496a2cae.jpg",
+        "progress": "",
+        "latestEpisode": "全11话"
+      },
+      {
+        "seasonId": 3745,
+        "mediaId": 3745,
+        "title": "初音岛II S.S.",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/bdb3130faf9c4da77ceef5c2a2eb00d2718ec8c8.png",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 5798,
+        "mediaId": 5798,
+        "title": "One Room",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/e29fe9d62d02f153db7237f748c5b296e5da4a71.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 5809,
+        "mediaId": 5809,
+        "title": "黑白来看守所 第二季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/0ab129325044ff4acbf808a3e38b71a1e0ea5b57.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 3462,
+        "mediaId": 3462,
+        "title": "双星之阴阳师",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/4d06e660b8da9cb5335552f4ebde89bbcb2e9d4f.jpg",
+        "progress": "",
+        "latestEpisode": "全50话"
+      },
+      {
+        "seasonId": 5787,
+        "mediaId": 5787,
+        "title": "偶像选举",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/35ed3ea03b7e06ac7c1a199029aaea925313ffdc.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 5020,
+        "mediaId": 5020,
+        "title": "Rewrite",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/77a8be24ae45d1c52b2c1a65851e6e20e63a7167.jpg",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 835,
+        "mediaId": 835,
+        "title": "我们仍未知道那天所看见的花的名字。",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/6c1ca4159442a6de3577bbee5e583be72b00499f.jpg",
+        "progress": "",
+        "latestEpisode": "全11话"
+      },
+      {
+        "seasonId": 4400,
+        "mediaId": 4400,
+        "title": "弹丸论破",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/e0b1959433cc60eeee7ae8f985c65e748a4b8cf4.jpg",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 5540,
+        "mediaId": 5540,
+        "title": "斯特拉的魔法",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/a7d604cb9024faeb775a79a95c33542e3cdd420c.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 5506,
+        "mediaId": 5506,
+        "title": "魔法少女育成计划",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/927fc75f3f044d4115392ffdad8fbcce9dbe2f95.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 5518,
+        "mediaId": 5518,
+        "title": "骑行少女",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/e0ee2b7700f3eef6a66aa29c98e8db59189d1ff8.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 3068,
+        "mediaId": 3068,
+        "title": "Love Live! School Idol Project",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/133030604f6d68986249fe34ba909c800eb685d5.jpg",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 3071,
+        "mediaId": 3071,
+        "title": "Love Live! School Idol Project（第二季）",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/1180c222b427a3171faae1245c46a6452f14bdee.jpg",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 2580,
+        "mediaId": 2580,
+        "title": "干物妹！小埋",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/e7fb0d62e99b974e00e19b68e51e8b1fcdfc02d5.png",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 5018,
+        "mediaId": 5018,
+        "title": "初恋怪兽",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/c1fafbd989cc1ca6c1cd739cc008547307af5dbf.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 1650,
+        "mediaId": 1650,
+        "title": "Fate/Zero 第一季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/46a9b18f6f7b08e30a781cf1b44594f1fb2c9e64.jpg",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 5022,
+        "mediaId": 5022,
+        "title": "热诚传说X",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/6e6a7524c42efb8061985f9fe1a0448e6913c3e2.jpg",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 2661,
+        "mediaId": 2661,
+        "title": "我的妹妹不可能那么可爱 第二季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/745de8b481e33dbedd8115f212c08a3f4362e1c1.jpg",
+        "progress": "",
+        "latestEpisode": "全16话"
+      },
+      {
+        "seasonId": 2591,
+        "mediaId": 2591,
+        "title": "噬神者",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/fe032695a01c4b04385306b9b2a5aed565e341cf.jpg",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 5558,
+        "mediaId": 5558,
+        "title": "动画锻炼！XX 同一屋檐下",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/32b173fbb55ca90b39eb68d94492eed725d0c61e.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 5560,
+        "mediaId": 5560,
+        "title": "魔法少女什么的已经够了啦。第二季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/4c271a028729d576a4f7e71eb1baf9145c9c39b6.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 5550,
+        "mediaId": 5550,
+        "title": "夏目友人帐 第五季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/ecfa873a788ac7e8ddeee9b08755d3a8e6f46845.jpg",
+        "progress": "",
+        "latestEpisode": "全11话"
+      },
+      {
+        "seasonId": 5514,
+        "mediaId": 5514,
+        "title": "ViVid Strike!",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/0549ae837ee1ceed546f518d1452d4b797735a52.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 2572,
+        "mediaId": 2572,
+        "title": "Charlotte",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/9c3e77244687a81e4b75e88ec22eeb8dbaa26380.jpg",
+        "progress": "",
+        "latestEpisode": "全13话"
+      },
+      {
+        "seasonId": 2731,
+        "mediaId": 2731,
+        "title": "野良神",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/f1146494f45cc2c4a3fa0d081c5ecf4bc3147442.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 656,
+        "mediaId": 656,
+        "title": "初音岛",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/9ce4702645ddfe87b3776260581c1446794f03ee.jpg",
+        "progress": "",
+        "latestEpisode": "全26话"
+      },
+      {
+        "seasonId": 1666,
+        "mediaId": 1666,
+        "title": "BLACK★ROCK SHOOTER OVA",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/20aa8ff13d6809538c16a6648adeb77d8aa767f8.jpg",
+        "progress": "",
+        "latestEpisode": "全1话"
+      },
+      {
+        "seasonId": 5045,
+        "mediaId": 5045,
+        "title": "星之梦",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/bf5603c57dee60c2ccfdc1c8b907e1b20e24ce1b.jpg",
+        "progress": "",
+        "latestEpisode": "全5话"
+      },
+      {
+        "seasonId": 3107,
+        "mediaId": 3107,
+        "title": "赤发白雪姬 第二季",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/554ec0eb9cbad1c55d3f24d1eb852479f496933a.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 2990,
+        "mediaId": 2990,
+        "title": "复活！小猫咪",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/c10a918c049689e150d368335252aa819d83c1fc.jpg",
+        "progress": "",
+        "latestEpisode": "全52话"
+      },
+      {
+        "seasonId": 3106,
+        "mediaId": 3106,
+        "title": "苍之彼方的四重奏",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/fa218bbc1f73d86824dddb3048691058a82ccf25.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 2583,
+        "mediaId": 2583,
+        "title": "空战魔导士候补生的教官",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/c2d4b22675f78f07d3b6562a0e336ac110cc35d7.jpg",
+        "progress": "",
+        "latestEpisode": "全12话"
+      },
+      {
+        "seasonId": 1559,
+        "mediaId": 1559,
+        "title": "食戟之灵",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/a48979a3e3196fc33df796132072c0bd171f4918.jpg",
+        "progress": "",
+        "latestEpisode": "全24话"
+      }
+    ]
+  },
+  "drama": {
+    "status": "ready",
+    "items": [
+      {
+        "seasonId": 28198,
+        "mediaId": 28221675,
+        "title": "罗小黑战记",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/5bee2f7688f4264c6cdbb983aec0205b6b7c9d3b.jpg",
+        "progress": "",
+        "latestEpisode": "2019-09-07上映"
+      },
+      {
+        "seasonId": 99556,
+        "mediaId": 26358263,
+        "title": "通往夏天的隧道，再见的出口",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/9defcbe2308bb341946faf006da6a638fa0bc05d.png",
+        "progress": "",
+        "latestEpisode": "2024-08-30上映"
+      },
+      {
+        "seasonId": 45208,
+        "mediaId": 28367939,
+        "title": "刀剑神域进击篇：无星之夜",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/12393b2432591447067635ef15e420a7dce6d37f.jpg",
+        "progress": "",
+        "latestEpisode": "2021-10-30上映"
+      },
+      {
+        "seasonId": 48227,
+        "mediaId": 22330763,
+        "title": "命运",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/3a9e5767ad663f5e1c9277879667670ba51633dd.jpg",
+        "progress": "",
+        "latestEpisode": "更新至第 9 集"
+      },
+      {
+        "seasonId": 48774,
+        "mediaId": 28341351,
+        "title": "创：战纪",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/8df12b3c766bfb3d654e7003888f9c908c5a7b7b.jpg",
+        "progress": "",
+        "latestEpisode": "2010-12-17上映"
+      },
+      {
+        "seasonId": 44973,
+        "mediaId": 28351121,
+        "title": "无耻混蛋",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/23974bcc263590c53d40d2e076c881b707d98188.png",
+        "progress": "",
+        "latestEpisode": "2009-05-20上映"
+      },
+      {
+        "seasonId": 84831,
+        "mediaId": 28341814,
+        "title": "一个叫欧维的男人决定去死",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/546ef0be4e941a14f82934173693521c8d9e3238.png",
+        "progress": "",
+        "latestEpisode": "2015-12-25上映"
+      },
+      {
+        "seasonId": 27744,
+        "mediaId": 28220863,
+        "title": "不思异：辞典",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/fe9401ba02db88060903bdb6f48154a306fe264b.jpg",
+        "progress": "",
+        "latestEpisode": "全26集"
+      },
+      {
+        "seasonId": 34363,
+        "mediaId": 28229822,
+        "title": "布朗克斯的故事 ",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/59ba1d08d181b9fd3e9a7c22cac996223e7a0fd6.jpg",
+        "progress": "",
+        "latestEpisode": "1993-09-09上映"
+      },
+      {
+        "seasonId": 37842,
+        "mediaId": 28233521,
+        "title": "风平浪静",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/c0fc6e5a29357824e55d0d9c9e7a3cb12749837f.png",
+        "progress": "",
+        "latestEpisode": "2020-11-06上映"
+      },
+      {
+        "seasonId": 30758,
+        "mediaId": 28225591,
+        "title": "信条",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/c2b3fc4a10d6d390ca2c0bfd92536116923119ab.jpg",
+        "progress": "",
+        "latestEpisode": "2020-08-26上映"
+      },
+      {
+        "seasonId": 47369,
+        "mediaId": 21211565,
+        "title": "一兆游戏",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/8719e1d3f32582b1183eeb971bb48d01c607b7a1.png",
+        "progress": "",
+        "latestEpisode": "全10集"
+      },
+      {
+        "seasonId": 47230,
+        "mediaId": 28369354,
+        "title": "尖峰时刻3",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/648555eee447607b68e905a24543978568fe80ad.png",
+        "progress": "",
+        "latestEpisode": "2007-08-10上映"
+      },
+      {
+        "seasonId": 45125,
+        "mediaId": 20251106,
+        "title": "刀剑神域进击篇:暮色黄昏",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/e12f2187aede6b98891eb9d87a751df7c580466a.png",
+        "progress": "",
+        "latestEpisode": "2023-05-26上映"
+      },
+      {
+        "seasonId": 42709,
+        "mediaId": 28339262,
+        "title": "心灵捕手",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/33f7b646f8e3e4c92158688460bafcfda72475aa.png",
+        "progress": "",
+        "latestEpisode": "1997-12-05上映"
+      },
+      {
+        "seasonId": 44515,
+        "mediaId": 28371498,
+        "title": "新世纪福音战士新剧场版：终",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/675227f0b33408f64e7875640f8432ad9d929a77.png",
+        "progress": "",
+        "latestEpisode": "敬请期待"
+      },
+      {
+        "seasonId": 40784,
+        "mediaId": 28236490,
+        "title": "我们的冬奥",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/2e5251095c54b72fe74d1e00e9f1bad0b0f45b67.png",
+        "progress": "",
+        "latestEpisode": "2022-02-19上映"
+      },
+      {
+        "seasonId": 41305,
+        "mediaId": 28237013,
+        "title": "蜡笔小新：梦境世界大突击",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/ac1595fa37bfef4bd03e5790f0c898ca77c21868.png",
+        "progress": "",
+        "latestEpisode": "2016-11-04上映"
+      },
+      {
+        "seasonId": 40028,
+        "mediaId": 28235728,
+        "title": "紫罗兰永恒花园 剧场版 ",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/2e800bc5154dcaad24a46d33e2af82be7aa9a2e9.png",
+        "progress": "",
+        "latestEpisode": "2021-12-25上映"
+      },
+      {
+        "seasonId": 39557,
+        "mediaId": 28235250,
+        "title": "触不可及",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/8fe21e1756bda452675d928fc78b824f2b0cbb3a.png",
+        "progress": "",
+        "latestEpisode": "2011-11-02上映"
+      },
+      {
+        "seasonId": 38939,
+        "mediaId": 28234631,
+        "title": "工作细胞：细胞大作战",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/6f0e6f9218e4198fbd497379baf30ff2ef4eb92c.png",
+        "progress": "",
+        "latestEpisode": "2021-04-09上映"
+      },
+      {
+        "seasonId": 34700,
+        "mediaId": 28230214,
+        "title": "触不可及",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/cf05ee62982bdcfac064bcc4e256cf50bff2396c.jpg",
+        "progress": "",
+        "latestEpisode": "2019-11-22上映"
+      },
+      {
+        "seasonId": 33343,
+        "mediaId": 28228734,
+        "title": "天气之子",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/33680a2209c4dba76322b2ffeeaf3dd821db576c.png",
+        "progress": "",
+        "latestEpisode": "2019-11-01上映"
+      },
+      {
+        "seasonId": 39136,
+        "mediaId": 28234828,
+        "title": "言语如苏打般涌现",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/f651ad717741497cf0bb3e4e08a2e773ebd13e5b.png",
+        "progress": "",
+        "latestEpisode": "2021-07-22上映"
+      },
+      {
+        "seasonId": 24053,
+        "mediaId": 85652,
+        "title": "非自然死亡",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/72f01ec71e4e8cb1a765f875b7a26fb78b9ae6eb.jpg",
+        "progress": "",
+        "latestEpisode": "全10集"
+      },
+      {
+        "seasonId": 27730,
+        "mediaId": 28220848,
+        "title": "勇士义彦与魔王之城",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/af26f17b0aa4ad130c553ec5e64c3a0929605b2b.jpg",
+        "progress": "",
+        "latestEpisode": "全12集"
+      },
+      {
+        "seasonId": 28793,
+        "mediaId": 28223115,
+        "title": "放大",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/8ed98f48a3bb652a1a2f082cc874f2f92b33387a.jpg",
+        "progress": "",
+        "latestEpisode": "1966-12-18上映"
+      },
+      {
+        "seasonId": 29048,
+        "mediaId": 28223736,
+        "title": "超新约全书",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/e4c9ff1afc96940e58fbd9213e5d524b33130a1b.jpg",
+        "progress": "",
+        "latestEpisode": "2015-05-17上映"
+      },
+      {
+        "seasonId": 31779,
+        "mediaId": 28226644,
+        "title": "紫罗兰永恒花园外传：永远与自动手记人偶",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/107eb93eff876dee16da4bf270b31c3e250e49d6.png",
+        "progress": "",
+        "latestEpisode": "2020-01-10上映"
+      },
+      {
+        "seasonId": 27821,
+        "mediaId": 28221062,
+        "title": "全职高手之巅峰荣耀",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/image/27e8185f6bd501ea9b0be78539fe72cc83d6b341.jpg",
+        "progress": "",
+        "latestEpisode": "2019-08-16上映"
+      },
+      {
+        "seasonId": 28332,
+        "mediaId": 28222114,
+        "title": "命运之夜——天之杯II ：迷失之蝶",
+        "cover": "https://i0.hdslb.com/bfs/bangumi/4de96771bc75627711470bf0864dda9c3e950bbc.png",
+        "progress": "",
+        "latestEpisode": "2019-07-12上映"
+      }
+    ]
+  },
+  "manga": {
+    "status": "ready",
+    "items": [
+      {
+        "title": "蓝溪镇",
+        "comicId": 26551,
+        "cover": "./assets/images/manga/lan-xi-zhen.jpg"
+      },
+      {
+        "title": "狐妖小红娘",
+        "detailUrl": "https://ac.qq.com/Comic/comicInfo/id/518333",
+        "cover": "./assets/images/manga/fox-spirit-matchmaker.jpg"
+      },
+      {
+        "title": "非人哉",
+        "comicId": 24442,
+        "cover": "./assets/images/manga/fei-ren-zai.png"
+      },
+      {
+        "title": "万圣街",
+        "comicId": 27660,
+        "cover": "./assets/images/manga/1031-wan-sheng-jie.png"
+      },
+      {
+        "title": "有兽焉",
+        "comicId": 29329,
+        "cover": "./assets/images/manga/you-shou-yan.jpg"
+      },
+      {
+        "title": "链锯人",
+        "comicId": 28376,
+        "cover": "./assets/images/manga/chainsaw-man.jpg"
+      },
+      {
+        "title": "在超市后门吸烟的二人",
+        "comicId": 36564,
+        "cover": "./assets/images/manga/smoking-behind-the-supermarket.png"
+      },
+      {
+        "title": "葬送的芙莉莲",
+        "comicId": 30460,
+        "cover": "./assets/images/manga/frieren.jpg"
+      },
+      {
+        "title": "间谍过家家",
+        "comicId": 28201,
+        "cover": "./assets/images/manga/spy-family.jpg"
+      },
+      {
+        "title": "坂本日常",
+        "comicId": 33215,
+        "cover": "./assets/images/manga/sakamoto-days.jpg"
+      },
+      {
+        "title": "关于我转生变成史莱姆这档事",
+        "comicId": 25966,
+        "cover": "./assets/images/manga/reincarnated-as-a-slime.jpg"
+      },
+      {
+        "title": "斩赤红之瞳",
+        "detailUrl": "https://yenpress.com/titles/9780316305785-akame-ga-kill-vol-1",
+        "cover": "./assets/images/manga/akame-ga-kill.webp"
+      },
+      {
+        "title": "猫之茗",
+        "comicId": 27414,
+        "cover": "./assets/images/manga/mao-zhi-ming.jpg"
+      }
+    ]
+  }
+}

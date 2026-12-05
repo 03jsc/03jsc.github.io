@@ -35,71 +35,60 @@
             sessionStorage.removeItem("yk_skip_next_splash");
           }
           if (reduced || skipOnce) {
-            document.documentElement.classList.add("splash-seen", "splash-skip");
             window.__ykSplashFinished = true;
+          } else {
+            document.documentElement.classList.add("splash-active");
           }
         } catch (e) {
-          document.documentElement.classList.add("splash-seen", "splash-skip");
           window.__ykSplashFinished = true;
         }
       })();
     </script>
 
-    <!-- 开屏加载页首帧关键内联样式（零闪烁瞬时渲染） -->
+    <!-- 首帧加载遮罩 -->
     <style>
-      html:not(.splash-seen) #site-header,
-      html:not(.splash-seen) #app-view,
-      html:not(.splash-seen) #music-capsule,
-      html:not(.splash-seen) .floating-dock {
-        opacity: 0;
-        pointer-events: none;
-      }
-      #site-header,
-      #app-view,
-      #music-capsule,
-      .floating-dock {
-        transition: opacity 0.85s ease;
-      }
-      html.splash-skip #splash-screen {
-        display: none !important;
-      }
       .splash-screen {
         position: fixed;
         inset: 0;
         z-index: 100000;
-        display: flex;
-        flex-direction: column;
+        display: none;
         align-items: center;
         justify-content: center;
-        background-color: #ffffff;
+        background: #f8fbff;
         user-select: none;
-        transition:
-          opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1),
-          transform 0.8s cubic-bezier(0.4, 0, 0.2, 1),
-          filter 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        transition: opacity 420ms ease;
       }
       html[data-theme="dark"] .splash-screen {
-        background-color: #020618;
+        background-color: #080f20;
+      }
+      html.splash-active :is(#site-header, #app-view, #music-capsule, .floating-dock, .site-footer, .skip-link) {
+        visibility: hidden;
+      }
+      html.splash-active .splash-screen,
+      .splash-screen.is-exiting {
+        display: flex;
       }
       .splash-screen.is-exiting {
         opacity: 0;
-        transform: scale(1.1);
-        filter: blur(20px);
         pointer-events: none;
       }
     </style>
 
     <link rel="stylesheet" href="./css/tokens.css" />
-    <link rel="stylesheet" href="./css/layout.css" />
-    <link rel="stylesheet" href="./css/components.css" />
+    <link rel="stylesheet" href="./css/layout.css?v=20261205-loading-pace" />
+    <link rel="stylesheet" href="./css/components.css?v=20261205-click-spark" />
     <link rel="stylesheet" href="./css/article.css" />
+    <link rel="stylesheet" href="./js/vendor/leaflet/leaflet.css" />
+    <link rel="stylesheet" href="./css/home-status.css?v=20261205-owner-distance" />
+    <link rel="stylesheet" href="./css/life-media.css?v=20261206-banner-tint" />
   </head>
   <body>
-    <!-- 星绘同款开屏加载页（旋转流光光环头像 · 宽字距标题 · 极细发光进度条 · 放大模糊溶解退场） -->
-    <div id="splash-screen" class="splash-screen" title="点击可提前跳过加载动画">
+    <div id="splash-screen" class="splash-screen">
       <div class="splash-inner">
         <div class="splash-avatar-box">
           <div class="splash-halo" aria-hidden="true"></div>
+          <span class="splash-star" aria-hidden="true">✦</span>
+          <span class="splash-star splash-star-small" aria-hidden="true">✦</span>
           <div class="splash-avatar-ring">
             <img
               src="./assets/images/github-avatar.jpg"
@@ -111,42 +100,53 @@
             />
           </div>
         </div>
-        <h1 class="splash-title" data-splash-title>YICHEN · 忆宸手记</h1>
-        <p class="splash-subtitle">INITIALIZING SYSTEM</p>
+        <p class="splash-title" data-splash-title>YICHEN · 忆宸手记</p>
+        <p class="splash-subtitle" role="status">正在加载博客</p>
         <div class="splash-progress-track" aria-hidden="true">
-          <div class="splash-progress-fill" id="splash-progress-fill"></div>
+          <div class="splash-progress-fill"></div>
         </div>
+        <button type="button" class="splash-skip">跳过动画</button>
       </div>
     </div>
     <script>
       (function () {
         var splash = document.getElementById("splash-screen");
-        if (!splash || document.documentElement.classList.contains("splash-skip")) {
-          if (splash) splash.remove();
-          window.__ykSplashFinished = true;
+        var root = document.documentElement;
+        if (!root.classList.contains("splash-active")) {
+          splash.remove();
           return;
         }
+        var started = performance.now();
         var dismissed = false;
-        function triggerExit() {
+        var readyTimer;
+        var maxWait = setTimeout(dismiss, 5000);
+        function dismiss() {
           if (dismissed) return;
           dismissed = true;
+          clearTimeout(maxWait);
+          clearTimeout(readyTimer);
+          window.removeEventListener("yk:app-ready", onReady);
+          var restoreFocus = splash.contains(document.activeElement);
+          splash.inert = true;
           splash.classList.add("is-exiting");
-          setTimeout(function () {
-            document.documentElement.classList.add("splash-seen");
-            window.__ykSplashFinished = true;
-            window.dispatchEvent(new CustomEvent("yk:splash-done"));
-          }, 360);
-          setTimeout(function () {
-            if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
-          }, 840);
+          root.classList.remove("splash-active");
+          if (restoreFocus) document.getElementById("app-view")?.focus({ preventScroll: true });
+          window.__ykSplashFinished = true;
+          window.dispatchEvent(new Event("yk:splash-done"));
+          setTimeout(function () { splash.remove(); }, 460);
         }
-        var timer = setTimeout(triggerExit, 2100);
-        splash.addEventListener("click", function () {
-          clearTimeout(timer);
-          var fill = document.getElementById("splash-progress-fill");
-          if (fill) fill.style.width = "100%";
-          triggerExit();
-        });
+        function onReady() {
+          var scene = root.dataset.theme === "dark" ? "night" : "day";
+          var cover = document.querySelector(
+            `#app-view .hero-bg-layer.is-${scene}, #app-view .subpage-banner-bg`
+          );
+          var coverReady = cover?.decode ? cover.decode().catch(function () {}) : Promise.resolve();
+          coverReady.then(function () {
+            if (!dismissed) readyTimer = setTimeout(dismiss, Math.max(0, 1000 - (performance.now() - started)));
+          });
+        }
+        window.addEventListener("yk:app-ready", onReady, { once: true });
+        splash.addEventListener("click", dismiss, { once: true });
       })();
     </script>
 
@@ -359,6 +359,18 @@
     <!-- 全局轻提示 Toast -->
     <div id="toast-pill" class="toast-pill" role="status" aria-live="polite"></div>
 
-    <script type="module" src="./js/app.js"></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "./js/config.js": "./js/config.js?v=20261205-life-sections",
+          "./js/data/projects.js": "./js/data/projects.js?v=20261205-project-status",
+          "./js/data/music-library.js": "./js/data/music-library.js?v=20261206-music-modes",
+          "./js/modules/life-media.js": "./js/modules/life-media.js?v=20261206-music-modes",
+          "./js/modules/banner-carousel.js": "./js/modules/banner-carousel.js?v=20261206-anime-framing",
+          "./js/modules/home-status.js": "./js/modules/home-status.js?v=20261205-owner-distance"
+        }
+      }
+    </script>
+    <script type="module" src="./js/app.js?v=20261206-life-banners"></script>
   </body>
 </html>

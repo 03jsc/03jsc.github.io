@@ -3,11 +3,16 @@
    ========================================================================== */
 
 /* ==========================================================================
-   星绘风格开屏加载页（Splash Screen · 旋转流光光环 + 极细发光进度线）
+   开屏加载页
    ========================================================================== */
+.splash-screen {
+  background-image:
+    radial-gradient(ellipse at 40% 34%, rgba(73, 177, 245, 0.17), transparent 49%),
+    radial-gradient(ellipse at 64% 69%, rgba(245, 163, 200, 0.16), transparent 44%);
+}
+
 .splash-inner {
   position: relative;
-  z-index: 10;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -19,17 +24,42 @@
   position: relative;
   width: 96px;
   height: 96px;
-  margin-bottom: 32px;
+  margin-bottom: 28px;
 }
 
 .splash-halo {
   position: absolute;
   inset: -6px;
   border-radius: 9999px;
-  background: linear-gradient(90deg, #49b1f5 0%, #6366f1 36%, #a855f7 68%, #f43f8e 100%);
-  opacity: 0.66;
-  filter: blur(4px);
-  animation: splashHaloSpin 4s linear infinite;
+  background: conic-gradient(#4aaaf3, #a7c6fc, #f5a3c8, #4aaaf3);
+  opacity: 0.8;
+  filter: blur(3px);
+  animation: splashHaloSpin 3.2s linear infinite;
+}
+
+.splash-star {
+  position: absolute;
+  top: 2px;
+  right: -30px;
+  color: #62b6f4;
+  font-size: 1.25rem;
+  line-height: 1;
+  animation: splashStarTwinkle 1.6s ease-in-out infinite alternate;
+}
+
+.splash-star-small {
+  top: auto;
+  right: auto;
+  bottom: 7px;
+  left: -22px;
+  color: #ed9ec1;
+  font-size: 0.85rem;
+  animation-delay: -0.8s;
+}
+
+@keyframes splashStarTwinkle {
+  from { opacity: 0.35; transform: translateY(2px) scale(0.8); }
+  to { opacity: 1; transform: translateY(-4px) scale(1.1); }
 }
 
 @keyframes splashHaloSpin {
@@ -71,7 +101,7 @@ html[data-theme="dark"] .splash-avatar-ring {
 .splash-title {
   margin: 0 0 10px;
   font-family: "Georgia", "Noto Serif SC", var(--font-sans);
-  font-size: 1.5rem;
+  font-size: clamp(1.1rem, 5vw, 1.5rem);
   font-weight: 900;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -83,12 +113,14 @@ html[data-theme="dark"] .splash-title {
 }
 
 .splash-subtitle {
-  margin: 0 0 46px;
-  font-size: 0.64rem;
-  font-weight: 800;
-  letter-spacing: 0.48em;
-  text-transform: uppercase;
-  color: #94a3b8;
+  margin: 0 0 18px;
+  font-size: 0.86rem;
+  letter-spacing: 0.12em;
+  color: #486987;
+}
+
+html[data-theme="dark"] .splash-subtitle {
+  color: #a6c6e6;
 }
 
 .splash-progress-track {
@@ -105,25 +137,44 @@ html[data-theme="dark"] .splash-progress-track {
 
 .splash-progress-fill {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0 auto auto 0;
+  width: 0;
   height: 100%;
-  width: 0%;
   border-radius: 9999px;
   background: linear-gradient(90deg, #49b1f5 0%, #6366f1 100%);
   box-shadow:
     0 0 12px rgba(99, 102, 241, 0.85),
     0 0 6px rgba(73, 177, 245, 0.65);
-  animation: splashProgressFill 1.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation: splashProgressFill 2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
 @keyframes splashProgressFill {
-  0% {
-    width: 0%;
-  }
-  100% {
-    width: 100%;
-  }
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+.splash-screen.is-exiting .splash-progress-fill {
+  width: 100%;
+  animation: none;
+}
+
+.splash-skip {
+  margin-top: 12px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.splash-skip:hover {
+  text-decoration: underline;
+}
+
+html.splash-active :is(.hero-entrance, .hero-entrance-delay-1, .hero-entrance-delay-2) {
+  animation-play-state: paused;
 }
 
 /* 顶部阅读进度条（仅在文章详情页激活显示） */

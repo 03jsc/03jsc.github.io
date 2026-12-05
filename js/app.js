@@ -7,20 +7,27 @@
 import { SITE_CONFIG } from "./config.js";
 import { POSTS_DATA } from "./data/posts.js";
 import { LIFE_DATA, FRIENDS_DATA, ABOUT_DATA } from "./data/pages.js";
+import { PROJECTS } from "./data/projects.js";
 import { SkyParticlesController } from "./modules/particles.js";
 import { GentleMusicPlayer } from "./modules/audio-player.js";
 import { SearchModalController } from "./modules/search.js";
 import { mountStudioView } from "./modules/studio.js";
 import { mountBiliComments, getThreadMessageCount } from "./modules/comments.js";
+import { getSiteRuntime, mountHomeStatus, renderHomeStatus } from "./modules/home-status.js";
+import { mountAnimeShelf, mountMusicRoom, renderAnimeShelf, renderMusicRoom } from "./modules/life-media.js";
+import { LIFE_BANNER_WALLPAPERS, mountBannerCarousel, renderBannerControls, renderBannerImages } from "./modules/banner-carousel.js";
 
 /* ------------------------------ 工具函数与 SVG 图标库 ------------------------------ */
 
 const ICONS = {
+  screen: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>`,
+  music: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="18" cy="16" rx="3" ry="2"/></svg>`,
   github: `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>`,
   rss: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>`,
   email: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>`,
   bilibili: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="4"/><path d="m8 2 3 4"/><path d="m16 2-3 4"/><path d="M9 12v2"/><path d="M15 12v2"/></svg>`,
   calendar: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`,
+  chevronDown: `<svg class="disclosure-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`,
   clock: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
   arrowRight: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`,
   sparkle: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>`,
@@ -202,34 +209,8 @@ class QingkongBlogApp {
       ? [...SITE_CONFIG.navigation, { key: "studio", label: "✍️ 写作台", path: "#/studio" }]
       : SITE_CONFIG.navigation;
 
-    if (navList) {
-      navList.innerHTML = navItems
-        .map(
-          (item) => `
-          <li>
-            <a href="${item.path}" class="nav-link" data-nav-key="${item.key}" data-internal-link>
-              ${escapeHtml(item.label)}
-            </a>
-          </li>
-        `
-        )
-        .join("");
-    }
-
-    if (mobileList) {
-      mobileList.innerHTML = navItems
-        .map(
-          (item) => `
-          <li>
-            <a href="${item.path}" class="mobile-drawer-link" data-nav-key="${item.key}" data-internal-link>
-              <span>${escapeHtml(item.label)}</span>
-              ${ICONS.arrowRight}
-            </a>
-          </li>
-        `
-        )
-        .join("");
-    }
+    if (navList) navList.innerHTML = navItems.map((item) => this.renderNavItem(item)).join("");
+    if (mobileList) mobileList.innerHTML = navItems.map((item) => this.renderNavItem(item, true)).join("");
 
     const footerNote = document.getElementById("footer-note");
     if (footerNote) {
@@ -239,6 +220,73 @@ class QingkongBlogApp {
 
     this.syncThemeToggleUI();
     this.syncReducedMotionUI();
+  }
+
+  renderNavItem(item, mobile = false) {
+    const label = escapeHtml(item.label);
+    const linkClass = mobile ? "mobile-drawer-link" : "nav-link";
+    if (!item.children) {
+      return `<li><a href="${item.path}" class="${linkClass}" data-nav-key="${item.key}" data-internal-link>
+        <span>${label}</span>${mobile ? ICONS.arrowRight : ""}
+      </a></li>`;
+    }
+    const children = item.children.map((child) => `<li>
+      <a href="${child.path}" class="life-menu-link" data-nav-key="${child.key}" data-internal-link>
+        ${ICONS[child.icon]}<span>${escapeHtml(child.label)}</span>
+      </a>
+    </li>`).join("");
+    if (mobile) {
+      return `<li><details class="life-menu-mobile" data-mobile-nav-group="${item.key}">
+        <summary class="${linkClass}" data-nav-group="${item.key}">${label}${ICONS.chevronDown}</summary>
+        <ul>${children}</ul>
+      </details></li>`;
+    }
+    return `<li class="life-menu" data-nav-dropdown>
+      <button type="button" class="${linkClass} life-menu-toggle" data-nav-group="${item.key}"
+        aria-expanded="false" aria-controls="nav-${item.key}-panel">${label}${ICONS.chevronDown}</button>
+      <div class="life-menu-panel" id="nav-${item.key}-panel" hidden><ul>${children}</ul></div>
+    </li>`;
+  }
+
+  bindNavDropdown() {
+    const menu = this.headerEl?.querySelector("[data-nav-dropdown]");
+    if (!menu) return;
+    const button = menu.querySelector("button");
+    const panel = document.getElementById(button.getAttribute("aria-controls"));
+    let openedByHover = false;
+
+    const setOpen = (open) => {
+      panel.hidden = !open;
+      button.setAttribute("aria-expanded", String(open));
+      if (!open) openedByHover = false;
+    };
+
+    menu.addEventListener("pointerenter", (event) => {
+      if (event.pointerType === "mouse" && panel.hidden) {
+        openedByHover = true;
+        setOpen(true);
+      }
+    });
+    menu.addEventListener("pointerleave", (event) => {
+      if (event.pointerType === "mouse" && !menu.contains(document.activeElement)) setOpen(false);
+    });
+    button.addEventListener("click", () => {
+      setOpen(panel.hidden || openedByHover);
+      openedByHover = false;
+    });
+    menu.addEventListener("focusout", (event) => {
+      if (!menu.contains(event.relatedTarget)) setOpen(false);
+    });
+    menu.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !panel.hidden) {
+        button.focus();
+        setOpen(false);
+      }
+    });
+    document.addEventListener("click", (event) => {
+      if (!menu.contains(event.target) || event.target.closest(".life-menu-link")) setOpen(false);
+    });
+    window.addEventListener("hashchange", () => setOpen(false));
   }
 
   syncThemeToggleUI() {
@@ -272,8 +320,10 @@ class QingkongBlogApp {
   /* ------------------------------ 全局事件绑定 ------------------------------ */
 
   bindGlobalEvents() {
+    this.bindNavDropdown();
     // 记录点击内部链接触发的主动导航（区分浏览器后退/前进按钮）
     document.addEventListener("click", (e) => {
+      this.showClickSpark(e);
       const internalLink = e.target.closest("a[href^='#/']");
       if (internalLink) {
         this.saveCurrentScroll();
@@ -447,6 +497,22 @@ class QingkongBlogApp {
     });
   }
 
+  showClickSpark(event) {
+    if (event.button !== 0 || event.detail === 0 || (event.pointerType && event.pointerType !== "mouse")) return;
+    if (document.documentElement.dataset.reducedMotion === "true" ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (event.target.closest("input, textarea, [contenteditable='true'], .leaflet-container")) return;
+
+    const spark = document.createElement("span");
+    spark.className = "site-click-spark";
+    spark.setAttribute("aria-hidden", "true");
+    spark.style.left = `${event.clientX}px`;
+    spark.style.top = `${event.clientY}px`;
+    spark.innerHTML = "<i></i><i></i><i></i><i></i>";
+    document.body.append(spark);
+    window.setTimeout(() => spark.remove(), 520);
+  }
+
   /* ------------------------------ 路由解析与页面切换 ------------------------------ */
 
   saveCurrentScroll() {
@@ -479,6 +545,12 @@ class QingkongBlogApp {
     const { fullKey, pathname, params } = this.parseHash();
     this.currentRouteKey = fullKey;
     this.stopHeroTypewriter();
+    this.disposeHomeStatus?.();
+    this.disposeHomeStatus = null;
+    this.disposeMusicRoom?.();
+    this.disposeMusicRoom = null;
+    this.disposeBannerCarousel?.();
+    this.disposeBannerCarousel = null;
 
     let activeNavKey = "home";
     let pageTitle = SITE_CONFIG.brand.title;
@@ -492,6 +564,10 @@ class QingkongBlogApp {
       activeNavKey = "posts";
       pageTitle = `文章列表 · ${SITE_CONFIG.brand.title}`;
       this.renderPostsView(params);
+    } else if (pathname === "/projects") {
+      activeNavKey = "projects";
+      pageTitle = `实战项目 · ${SITE_CONFIG.brand.title}`;
+      this.renderProjectsView();
     } else if (pathname.startsWith("/post/")) {
       const slug = decodeURIComponent(pathname.replace("/post/", "").trim());
       const post = POSTS_DATA.find((p) => p.slug === slug);
@@ -511,13 +587,21 @@ class QingkongBlogApp {
       pageTitle = `写作台 · ${SITE_CONFIG.brand.title}`;
       this.renderStudioView(params);
     } else if (pathname === "/life") {
-      activeNavKey = "life";
+      activeNavKey = "life-log";
       pageTitle = `生活记录 · ${SITE_CONFIG.brand.title}`;
       this.renderLifeView();
+    } else if (pathname === "/life/anime") {
+      activeNavKey = "life-anime";
+      pageTitle = `动漫 · ${SITE_CONFIG.brand.title}`;
+      this.renderLifeMediaView("anime");
+    } else if (pathname === "/life/music") {
+      activeNavKey = "life-music";
+      pageTitle = `音乐 · ${SITE_CONFIG.brand.title}`;
+      this.renderLifeMediaView("music");
     } else if (pathname === "/archives") {
       activeNavKey = "archives";
       pageTitle = `时间归档 · ${SITE_CONFIG.brand.title}`;
-      this.renderArchivesView();
+      this.renderArchivesView(params);
     } else if (pathname === "/friends") {
       activeNavKey = "friends";
       pageTitle = `友人帐 · ${SITE_CONFIG.brand.title}`;
@@ -544,6 +628,15 @@ class QingkongBlogApp {
         el.removeAttribute("aria-current");
       }
     });
+
+    const activeGroup = SITE_CONFIG.navigation.find((item) => item.children?.some((child) => child.key === activeNavKey));
+    document.querySelectorAll("[data-nav-group]").forEach((el) => {
+      el.classList.toggle("is-active", el.dataset.navGroup === activeGroup?.key);
+    });
+    if (activeGroup) {
+      const mobileGroup = document.querySelector(`[data-mobile-nav-group="${activeGroup.key}"]`);
+      if (mobileGroup) mobileGroup.open = true;
+    }
 
     // 正文阅读区域自动关闭持续漂浮装饰，保持阅读稳定
     this.particles?.setReadingMode(isArticleDetail);
@@ -574,6 +667,35 @@ class QingkongBlogApp {
   }
 
   /* ------------------------------ 公共组件模板生成器 ------------------------------ */
+
+  renderLifeSections(activeKey) {
+    const { children } = SITE_CONFIG.navigation.find(({ key }) => key === "life");
+    return `<nav class="life-sections" aria-label="生活分栏">${children.map((child) => `
+      <a href="${child.path}" data-nav-key="${child.key}"${child.key === activeKey ? ' class="is-active" aria-current="page"' : ""}>
+        ${ICONS[child.icon]}${escapeHtml(child.label)}
+      </a>`).join("")}</nav>`;
+  }
+
+  renderLifeMediaView(section) {
+    const isAnime = section === "anime";
+    this.appRoot.innerHTML = `
+      ${this.renderSubpageBannerHtml({
+        breadcrumb: "生活",
+        title: isAnime ? "动漫" : "音乐",
+        desc: isAnime ? "哔哩哔哩追番、追剧与追漫收藏" : "歌词、歌单与播放台",
+        wallpapers: LIFE_BANNER_WALLPAPERS[section]
+      })}
+      <div class="page-container">
+        ${this.renderLifeSections(`life-${section}`)}
+        ${isAnime ? renderAnimeShelf(SITE_CONFIG.author.bilibili.webUrl) : renderMusicRoom()}
+      </div>`;
+    this.disposeBannerCarousel = mountBannerCarousel(this.appRoot.querySelector(".banner-carousel"));
+    if (isAnime) {
+      mountAnimeShelf(this.appRoot.querySelector("[data-anime-shelf]"));
+    } else {
+      this.disposeMusicRoom = mountMusicRoom(this.appRoot.querySelector("[data-music-room]"));
+    }
+  }
 
   renderSocialButtonsHtml(className) {
     return SITE_CONFIG.author.socials
@@ -760,7 +882,7 @@ class QingkongBlogApp {
             </div>
             <div class="webinfo-row">
               <span>已运行时间 :</span>
-              <span class="webinfo-val">${Math.max(1, Math.floor((Date.now() - new Date(`${SITE_CONFIG.brand.sinceYear}-01-01`).getTime()) / 86400000))} 天</span>
+              <span class="webinfo-val">${getSiteRuntime(SITE_CONFIG.brand.sinceYear).days} 天</span>
             </div>
             <div class="webinfo-row">
               <span>本站总字数 :</span>
@@ -776,11 +898,11 @@ class QingkongBlogApp {
     `;
   }
 
-  renderSubpageBannerHtml({ breadcrumb, title, desc, cover }) {
+  renderSubpageBannerHtml({ breadcrumb, title, desc, cover, wallpapers }) {
     const bgSrc = cover || SITE_CONFIG.brand.subpageBannerImage;
     return `
-      <section class="subpage-banner">
-        <img src="${bgSrc}" alt="" class="subpage-banner-bg" aria-hidden="true" />
+      <section class="subpage-banner${wallpapers ? " banner-carousel" : ""}">
+        ${wallpapers ? renderBannerImages(wallpapers) : `<img src="${bgSrc}" alt="" class="subpage-banner-bg" aria-hidden="true" />`}
         <div class="subpage-banner-scrim"></div>
         <div class="subpage-banner-inner">
           <nav class="subpage-breadcrumb" aria-label="面包屑导航">
@@ -791,6 +913,7 @@ class QingkongBlogApp {
           <h1 class="subpage-title">${escapeHtml(title)}</h1>
           ${desc ? `<p class="subpage-desc">${escapeHtml(desc)}</p>` : ""}
         </div>
+        ${wallpapers ? renderBannerControls(wallpapers) : ""}
         <div class="subpage-wave-edge" aria-hidden="true">
           <svg viewBox="0 0 1440 28" preserveAspectRatio="none">
             <path d="M0,12 C420,30 1020,-4 1440,16 L1440,28 L0,28 Z"></path>
@@ -889,7 +1012,7 @@ class QingkongBlogApp {
 
       <!-- 主阅读容器：1200px 宽，主栏 : 侧栏 ≈ 3 : 1 -->
       <div class="page-container" id="home-reading-start">
-        <div class="blog-two-col">
+        <div class="blog-two-col home-reading-grid">
           <div class="main-column">
             <!-- 精选文章区块 -->
             <section aria-labelledby="featured-heading">
@@ -933,9 +1056,16 @@ class QingkongBlogApp {
           </div>
 
           ${this.renderSidebarHtml()}
+          ${renderHomeStatus()}
         </div>
       </div>
     `;
+
+    this.disposeHomeStatus = mountHomeStatus(this.appRoot.querySelector("[data-home-status]"), {
+      sinceYear: SITE_CONFIG.brand.sinceYear,
+      defaultWeather: SITE_CONFIG.homeStatus.defaultWeather,
+      ownerLocation: SITE_CONFIG.homeStatus.ownerLocation
+    });
 
     // 绑定首屏按钮行为
     const scrollToReading = () => {
@@ -1175,23 +1305,31 @@ class QingkongBlogApp {
                 </form>
               </div>
 
-              <div class="filter-tags-row">
-                <span class="filter-tags-label">标签筛选：</span>
-                <button type="button" class="tag-chip ${!activeTag ? "is-active" : ""}" data-tag-select="">全部标签</button>
-                ${allTags
-                  .map(
-                    ([tag, count]) => `
-                  <button
-                    type="button"
-                    class="tag-chip ${activeTag === tag ? "is-active" : ""}"
-                    data-tag-select="${escapeHtml(tag)}"
-                  >
-                    #${escapeHtml(tag)} (${count})
-                  </button>
-                `
-                  )
-                  .join("")}
-              </div>
+              <details class="filter-tags-disclosure">
+                <summary class="panel-summary">
+                  <span class="panel-summary-text">
+                    <span class="panel-summary-title">标签筛选</span>
+                    <span class="panel-summary-meta${activeTag ? " is-filtered" : ""}">
+                      ${activeTag ? `已选 #${escapeHtml(activeTag)}` : `${allTags.length} 个标签`}
+                    </span>
+                  </span>
+                  ${ICONS.chevronDown}
+                </summary>
+                <div class="filter-tags-row">
+                  <button type="button" class="tag-chip ${!activeTag ? "is-active" : ""}"
+                    data-tag-select="" aria-pressed="${!activeTag}">全部标签</button>
+                  ${allTags.map(([tag, count]) => `
+                    <button
+                      type="button"
+                      class="tag-chip ${activeTag === tag ? "is-active" : ""}"
+                      data-tag-select="${escapeHtml(tag)}"
+                      aria-pressed="${activeTag === tag}"
+                    >
+                      #${escapeHtml(tag)} (${count})
+                    </button>
+                  `).join("")}
+                </div>
+              </details>
             </section>
 
             <!-- 筛选结果统计条 -->
@@ -1276,6 +1414,7 @@ class QingkongBlogApp {
 
     // 绑定筛选与骨架轻微反馈
     const applyFilterWithSkeleton = (targetHash) => {
+      if (targetHash === (window.location.hash || "#/posts")) return;
       const slot = document.getElementById("posts-results-slot");
       if (slot && document.documentElement.dataset.reducedMotion !== "true") {
         slot.innerHTML = `<div class="post-card-list"><div class="skeleton-card"></div><div class="skeleton-card"></div></div>`;
@@ -1703,6 +1842,7 @@ class QingkongBlogApp {
       })}
 
       <div class="page-container">
+        ${this.renderLifeSections("life-log")}
         <!-- 最近在读、在看、在听 三张小卡片 -->
         <section aria-labelledby="media-now-heading">
           <div class="section-header">
@@ -2177,21 +2317,62 @@ class QingkongBlogApp {
 
   /* ------------------------------ 5. 归档视图 (Archives) ------------------------------ */
 
-  renderArchivesView() {
+  renderArchivesView(params) {
     const catCounts = getCategoryCounts();
     const allTags = getAllTagsWithCount();
 
-    // 按 年 -> 月 分组排序
     const sorted = [...POSTS_DATA].sort((a, b) => b.date.localeCompare(a.date));
+    const postsPerPage = 10;
+    const totalPages = Math.max(1, Math.ceil(sorted.length / postsPerPage));
+    const requestedPage = Number(params.get("page"));
+    const currentPage = Number.isInteger(requestedPage)
+      ? Math.min(totalPages, Math.max(1, requestedPage))
+      : 1;
+    const start = (currentPage - 1) * postsPerPage;
     const yearMap = new Map();
 
-    sorted.forEach((post) => {
-      const [year, month] = post.date.split("-");
-      if (!yearMap.has(year)) yearMap.set(year, new Map());
-      const monthMap = yearMap.get(year);
-      if (!monthMap.has(month)) monthMap.set(month, []);
-      monthMap.get(month).push(post);
+    sorted.slice(start, start + postsPerPage).forEach((post) => {
+      const year = post.date.slice(0, 4);
+      if (!yearMap.has(year)) yearMap.set(year, []);
+      yearMap.get(year).push(post);
     });
+
+    const timeline = [...yearMap].map(([year, posts]) => `
+      <section class="archive-year">
+        <h3 class="archive-year-heading">${escapeHtml(year)} 年</h3>
+        <ol class="archive-entry-list">
+          ${posts.map((post) => `
+            <li class="archive-entry">
+              <a href="#/post/${encodeURIComponent(post.slug)}" class="archive-entry-link">
+                <span class="archive-entry-cover">
+                  <img src="${escapeHtml(post.cover || SITE_CONFIG.brand.heroBannerAltImage)}"
+                    alt="" width="84" height="58" loading="lazy" decoding="async">
+                </span>
+                <div class="archive-entry-info">
+                  <span class="archive-entry-date">
+                    ${ICONS.calendar}
+                    <time datetime="${escapeHtml(post.date)}">${escapeHtml(post.date)}</time>
+                  </span>
+                  <span class="archive-entry-title">${escapeHtml(post.title)}</span>
+                </div>
+              </a>
+            </li>
+          `).join("")}
+        </ol>
+      </section>
+    `).join("");
+
+    const pagination = totalPages > 1 ? `
+      <nav class="pagination-bar archive-pagination" aria-label="归档分页">
+        ${Array.from({ length: totalPages }, (_, index) => {
+          const page = index + 1;
+          const href = page === 1 ? "#/archives" : `#/archives?page=${page}`;
+          return `<a class="page-btn${page === currentPage ? " is-active" : ""}"
+            href="${href}" aria-label="第 ${page} 页"
+            ${page === currentPage ? 'aria-current="page"' : ""}>${page}</a>`;
+        }).join("")}
+      </nav>
+    ` : "";
 
     const totalWords = POSTS_DATA.reduce((sum, p) => {
       const n = parseInt(String(p.wordCount).replace(/,/g, ""), 10) || 0;
@@ -2205,90 +2386,55 @@ class QingkongBlogApp {
     this.appRoot.innerHTML = `
       ${this.renderSubpageBannerHtml({
         breadcrumb: "时间归档",
-        title: `文章归档 · 共 ${POSTS_DATA.length} 篇（累计约 ${totalWords.toLocaleString()} 字）`,
-        desc: "按年份与月份回溯写下的每一篇笔记，亦可直接通过分类占比或标签快速跳转。"
+        title: "文章归档",
+        desc: "按发布日期回看每一篇笔记。"
       })}
 
       <div class="page-container">
         <div class="blog-two-col">
           <div class="main-column" style="gap: 20px;">
-            <!-- 顶部长期写作积累比例条 + 快速分类与标签跳转面板 -->
-            <section class="side-card reveal-item" style="padding: 22px 26px;">
-              <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
-                <h2 class="widget-title" style="margin:0;">长期写作构成与标签速览</h2>
-                <span style="font-size:0.82rem; color:var(--text-muted);">累计 ${POSTS_DATA.length} 篇 · 约 ${totalWords.toLocaleString()} 字</span>
-              </div>
-              <div style="display:flex; height:8px; border-radius:999px; overflow:hidden; margin-bottom:16px; background:var(--bg-card-subtle);" aria-hidden="true">
-                <span style="width:${techPct}%; background:var(--color-primary);" title="技术实践 ${techPct}%"></span>
-                <span style="width:${studyPct}%; background:#3cb38a;" title="学习笔记 ${studyPct}%"></span>
-                <span style="width:${lifePct}%; background:var(--color-pink);" title="生活随记 ${lifePct}%"></span>
-              </div>
-              <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-                ${SITE_CONFIG.categories
-                  .map(
-                    (c) => `
-                  <a href="#/posts?cat=${encodeURIComponent(c.name)}" class="filter-tab-btn">
-                    ${escapeHtml(c.name)} <strong>${catCounts[c.name] || 0}</strong>
-                  </a>
-                `
-                  )
-                  .join("")}
-              </div>
-              <div style="display:flex; flex-wrap:wrap; gap:8px;">
-                ${allTags
-                  .map(
-                    ([tag, count]) => `
-                  <a href="#/posts?tag=${encodeURIComponent(tag)}" class="tag-chip">
-                    #${escapeHtml(tag)} (${count})
-                  </a>
-                `
-                  )
-                  .join("")}
-              </div>
+            <section class="side-card archive-timeline-card" aria-labelledby="archive-title">
+              <h2 id="archive-title" class="archive-timeline-title">
+                发布时间轴 <span>${POSTS_DATA.length} 篇</span>
+              </h2>
+              ${timeline
+                ? `<div class="archive-timeline">${timeline}</div>`
+                : '<p class="archive-empty">还没有发布的笔记。</p>'}
+              ${pagination}
             </section>
 
-            <!-- 年份与月份归档卡片 -->
-            ${Array.from(yearMap.entries())
-              .map(([year, monthMap]) => {
-                let yearTotal = 0;
-                monthMap.forEach((arr) => (yearTotal += arr.length));
-                return `
-                  <section class="archive-year-card reveal-item" aria-label="${year} 年归档">
-                    <h2 class="archive-year-heading">
-                      <span>${year} 年</span>
-                      <span class="archive-year-count">共 ${yearTotal} 篇记录</span>
-                    </h2>
-                    ${Array.from(monthMap.entries())
-                      .map(
-                        ([month, list]) => `
-                      <div class="archive-month-group">
-                        <h3 class="archive-month-label">${parseInt(month, 10)} 月（${list.length} 篇）</h3>
-                        <ul class="archive-entry-list">
-                          ${list
-                            .map(
-                              (p) => `
-                            <li>
-                              <a href="#/post/${p.slug}" class="archive-entry-link">
-                                <div class="archive-entry-left">
-                                  <span class="archive-entry-date">${p.date.slice(5)}</span>
-                                  <span class="category-pill" data-cat="${escapeHtml(p.category)}">${escapeHtml(p.category)}</span>
-                                  <span class="archive-entry-title">${escapeHtml(p.title)}</span>
-                                </div>
-                                <span style="font-size:0.8rem; color:var(--text-muted); flex-shrink:0;">约 ${p.readingMinutes} 分钟</span>
-                              </a>
-                            </li>
-                          `
-                            )
-                            .join("")}
-                        </ul>
-                      </div>
-                    `
-                      )
-                      .join("")}
-                  </section>
-                `;
-              })
-              .join("")}
+            <!-- 长期写作构成与快速分类、标签跳转 -->
+            <details class="side-card archive-stats-disclosure">
+              <summary class="panel-summary">
+                <span class="panel-summary-text">
+                  <span class="panel-summary-title">长期写作构成与标签速览</span>
+                  <span class="panel-summary-meta">累计 ${POSTS_DATA.length} 篇 · 约 ${totalWords.toLocaleString()} 字</span>
+                </span>
+                ${ICONS.chevronDown}
+              </summary>
+              <div class="archive-stats-body">
+                <div class="archive-stats-bar" aria-hidden="true">
+                  <span style="width:${techPct}%; background:var(--color-primary);" title="技术实践 ${techPct}%"></span>
+                  <span style="width:${studyPct}%; background:#3cb38a;" title="学习笔记 ${studyPct}%"></span>
+                  <span style="width:${lifePct}%; background:var(--color-pink);" title="生活随记 ${lifePct}%"></span>
+                </div>
+                <div class="filter-tabs">
+                  ${SITE_CONFIG.categories.map((c) => `
+                    <a href="#/posts?cat=${encodeURIComponent(c.name)}" class="filter-tab-btn">
+                      ${escapeHtml(c.name)} <strong>${catCounts[c.name] || 0}</strong>
+                    </a>
+                  `).join("")}
+                </div>
+                <div class="filter-tags-row">
+                  ${allTags.map(([tag, count]) => `
+                    <a href="#/posts?tag=${encodeURIComponent(tag)}" class="tag-chip">
+                      #${escapeHtml(tag)} (${count})
+                    </a>
+                  `).join("")}
+                </div>
+              </div>
+            </details>
+
           </div>
 
           ${this.renderSidebarHtml()}
@@ -2697,9 +2843,78 @@ class QingkongBlogApp {
     });
   }
 
+  /* ------------------------------ 实战项目视图 (Projects) ------------------------------ */
+
+  renderProjectsView() {
+    const reposUrl = new URL(SITE_CONFIG.author.githubUrl);
+    reposUrl.searchParams.set("tab", "repositories");
+
+    this.appRoot.innerHTML = `
+      ${this.renderSubpageBannerHtml({
+        breadcrumb: "实战项目",
+        title: "实战项目",
+        desc: "我的项目实践、开源状态与源码入口。"
+      })}
+
+      <div class="page-container">
+        <div class="blog-two-col">
+          <section class="main-column" aria-labelledby="open-source-heading">
+            <div class="open-source-header">
+              <h2 class="section-title" id="open-source-heading">项目列表</h2>
+              <a href="${escapeHtml(reposUrl.href)}" class="btn-outline-sky"
+                target="_blank" rel="noopener noreferrer">
+                ${ICONS.github} 全部 GitHub 仓库
+              </a>
+            </div>
+            ${PROJECTS.map((project) => {
+              const repository = project.openSource ? project.repository : "";
+              const statusLabel = project.openSource ? "已开源" : "未开源";
+              const sourcePath = repository?.split("/").map(encodeURIComponent).join("/");
+              return `
+                <article class="project-item-card open-source-project">
+                  <header class="open-source-project-header">
+                    <span class="open-source-project-icon">${ICONS.github}</span>
+                    <div class="project-title-block">
+                      <div class="project-title-row">
+                        <h3>${escapeHtml(project.name)}</h3>
+                        <span class="project-status${project.openSource ? " is-open-source" : ""}">
+                          ${statusLabel}${project.openSource && project.license ? ` · ${escapeHtml(project.license)}` : ""}
+                        </span>
+                      </div>
+                      ${repository ? `<span class="open-source-repository">${escapeHtml(repository)}</span>` : ""}
+                    </div>
+                  </header>
+                  <p class="open-source-description">${escapeHtml(project.description)}</p>
+                  <div class="open-source-tags">
+                    ${project.tags.map((tag) => `<span class="tag-chip">${escapeHtml(tag)}</span>`).join("")}
+                  </div>
+                  ${sourcePath ? `
+                    <a href="https://github.com/${sourcePath}" class="btn-outline-sky open-source-link"
+                      target="_blank" rel="noopener noreferrer"
+                      aria-label="在 GitHub 查看${escapeHtml(project.name)}的源码">
+                      ${ICONS.github} 查看源码
+                    </a>
+                  ` : ""}
+                </article>
+              `;
+            }).join("")}
+          </section>
+          ${this.renderSidebarHtml()}
+        </div>
+      </div>
+    `;
+  }
+
   /* ------------------------------ 7. 关于站主视图 (About) ------------------------------ */
 
   renderAboutView() {
+    const { name, avatar, githubUrl, handle, bilibili } = SITE_CONFIG.author;
+    const animeStills = [
+      { label: "罗小黑战记", title: "罗小黑战记 · 林间的小黑", file: "legend-of-hei-hd.webp" },
+      { label: "狐妖小红娘", title: "狐妖小红娘 · 苦情树下", file: "fox-spirit-matchmaker-hd.webp" },
+      { label: "葬送的芙莉莲", title: "葬送的芙莉莲 · 旅途场景", file: "frieren-hd.webp" },
+      { label: "Fate", title: "Fate · 三人合照", file: "fate-user-image-hd.webp" }
+    ];
     this.appRoot.innerHTML = `
       ${this.renderSubpageBannerHtml({
         breadcrumb: "关于站主",
@@ -2709,17 +2924,24 @@ class QingkongBlogApp {
       })}
 
       <div class="page-container" style="max-width: 1060px;">
-        <!-- InternalBeyond 风格全景窗个人名片（左头像台 · 中自述 · 右三格交互手风琴画廊） -->
+        <!-- 全景窗个人名片（账号卡片、自述、交互画廊） -->
         <section class="ib-panoramic-profile reveal-item" aria-label="站主全景窗名片">
           <div class="ib-prof-avatar-col">
-            <img
-              src="${SITE_CONFIG.author.avatar}"
-              alt="${escapeHtml(SITE_CONFIG.author.name)}"
-              class="ib-prof-avatar-img"
-            />
-            <h2 class="ib-prof-name">${escapeHtml(SITE_CONFIG.author.name)}</h2>
-            <span class="ib-prof-handle">${escapeHtml(SITE_CONFIG.author.handle)}</span>
-            <span class="ib-prof-badge">📺 B站 UID · ${escapeHtml(SITE_CONFIG.author.bilibili?.uid || "29051294")}</span>
+            <h2 class="ib-prof-name">${escapeHtml(name)}</h2>
+            <div class="ib-prof-accounts" role="group" aria-label="站主账号">
+              <a class="ib-prof-account-link" href="${escapeHtml(githubUrl)}"
+                target="_blank" rel="noopener noreferrer">
+                <img class="ib-prof-avatar-img" src="${escapeHtml(avatar)}" alt="" width="62" height="62">
+                <span class="ib-prof-platform">${ICONS.github} GitHub</span>
+                <span class="ib-prof-account-id">${escapeHtml(handle)}</span>
+              </a>
+              <a class="ib-prof-account-link" href="${escapeHtml(bilibili.webUrl)}"
+                target="_blank" rel="noopener noreferrer">
+                <img class="ib-prof-avatar-img" src="${escapeHtml(bilibili.avatar)}" alt="" width="62" height="62">
+                <span class="ib-prof-platform">${ICONS.bilibili} B 站</span>
+                <span class="ib-prof-account-id">UID ${escapeHtml(bilibili.uid)}</span>
+              </a>
+            </div>
           </div>
 
           <div class="ib-prof-bio-col">
@@ -2733,19 +2955,18 @@ class QingkongBlogApp {
             </div>
           </div>
 
-          <div class="ib-prof-gallery-col" aria-label="站主偏爱的三幅晴空切片（点击放大或展开）">
-            <div class="ib-gallery-slot is-expanded" data-about-slot data-lightbox="./assets/images/hero-coastal-sky.jpg" data-caption="晴空海岸步道 · 最喜欢的开阔海风视角">
-              <img src="./assets/images/hero-coastal-sky.jpg" alt="晴空海岸" loading="lazy" />
-              <span class="ib-gallery-slot-caption">晴空海岸</span>
-            </div>
-            <div class="ib-gallery-slot" data-about-slot data-lightbox="./assets/images/cover-study-desk.jpg" data-caption="午后窗边书桌 · 日常写代码与做笔记的地方">
-              <img src="./assets/images/cover-study-desk.jpg" alt="窗边书桌" loading="lazy" />
-              <span class="ib-gallery-slot-caption">窗边书桌</span>
-            </div>
-            <div class="ib-gallery-slot" data-about-slot data-lightbox="./assets/images/cover-coastal-train.jpg" data-caption="海边单节慢车 · 周末放空散步的理想去处">
-              <img src="./assets/images/cover-coastal-train.jpg" alt="海边慢车" loading="lazy" />
-              <span class="ib-gallery-slot-caption">海边慢车</span>
-            </div>
+          <div class="ib-prof-gallery-col" role="group" aria-label="动画画廊">
+            ${animeStills.map(({ label, title, file }, index) => {
+              const src = `./assets/images/anime/${file}`;
+              return `
+                <button type="button" class="ib-gallery-slot${index === 0 ? " is-expanded" : ""}"
+                  data-about-slot data-lightbox="${src}" data-caption="${escapeHtml(title)}"
+                  aria-label="放大 ${escapeHtml(label)} 图片">
+                  <img src="${src}" alt="" loading="lazy" decoding="async">
+                  <span class="ib-gallery-slot-caption">${escapeHtml(label)}</span>
+                </button>
+              `;
+            }).join("")}
           </div>
         </section>
 
@@ -2814,6 +3035,9 @@ class QingkongBlogApp {
               )
               .join("")}
           </div>
+          <a href="#/projects" class="btn-outline-sky about-open-source-link">
+            ${ICONS.github} 查看开源实战项目
+          </a>
         </section>
 
         <!-- 联系方式与外部服务说明 -->
@@ -2842,10 +3066,11 @@ class QingkongBlogApp {
 
     const slots = this.appRoot.querySelectorAll("[data-about-slot]");
     slots.forEach((slot) => {
-      slot.addEventListener("mouseenter", () => {
-        slots.forEach((s) => s.classList.remove("is-expanded"));
-        slot.classList.add("is-expanded");
-      });
+      const expand = () => {
+        slots.forEach((item) => item.classList.toggle("is-expanded", item === slot));
+      };
+      slot.addEventListener("mouseenter", expand);
+      slot.addEventListener("focus", expand);
     });
 
     document.getElementById("about-copy-rss")?.addEventListener("click", () => {
@@ -3047,4 +3272,5 @@ class QingkongBlogApp {
 
 document.addEventListener("DOMContentLoaded", () => {
   new QingkongBlogApp();
+  window.dispatchEvent(new Event("yk:app-ready"));
 });

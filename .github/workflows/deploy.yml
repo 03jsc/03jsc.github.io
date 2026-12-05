@@ -4,6 +4,8 @@ on:
   push:
     branches: ["main", "master"]
   workflow_dispatch:
+  schedule:
+    - cron: "17 19 * * *"
 
 permissions:
   contents: read
@@ -31,6 +33,9 @@ jobs:
 
       - name: Compile Markdown posts, RSS feed.xml & sitemap.xml
         run: python scripts/build_blog.py
+
+      - name: Refresh Bilibili avatar
+        run: python scripts/sync_bilibili_avatar.py
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

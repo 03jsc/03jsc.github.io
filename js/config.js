@@ -41,7 +41,8 @@ export const SITE_CONFIG = {
     bilibili: {
       uid: "29051294",
       appUrl: "bilibili://space/29051294",
-      webUrl: "https://space.bilibili.com/29051294"
+      webUrl: "https://space.bilibili.com/29051294",
+      avatar: "./assets/images/bilibili-avatar.jpg"
     },
     bio: "你好，我是忆宸（03jsc）。在这里记录代码实践、课程与读书笔记，也留存二次元与生活里的温柔瞬间。",
     announcement: {
@@ -83,7 +84,15 @@ export const SITE_CONFIG = {
   navigation: [
     { key: "home", label: "首页", path: "#/" },
     { key: "posts", label: "文章", path: "#/posts" },
-    { key: "life", label: "生活", path: "#/life" },
+    { key: "projects", label: "实战项目", path: "#/projects" },
+    {
+      key: "life", label: "生活", path: "#/life",
+      children: [
+        { key: "life-log", label: "生活记录", path: "#/life", icon: "calendar" },
+        { key: "life-anime", label: "动漫", path: "#/life/anime", icon: "screen" },
+        { key: "life-music", label: "音乐", path: "#/life/music", icon: "music" }
+      ]
+    },
     { key: "archives", label: "归档", path: "#/archives" },
     { key: "friends", label: "友链", path: "#/friends" },
     { key: "about", label: "关于", path: "#/about" }
@@ -118,6 +127,12 @@ export const SITE_CONFIG = {
     enableParticlesByDefault: true,
     particleMaxCountDesktop: 18,
     particleMaxCountMobile: 8
+  },
+
+  homeStatus: {
+    defaultWeather: { label: "上海 · 默认城市", latitude: 31.23, longitude: 121.47 },
+    // 可公开的位置，格式为 { label, latitude, longitude }。
+    ownerLocation: { label: "南京市栖霞区", latitude: 32.0991, longitude: 118.90429 }
   },
 
   // 6. 可收起背景轻音乐配置（绝不自动播放，仅在访客主动点击时启用）

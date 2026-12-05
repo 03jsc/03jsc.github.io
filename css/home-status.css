@@ -1,0 +1,219 @@
+.home-reading-grid {
+  grid-template-areas:
+    "articles sidebar"
+    "status sidebar";
+}
+
+.home-reading-grid > .main-column {
+  grid-area: articles;
+}
+
+.home-reading-grid > .side-column {
+  grid-area: sidebar;
+}
+
+.home-bottom-panels {
+  grid-area: status;
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+
+.home-status-card,
+.home-map-card {
+  min-width: 0;
+  padding: clamp(17px, 3.2vw, 28px);
+}
+
+.home-status-card .section-title {
+  margin: 0;
+}
+
+.home-status-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.3fr);
+  gap: 14px;
+  margin: 16px 0 12px;
+}
+
+.home-status-metrics > div {
+  padding: 13px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--bg-card-subtle);
+  min-width: 0;
+}
+
+.home-status-metrics dt,
+.home-status-note {
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+}
+
+.home-status-metrics dd {
+  margin: 0;
+}
+
+.home-status-clock,
+.home-status-temperature,
+.home-status-runtime-value {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-heading);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.home-status-clock {
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+}
+
+.home-status-temperature {
+  font-size: clamp(1.2rem, 2.25vw, 1.65rem);
+}
+
+.home-status-weather {
+  display: flex;
+  align-items: baseline;
+  gap: 3px 8px;
+  flex-wrap: wrap;
+  font-size: 0.84rem;
+  color: var(--cat-tech-text);
+}
+
+.home-status-runtime-value {
+  font-size: clamp(1.08rem, 2.1vw, 1.45rem);
+}
+
+.home-status-credit {
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.home-status-map-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.home-status-map-header h2 {
+  margin: 0;
+}
+
+.home-status-map-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.home-map-reset,
+.home-map-locate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 4px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.home-map-reset {
+  color: var(--text-secondary);
+  background: var(--bg-card-subtle);
+  border-color: var(--border-subtle);
+}
+
+.home-map-locate {
+  color: var(--cat-tech-text);
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary-border);
+}
+
+.home-status-map-actions button:not(:disabled):hover,
+.home-map-locate:not(:disabled):hover {
+  border-color: var(--color-primary);
+}
+
+.home-status-map-actions button:disabled,
+.home-map-locate:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.home-map-view {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: #d8eaf0;
+  overflow: hidden;
+}
+
+.home-map-canvas,
+.home-map-canvas.leaflet-container {
+  height: clamp(222px, 28vw, 286px);
+  width: 100%;
+  background: #d8eaf0;
+}
+
+.home-map-canvas .leaflet-worldBase-pane svg {
+  max-width: none;
+  max-height: none;
+}
+
+.home-map-message {
+  position: absolute;
+  z-index: 1000;
+  right: 8px;
+  top: 8px;
+  margin: 0;
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: 0.77rem;
+  pointer-events: none;
+}
+
+.home-map-distance {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 9px;
+  margin-top: 9px;
+}
+
+.home-map-distance .home-map-locate {
+  flex: none;
+}
+
+.home-map-location {
+  flex: 1 1 140px;
+  margin: 0;
+}
+
+@media (max-width: 992px) {
+  .home-reading-grid {
+    grid-template-areas:
+      "articles"
+      "sidebar"
+      "status";
+  }
+}
+
+@media (max-width: 560px) {
+  .home-status-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-status-runtime {
+    grid-column: 1 / -1;
+  }
+}
