@@ -459,19 +459,21 @@ html.splash-active :is(.hero-entrance, .hero-entrance-delay-1, .hero-entrance-de
 }
 
 /* ==========================================================================
-   首页全屏晴空首屏（接近一屏，无强制等待动画）
+   首页全屏晴空首屏（PC 端与手机端统一 100% 占满全屏，点击箭头滑入博客正文）
    ========================================================================== */
 .hero-banner {
   position: relative;
-  min-height: 95vh;
-  max-height: 980px;
+  min-height: 100vh;
+  min-height: 100svh;
+  min-height: 100dvh;
+  max-height: none;
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
   overflow: hidden;
-  padding: 88px 20px 68px;
+  padding: 88px 20px 76px;
   color: #ffffff;
   background-color: #2b5d8c;
 }
@@ -543,16 +545,9 @@ html.splash-active :is(.hero-entrance, .hero-entrance-delay-1, .hero-entrance-de
   transition: background 1.2s ease;
 }
 
-/* Mibbp × InternalBeyond 三层轻柔海浪潮汐过渡边 */
+/* 全屏首屏不再在底边留白边，保证一进首页即 100% 占满全画面 */
 .hero-wave-edge {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 58px;
-  z-index: 2;
-  pointer-events: none;
-  overflow: hidden;
+  display: none;
 }
 
 .hero-wave-edge svg {
@@ -795,7 +790,7 @@ html.splash-active :is(.hero-entrance, .hero-entrance-delay-1, .hero-entrance-de
 /* 首屏底部下滑提示 */
 .hero-scroll-cue {
   position: absolute;
-  bottom: 48px;
+  bottom: 28px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 3;
@@ -803,12 +798,19 @@ html.splash-active :is(.hero-entrance, .hero-entrance-delay-1, .hero-entrance-de
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  color: rgba(255, 255, 255, 0.86);
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  color: rgba(255, 255, 255, 0.9);
   font-size: 0.78rem;
   letter-spacing: 0.08em;
-  padding: 6px 12px;
+  padding: 8px 14px;
   border-radius: var(--radius-md);
-  transition: opacity 200ms ease, color 200ms ease;
+  transition: opacity 200ms ease, color 200ms ease, transform 200ms ease;
+}
+
+#home-reading-start {
+  scroll-margin-top: calc(var(--header-height, 64px) + 16px);
 }
 
 .hero-scroll-cue:hover {
@@ -1085,15 +1087,17 @@ body.particles-disabled #sky-particles {
     display: inline-flex;
   }
 
-  /* 手机端首屏缩短，确保主要阅读入口清晰易见 */
+  /* 手机端首屏同样 100% 占满全画面，点击底部箭头进入博客 */
   .hero-banner {
-    min-height: 68vh;
-    max-height: 580px;
-    padding: 76px 18px 54px;
+    min-height: 100vh;
+    min-height: 100svh;
+    min-height: 100dvh;
+    max-height: none;
+    padding: 80px 18px 72px;
   }
 
   .hero-scroll-cue {
-    bottom: 32px;
+    bottom: 22px;
   }
 
   .page-container {
