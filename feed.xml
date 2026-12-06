@@ -5,7 +5,15 @@
     <link>https://03jsc.github.io/</link>
     <description>晴空之下，拾起代码、学习与生活里的微光与星辰。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 05 Dec 2026 05:34:13 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 17:19:35 GMT</lastBuildDate>
+    <item>
+      <title>面向形式概念分析的结构化数据准备：第 3—4 章学习笔记</title>
+      <link>https://03jsc.github.io/#/post/fca-structured-data-preparation</link>
+      <guid>https://03jsc.github.io/#/post/fca-structured-data-preparation</guid>
+      <category>学习笔记</category>
+      <pubDate>2026-12-06T08:00:00+08:00</pubDate>
+      <description><![CDATA[精读 Constantinos Orphanides（2022）博士论文第 3—4 章的选章学习记录：围绕“如何把原始结构化表格准备成有意义的形式背景”，梳理数据类型与缺失值语义、FCA 导出闭包与概念格、布尔化、数值离散化以及 8 人年龄性别概念标度化的完整案例。]]></description>
+    </item>
     <item>
       <title>写在「忆宸手记」开篇：把散落在语雀里的本科学习足迹重新拾起</title>
       <link>https://03jsc.github.io/#/post/hello-yichen-notes-and-study-journey</link>
