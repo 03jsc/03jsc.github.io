@@ -2891,12 +2891,25 @@ class QingkongBlogApp {
                   <div class="open-source-tags">
                     ${project.tags.map((tag) => `<span class="tag-chip">${escapeHtml(tag)}</span>`).join("")}
                   </div>
-                  ${sourcePath ? `
-                    <a href="https://github.com/${sourcePath}" class="btn-outline-sky open-source-link"
-                      target="_blank" rel="noopener noreferrer"
-                      aria-label="在 GitHub 查看${escapeHtml(project.name)}的源码">
-                      ${ICONS.github} 查看源码
-                    </a>
+                  ${sourcePath || project.homepage ? `
+                    <div class="project-action-links" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;">
+                      ${sourcePath ? `
+                        <a href="https://github.com/${sourcePath}" class="btn-outline-sky open-source-link"
+                          style="margin-top:0;"
+                          target="_blank" rel="noopener noreferrer"
+                          aria-label="在 GitHub 查看${escapeHtml(project.name)}的源码">
+                          ${ICONS.github} 查看源码
+                        </a>
+                      ` : ""}
+                      ${project.homepage ? `
+                        <a href="${escapeHtml(project.homepage)}" class="btn-outline-sky open-source-link"
+                          style="margin-top:0;"
+                          target="_blank" rel="noopener noreferrer"
+                          aria-label="在线访问${escapeHtml(project.name)}">
+                          在线访问 ↗
+                        </a>
+                      ` : ""}
+                    </div>
                   ` : ""}
                 </article>
               `;
