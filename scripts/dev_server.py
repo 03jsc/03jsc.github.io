@@ -28,6 +28,7 @@ from typing import Any
 
 from build_blog import POSTS_MD_DIR, ROOT_DIR, build_all, parse_frontmatter
 from sync_bilibili_avatar import sync_bilibili_avatar
+from sync_kazumi_history import sync_kazumi
 
 TRASH_DIR = ROOT_DIR / "content" / ".trash"
 UPLOAD_IMG_DIR = ROOT_DIR / "assets" / "images" / "uploads"
@@ -312,6 +313,16 @@ class QingkongDevHandler(http.server.SimpleHTTPRequestHandler):
     def do_POST(self) -> None:
         parsed = urllib.parse.urlparse(self.path)
         route = parsed.path
+
+        if route == "/api/sync-kazumi":
+            try:
+                result = sync_kazumi()
+                self.send_json({"ok": True, **result})
+            except FileNotFoundError as exc:
+                self.send_json({"ok": False, "error": str(exc)}, 404)
+            except Exception as exc:
+                self.send_json({"ok": False, "error": str(exc)}, 500)
+            return
 
         if route == "/api/save-post":
             try:

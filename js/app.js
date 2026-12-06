@@ -14,7 +14,8 @@ import { SearchModalController } from "./modules/search.js";
 import { mountStudioView } from "./modules/studio.js";
 import { mountBiliComments, getThreadMessageCount } from "./modules/comments.js";
 import { getSiteRuntime, mountHomeStatus, renderHomeStatus } from "./modules/home-status.js";
-import { mountAnimeShelf, mountMusicRoom, renderAnimeShelf, renderMusicRoom } from "./modules/life-media.js";
+import { mountMusicRoom, renderMusicRoom } from "./modules/life-media.js";
+import { mountAnimeTheater, renderAnimeTheater } from "./modules/anime-theater.js";
 import { LIFE_BANNER_WALLPAPERS, mountBannerCarousel, renderBannerControls, renderBannerImages } from "./modules/banner-carousel.js";
 
 /* ------------------------------ 工具函数与 SVG 图标库 ------------------------------ */
@@ -549,6 +550,8 @@ class QingkongBlogApp {
     this.disposeHomeStatus = null;
     this.disposeMusicRoom?.();
     this.disposeMusicRoom = null;
+    this.disposeAnimeTheater?.();
+    this.disposeAnimeTheater = null;
     this.disposeBannerCarousel?.();
     this.disposeBannerCarousel = null;
 
@@ -682,16 +685,16 @@ class QingkongBlogApp {
       ${this.renderSubpageBannerHtml({
         breadcrumb: "生活",
         title: isAnime ? "动漫" : "音乐",
-        desc: isAnime ? "哔哩哔哩追番、追剧与追漫收藏" : "歌词、歌单与播放台",
+        desc: isAnime ? "搜索番剧与影视 · 选集放映厅 · Kazumi 与 B 站追番" : "歌词、歌单与播放台",
         wallpapers: LIFE_BANNER_WALLPAPERS[section]
       })}
       <div class="page-container">
         ${this.renderLifeSections(`life-${section}`)}
-        ${isAnime ? renderAnimeShelf(SITE_CONFIG.author.bilibili.webUrl) : renderMusicRoom()}
+        ${isAnime ? renderAnimeTheater(SITE_CONFIG.author.bilibili.webUrl) : renderMusicRoom()}
       </div>`;
     this.disposeBannerCarousel = mountBannerCarousel(this.appRoot.querySelector(".banner-carousel"));
     if (isAnime) {
-      mountAnimeShelf(this.appRoot.querySelector("[data-anime-shelf]"));
+      this.disposeAnimeTheater = mountAnimeTheater(this.appRoot.querySelector("[data-anime-theater]"));
     } else {
       this.disposeMusicRoom = mountMusicRoom(this.appRoot.querySelector("[data-music-room]"));
     }

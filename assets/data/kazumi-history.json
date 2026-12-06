@@ -1,0 +1,103 @@
+{
+  "source": "kazumi",
+  "updatedAt": "2026-12-06T22:17:07+08:00",
+  "count": 6,
+  "items": [
+    {
+      "bangumiId": 513878,
+      "title": "赛博朋克：边缘行者 2",
+      "originalTitle": "Cyberpunk: Edgerunners 2",
+      "airDate": "2026-10-20",
+      "cover": "https://lain.bgm.tv/pic/cover/l/db/94/513878_5f77g.jpg",
+      "tags": [
+        "TRIGGER",
+        "原创",
+        "科幻",
+        "2026年10月",
+        "赛博朋克"
+      ],
+      "progress": "看到 第09集",
+      "bangumiUrl": "https://bgm.tv/subject/513878"
+    },
+    {
+      "bangumiId": 501963,
+      "title": "无职转生 第三季 ～到了异世界就拿出真本事～",
+      "originalTitle": "無職転生Ⅲ ～異世界行ったら本気だす～",
+      "airDate": "2026-07-04",
+      "cover": "https://lain.bgm.tv/pic/cover/l/1f/9e/501963_bXlEP.jpg",
+      "tags": [
+        "异世界",
+        "轻小说改",
+        "StudioBind",
+        "TV",
+        "无职转生"
+      ],
+      "progress": "看到 第02集",
+      "bangumiUrl": "https://bgm.tv/subject/501963"
+    },
+    {
+      "bangumiId": 547888,
+      "title": "Re：从零开始的异世界生活 第四季 丧失篇",
+      "originalTitle": "Re:ゼロから始める異世界生活 4th season 喪失編",
+      "airDate": "2026-04-08",
+      "cover": "https://lain.bgm.tv/pic/cover/l/8e/70/547888_46dnk.jpg",
+      "tags": [
+        "异世界",
+        "2026年4月",
+        "奇幻",
+        "WHITEFOX",
+        "战斗"
+      ],
+      "progress": "看到 第01集",
+      "bangumiUrl": "https://bgm.tv/subject/547888"
+    },
+    {
+      "bangumiId": 515759,
+      "title": "葬送的芙莉莲 第二季",
+      "originalTitle": "葬送のフリーレン 第2期",
+      "airDate": "2026-01-16",
+      "cover": "https://lain.bgm.tv/r/800/pic/cover/l/0b/24/515759_qA1Zc.jpg",
+      "tags": [
+        "奇幻",
+        "MADHouse",
+        "漫画改",
+        "2026年1月",
+        "公路片"
+      ],
+      "progress": "看到 第10集",
+      "bangumiUrl": "https://bgm.tv/subject/515759"
+    },
+    {
+      "bangumiId": 443831,
+      "title": "Fate/strange Fake",
+      "originalTitle": "",
+      "airDate": "2026-01-03",
+      "cover": "https://lain.bgm.tv/r/400/pic/cover/l/f0/51/443831_CNG0F.jpg",
+      "tags": [
+        "Fate",
+        "A-1Pictures",
+        "战斗",
+        "奇幻",
+        "TV"
+      ],
+      "progress": "看到 第01集",
+      "bangumiUrl": "https://bgm.tv/subject/443831"
+    },
+    {
+      "bangumiId": 472741,
+      "title": "咒术回战 死灭回游 前篇",
+      "originalTitle": "呪術廻戦 死滅回游 前編",
+      "airDate": "2026-01-08",
+      "cover": "https://lain.bgm.tv/r/400/pic/cover/l/ab/77/472741_MqsB8.jpg",
+      "tags": [
+        "MAPPA",
+        "战斗",
+        "2026年1月",
+        "漫画改",
+        "TV"
+      ],
+      "progress": "看到 第12话",
+      "bangumiUrl": "https://bgm.tv/subject/472741"
+    }
+  ]
+}
