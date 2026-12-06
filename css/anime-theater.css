@@ -861,6 +861,44 @@ body.theater-modal-open {
   gap: 8px;
 }
 
+/* Credits & References Card */
+.theater-credits-card {
+  margin-top: 20px;
+  display: grid;
+  gap: 12px;
+}
+
+.theater-credits-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.theater-credits-head h3 {
+  margin: 4px 0 0;
+  font-size: 1.05rem;
+}
+
+.theater-credits-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.theater-credits-note {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.75;
+  color: var(--text-secondary);
+}
+
+.theater-credits-note a {
+  color: var(--cat-tech-text, var(--color-primary));
+  font-weight: 600;
+}
+
 @media (max-width: 860px) {
   .theater-player-workspace {
     grid-template-columns: minmax(0, 1fr);

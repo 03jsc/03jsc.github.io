@@ -516,6 +516,28 @@ export function renderAnimeTheater(profileUrl) {
       </div>
     </header>
 
+    <!-- Credits & External References -->
+    <footer class="life-media-card theater-credits-card" aria-label="引用致谢与外部观影入口">
+      <div class="theater-credits-head">
+        <div>
+          <span class="theater-eyebrow">CREDITS &amp; REFERENCES · 引用声明与致谢</span>
+          <h3>灵感来源、开源项目与外部入口</h3>
+        </div>
+        <div class="theater-credits-links">
+          <a class="btn btn-secondary" href="https://github.com/Predidit/Kazumi" target="_blank" rel="noopener noreferrer">Kazumi 客户端 ↗</a>
+          <a class="btn btn-secondary" href="https://next.xifanacg.com/" target="_blank" rel="noopener noreferrer">稀饭动漫 (XifanACG) ↗</a>
+          <a class="btn btn-secondary" href="https://sanduanhuang.dpdns.org/share/anime" target="_blank" rel="noopener noreferrer">三段荒的窝 ↗</a>
+          <a class="btn btn-secondary" href="https://bgm.tv/" target="_blank" rel="noopener noreferrer">Bangumi 番组计划 ↗</a>
+        </div>
+      </div>
+      <p class="theater-credits-note">
+        本页番剧与影视资料检索由公开的 <a href="https://bgm.tv/" target="_blank" rel="noopener noreferrer">Bangumi API</a> 提供；交互设计与多源追番思路参考并致谢
+        <a href="https://sanduanhuang.dpdns.org/share/anime" target="_blank" rel="noopener noreferrer">三段荒的窝</a>、开源项目
+        <a href="https://github.com/Predidit/Kazumi" target="_blank" rel="noopener noreferrer">Predidit/Kazumi</a>
+        以及 <a href="https://next.xifanacg.com/" target="_blank" rel="noopener noreferrer">稀饭动漫 (next.xifanacg.com)</a>。本站仅提供静态资料检索与外部导航跳转，不存储或分发任何第三方视频资源，外部站点内容与版权归原站所有。
+      </p>
+    </footer>
+
     <!-- ANIME ARCHIVE Detail Modal -->
     <div class="theater-modal-backdrop" data-detail-modal hidden role="dialog" aria-modal="true" aria-labelledby="theater-detail-title">
       <div class="theater-modal-panel">
@@ -1075,6 +1097,8 @@ export function mountAnimeTheater(root) {
         }</p>
         <div class="theater-launchpad-actions">
           <a class="btn btn-primary" href="https://search.bilibili.com/all?keyword=${encoded}" target="_blank" rel="noopener noreferrer">去 B 站搜索正片 ↗</a>
+          <a class="btn btn-secondary" href="https://next.xifanacg.com/" target="_blank" rel="noopener noreferrer">稀饭动漫 ↗</a>
+          <a class="btn btn-secondary" href="https://github.com/Predidit/Kazumi" target="_blank" rel="noopener noreferrer">使用 Kazumi 客户端 ↗</a>
           <button type="button" class="btn btn-secondary" data-stage-open-sources>⚙ 配置自定义播放源</button>
         </div>
       </div>
@@ -1129,10 +1153,12 @@ export function mountAnimeTheater(root) {
 
     const encodedTitle = encodeURIComponent(detail.title);
     externalLinksEl.innerHTML = `
-      <span>正版与资料直达：</span>
+      <span>观影与资料直达：</span>
       <a href="https://search.bilibili.com/all?keyword=${encodedTitle}" target="_blank" rel="noopener noreferrer">哔哩哔哩 ↗</a>
       <a href="https://www.iqiyi.com/search/${encodedTitle}.html" target="_blank" rel="noopener noreferrer">爱奇艺 ↗</a>
       <a href="https://v.qq.com/x/search/?q=${encodedTitle}" target="_blank" rel="noopener noreferrer">腾讯视频 ↗</a>
+      <a href="https://next.xifanacg.com/" target="_blank" rel="noopener noreferrer">稀饭动漫 ↗</a>
+      <a href="https://github.com/Predidit/Kazumi" target="_blank" rel="noopener noreferrer">Kazumi ↗</a>
       ${detail.bangumiUrl ? `<a href="${escapeHtml(detail.bangumiUrl)}" target="_blank" rel="noopener noreferrer">Bangumi 讨论 ↗</a>` : ""}
     `;
 
