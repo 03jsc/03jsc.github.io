@@ -192,34 +192,83 @@ export function mountHomeStatus(section, { sinceYear, defaultWeather, ownerLocat
       }
       const basePane = map.createPane("worldBase");
       basePane.style.zIndex = "190";
-      const tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 19,
-        bounds: TILE_BOUNDS,
-        noWrap: true,
-        referrerPolicy: "strict-origin",
-        keepBuffer: 1,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-      });
+      const TILE_PROVIDERS = [
+        {
+          url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+          options: {
+            maxZoom: 19,
+            bounds: TILE_BOUNDS,
+            noWrap: true,
+            referrerPolicy: "strict-origin",
+            keepBuffer: 1,
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+          }
+        },
+        {
+          url: "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
+          options: {
+            maxZoom: 19,
+            subdomains: "abcd",
+            bounds: TILE_BOUNDS,
+            noWrap: true,
+            keepBuffer: 1,
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>'
+          }
+        }
+      ];
+
       let landReady = false;
       let landFailed = false;
-      let tilesFailed = false;
+      let allTilesFailed = false;
+      let providerIndex = 0;
+      let activeTiles = null;
 
       function useLocalMap() {
-        tiles.remove();
+        activeTiles?.remove();
+        activeTiles = null;
         map.setMaxZoom(6);
       }
 
-      tiles.once("tileload", () => { mapMessage.hidden = true; });
-      tiles.once("tileerror", () => {
-        tilesFailed = true;
-        if (landReady) {
-          // Let Leaflet finish handling the failed tile before removing its layer.
-          queueMicrotask(() => { if (!lifetime.signal.aborted) useLocalMap(); });
-        } else if (landFailed) {
-          mapMessage.textContent = "地图暂不可用";
+      function mountTileProvider(index) {
+        if (lifetime.signal.aborted) return;
+        activeTiles?.remove();
+        const spec = TILE_PROVIDERS[index];
+        if (!spec) {
+          allTilesFailed = true;
+          if (landReady) useLocalMap();
+          else if (landFailed) mapMessage.textContent = "地图暂不可用";
+          return;
         }
-      });
-      tiles.addTo(map);
+
+        let loadedCount = 0;
+        let errorCount = 0;
+        const layer = L.tileLayer(spec.url, spec.options);
+        activeTiles = layer;
+
+        layer.on("tileload", () => {
+          loadedCount += 1;
+          mapMessage.hidden = true;
+        });
+
+        // Only switch provider / fall back when zero tiles have ever loaded and multiple consecutive errors occur.
+        // Transient tile cancellations during zoom/pan will never remove the detailed street/address layer.
+        layer.on("tileerror", () => {
+          if (loadedCount > 0 || activeTiles !== layer) return;
+          errorCount += 1;
+          if (errorCount >= 4) {
+            providerIndex += 1;
+            queueMicrotask(() => {
+              if (!lifetime.signal.aborted && activeTiles === layer) {
+                mountTileProvider(providerIndex);
+              }
+            });
+          }
+        });
+
+        layer.addTo(map);
+      }
+
+      mountTileProvider(0);
 
       fetch(new URL("../../assets/maps/world-land.geojson", import.meta.url), { signal: lifetime.signal })
         .then((response) => {
@@ -236,12 +285,12 @@ export function mountHomeStatus(section, { sinceYear, defaultWeather, ownerLocat
           }).addTo(map);
           landReady = true;
           mapMessage.hidden = true;
-          if (tilesFailed) useLocalMap();
+          if (allTilesFailed) useLocalMap();
         })
         .catch(() => {
           if (lifetime.signal.aborted) return;
           landFailed = true;
-          if (tilesFailed) mapMessage.textContent = "地图暂不可用";
+          if (allTilesFailed) mapMessage.textContent = "地图暂不可用";
         });
       return map;
     }).catch(() => {
@@ -318,7 +367,7 @@ export function mountHomeStatus(section, { sinceYear, defaultWeather, ownerLocat
       activeMap.fitBounds(bounds, {
         padding: [52, 52],
         maxZoom: Math.min(15, activeMap.getMaxZoom()),
-        animate: true
+        animate: false
       });
 
       locationMessage.textContent = `你与站主的直线距离约 ${formattedDistance}，已在地图上连线标出！`;
