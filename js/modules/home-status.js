@@ -109,6 +109,7 @@ export function mountHomeStatus(section, { sinceYear, defaultWeather, ownerLocat
   let map;
   let ownerMarker;
   let visitorMarker;
+  let distanceGlow;
   let distanceLine;
   let distanceLabel;
   let observer;
@@ -178,11 +179,11 @@ export function mountHomeStatus(section, { sinceYear, defaultWeather, ownerLocat
   }
 
   function showWorld() {
-    map?.fitBounds(WORLD_BOUNDS, { padding: [8, 8], animate: false });
+    map?.setView([32, 106], 3, { animate: false });
   }
 
   function showOwner() {
-    map.setView(ownerCoordinates, Math.min(8, map.getMaxZoom()), { animate: false });
+    map.setView(ownerCoordinates, Math.min(11, map.getMaxZoom()), { animate: false });
     ownerMarker.openTooltip();
   }
 
@@ -192,11 +193,14 @@ export function mountHomeStatus(section, { sinceYear, defaultWeather, ownerLocat
       const L = window.L;
       map = L.map(mapHost, {
         zoomControl: false,
-        minZoom: 0,
-        maxZoom: 19,
+        minZoom: 3,
+        maxZoom: 18,
+        maxBounds: [[-82, -210], [82, 210]],
+        maxBoundsViscosity: 0.7,
         scrollWheelZoom: true,
         worldCopyJump: true,
-        zoomSnap: 0.25
+        zoomSnap: 1,
+        zoomDelta: 1
       });
       L.control.zoom({ zoomInTitle: "放大地图", zoomOutTitle: "缩小地图" }).addTo(map);
       showWorld();
@@ -213,35 +217,39 @@ export function mountHomeStatus(section, { sinceYear, defaultWeather, ownerLocat
       basePane.style.zIndex = "190";
       const TILE_PROVIDERS = [
         {
-          url: "https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}",
+          url: "https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=2&style=8&x={x}&y={y}&z={z}",
           options: {
+            minZoom: 3,
+            maxNativeZoom: 18,
             maxZoom: 18,
             subdomains: "1234",
-            bounds: TILE_BOUNDS,
-            noWrap: true,
+            tileSize: 256,
+            noWrap: false,
             referrerPolicy: "no-referrer",
             keepBuffer: 2,
             attribution: '&copy; <a href="https://ditu.amap.com/">高德地图</a>'
           }
         },
         {
-          url: "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
+          url: "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png",
           options: {
-            maxZoom: 19,
+            minZoom: 2,
+            maxNativeZoom: 19,
+            maxZoom: 18,
             subdomains: "abcd",
-            bounds: TILE_BOUNDS,
-            noWrap: true,
+            noWrap: false,
             referrerPolicy: "strict-origin",
-            keepBuffer: 1,
+            keepBuffer: 2,
             attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>'
           }
         },
         {
           url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
           options: {
-            maxZoom: 19,
-            bounds: TILE_BOUNDS,
-            noWrap: true,
+            minZoom: 2,
+            maxNativeZoom: 19,
+            maxZoom: 18,
+            noWrap: false,
             referrerPolicy: "strict-origin",
             keepBuffer: 1,
             attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
@@ -361,14 +369,24 @@ export function mountHomeStatus(section, { sinceYear, defaultWeather, ownerLocat
         icon: create3DPinIcon(L, "visitor")
       }).bindTooltip(visitorTip, { direction: "top" }).addTo(activeMap);
 
-      // Draw animated dashed connecting line between owner and visitor
+      // Draw luminous halo + animated dashed connecting line between owner and visitor
+      distanceGlow?.remove();
+      distanceGlow = L.polyline([ownerCoordinates, visitorCoordinates], {
+        interactive: false,
+        color: "#38bdf8",
+        weight: 8,
+        opacity: 0.24,
+        lineCap: "round"
+      }).addTo(activeMap);
+
       distanceLine?.remove();
       distanceLine = L.polyline([ownerCoordinates, visitorCoordinates], {
         className: "home-map-route-line",
-        color: "#49b1f5",
+        color: "#0284c7",
         weight: 2.8,
-        opacity: 0.94,
-        dashArray: "7 7"
+        opacity: 0.95,
+        dashArray: "7 7",
+        lineCap: "round"
       }).addTo(activeMap);
 
       // Place distance label at midpoint of the connecting line
