@@ -194,14 +194,15 @@ export function mountHomeStatus(section, { sinceYear, defaultWeather, ownerLocat
       basePane.style.zIndex = "190";
       const TILE_PROVIDERS = [
         {
-          url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+          url: "https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}",
           options: {
-            maxZoom: 19,
+            maxZoom: 18,
+            subdomains: "1234",
             bounds: TILE_BOUNDS,
             noWrap: true,
-            referrerPolicy: "strict-origin",
-            keepBuffer: 1,
-            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            referrerPolicy: "no-referrer",
+            keepBuffer: 2,
+            attribution: '&copy; <a href="https://ditu.amap.com/">高德地图</a>'
           }
         },
         {
@@ -211,8 +212,20 @@ export function mountHomeStatus(section, { sinceYear, defaultWeather, ownerLocat
             subdomains: "abcd",
             bounds: TILE_BOUNDS,
             noWrap: true,
+            referrerPolicy: "strict-origin",
             keepBuffer: 1,
             attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>'
+          }
+        },
+        {
+          url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+          options: {
+            maxZoom: 19,
+            bounds: TILE_BOUNDS,
+            noWrap: true,
+            referrerPolicy: "strict-origin",
+            keepBuffer: 1,
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           }
         }
       ];
@@ -240,22 +253,19 @@ export function mountHomeStatus(section, { sinceYear, defaultWeather, ownerLocat
           return;
         }
 
-        let loadedCount = 0;
-        let errorCount = 0;
+        let consecutiveErrors = 0;
         const layer = L.tileLayer(spec.url, spec.options);
         activeTiles = layer;
 
         layer.on("tileload", () => {
-          loadedCount += 1;
+          consecutiveErrors = 0;
           mapMessage.hidden = true;
         });
 
-        // Only switch provider / fall back when zero tiles have ever loaded and multiple consecutive errors occur.
-        // Transient tile cancellations during zoom/pan will never remove the detailed street/address layer.
         layer.on("tileerror", () => {
-          if (loadedCount > 0 || activeTiles !== layer) return;
-          errorCount += 1;
-          if (errorCount >= 4) {
+          if (activeTiles !== layer) return;
+          consecutiveErrors += 1;
+          if (consecutiveErrors >= 6) {
             providerIndex += 1;
             queueMicrotask(() => {
               if (!lifetime.signal.aborted && activeTiles === layer) {
