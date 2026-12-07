@@ -154,13 +154,33 @@
   border-radius: var(--radius-md);
   background: #d8eaf0;
   overflow: hidden;
+  perspective: 920px;
+  box-shadow: inset 0 10px 22px rgba(15, 23, 42, 0.08);
+}
+
+.home-map-view::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 450;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 23, 42, 0.09) 0%,
+    transparent 16%,
+    transparent 88%,
+    rgba(15, 23, 42, 0.07) 100%
+  );
 }
 
 .home-map-canvas,
 .home-map-canvas.leaflet-container {
-  height: clamp(222px, 28vw, 286px);
+  height: clamp(232px, 29vw, 296px);
   width: 100%;
   background: #d8eaf0;
+  transform: rotateX(13deg) scale(1.06);
+  transform-origin: center 62%;
+  transition: transform 320ms ease;
 }
 
 .home-map-canvas .leaflet-worldBase-pane svg {
@@ -224,6 +244,161 @@ html[data-theme="dark"] .home-map-distance-pill {
   background: rgba(17, 24, 39, 0.9);
   border-color: rgba(96, 165, 250, 0.5);
   color: #e0f2fe;
+}
+
+/* 3D Animated Owner & Visitor Pins */
+.home-map-3d-pin {
+  background: transparent;
+  border: 0;
+  overflow: visible;
+}
+
+.home-map-3d-pin .pin-pulse {
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  width: 16px;
+  height: 10px;
+  border-radius: 50%;
+  transform: translate(-50%, 50%) scale(0.6);
+  opacity: 0;
+  pointer-events: none;
+  animation: mapPinRadar 2.4s cubic-bezier(0.2, 0.65, 0.35, 1) infinite;
+}
+
+.home-map-3d-pin .pin-pulse-delay {
+  animation-delay: 1.2s;
+}
+
+.home-map-3d-pin.is-owner .pin-pulse {
+  border: 2px solid rgba(217, 70, 143, 0.78);
+  background: rgba(217, 70, 143, 0.22);
+}
+
+.home-map-3d-pin.is-visitor .pin-pulse {
+  border: 2px solid rgba(56, 189, 248, 0.85);
+  background: rgba(56, 189, 248, 0.22);
+}
+
+.home-map-3d-pin .pin-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 14px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.42), transparent 72%);
+  transform: translate(-50%, 40%);
+  animation: mapPinShadow 2.4s ease-in-out infinite;
+}
+
+.home-map-3d-pin .pin-body {
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateX(-50%);
+  transform-origin: bottom center;
+  animation: mapPinFloat 2.4s ease-in-out infinite;
+}
+
+.home-map-3d-pin.is-visitor .pin-body,
+.home-map-3d-pin.is-visitor .pin-shadow {
+  animation-delay: 0.45s;
+}
+
+.home-map-3d-pin .pin-head {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  border: 2px solid #ffffff;
+  box-shadow:
+    inset -3px -3px 6px rgba(0, 0, 0, 0.22),
+    inset 2px 2px 5px rgba(255, 255, 255, 0.45),
+    0 5px 10px rgba(15, 23, 42, 0.34);
+}
+
+.home-map-3d-pin.is-owner .pin-head {
+  background: radial-gradient(circle at 32% 28%, #f472b6, #be185d 68%, #831843);
+}
+
+.home-map-3d-pin.is-visitor .pin-head {
+  background: radial-gradient(circle at 32% 28%, #7dd3fc, #2563eb 68%, #1e3a8a);
+}
+
+.home-map-3d-pin .pin-core {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.home-map-3d-pin .pin-stem {
+  width: 2px;
+  height: 6px;
+  margin-top: 2px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(15, 23, 42, 0.45));
+}
+
+.home-map-route-line {
+  animation: mapRouteFlow 1.4s linear infinite;
+}
+
+@keyframes mapPinFloat {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-5px);
+  }
+}
+
+@keyframes mapPinShadow {
+  0%, 100% {
+    transform: translate(-50%, 40%) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate(-50%, 40%) scale(0.74);
+    opacity: 0.42;
+  }
+}
+
+@keyframes mapPinRadar {
+  0% {
+    transform: translate(-50%, 50%) scale(0.55);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(-50%, 50%) scale(2.8);
+    opacity: 0;
+  }
+}
+
+@keyframes mapRouteFlow {
+  from {
+    stroke-dashoffset: 28;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-map-3d-pin .pin-pulse,
+  .home-map-3d-pin .pin-shadow,
+  .home-map-3d-pin .pin-body,
+  .home-map-route-line {
+    animation: none;
+  }
 }
 
 @media (max-width: 992px) {

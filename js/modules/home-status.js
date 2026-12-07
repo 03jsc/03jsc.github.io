@@ -158,6 +158,25 @@ export function mountHomeStatus(section, { sinceYear, defaultWeather, ownerLocat
     }
   }
 
+  function create3DPinIcon(L, role) {
+    const isOwner = role === "owner";
+    return L.divIcon({
+      className: `home-map-3d-pin ${isOwner ? "is-owner" : "is-visitor"}`,
+      html: `
+        <span class="pin-pulse" aria-hidden="true"></span>
+        <span class="pin-pulse pin-pulse-delay" aria-hidden="true"></span>
+        <span class="pin-shadow" aria-hidden="true"></span>
+        <span class="pin-body" aria-hidden="true">
+          <span class="pin-head"><span class="pin-core"></span></span>
+          <span class="pin-stem"></span>
+        </span>
+      `,
+      iconSize: [34, 42],
+      iconAnchor: [17, 38],
+      tooltipAnchor: [0, -34]
+    });
+  }
+
   function showWorld() {
     map?.fitBounds(WORLD_BOUNDS, { padding: [8, 8], animate: false });
   }
@@ -185,8 +204,8 @@ export function mountHomeStatus(section, { sinceYear, defaultWeather, ownerLocat
       if (ownerCoordinates) {
         const label = document.createElement("span");
         label.textContent = ownerLocation.label ? `站主 · ${ownerLocation.label}` : "站主位置";
-        ownerMarker = L.circleMarker(ownerCoordinates, {
-          radius: 7, color: "#ffffff", weight: 2, fillColor: "#a33670", fillOpacity: 1
+        ownerMarker = L.marker(ownerCoordinates, {
+          icon: create3DPinIcon(L, "owner")
         }).bindTooltip(label, { direction: "top" }).addTo(map);
         findOwner.disabled = false;
       }
@@ -334,25 +353,22 @@ export function mountHomeStatus(section, { sinceYear, defaultWeather, ownerLocat
         ? `${Math.round(distance)} 米`
         : `${(distance / 1000).toLocaleString("zh-CN", { maximumFractionDigits: 1 })} 公里`;
 
-      // Mark visitor position
+      // Mark visitor position with 3D animated pin
       visitorMarker?.remove();
       const visitorTip = document.createElement("span");
       visitorTip.textContent = "访客 · 你的位置";
-      visitorMarker = L.circleMarker(visitorCoordinates, {
-        radius: 7,
-        color: "#ffffff",
-        weight: 2,
-        fillColor: "#2563eb",
-        fillOpacity: 1
+      visitorMarker = L.marker(visitorCoordinates, {
+        icon: create3DPinIcon(L, "visitor")
       }).bindTooltip(visitorTip, { direction: "top" }).addTo(activeMap);
 
-      // Draw dashed connecting line between owner and visitor
+      // Draw animated dashed connecting line between owner and visitor
       distanceLine?.remove();
       distanceLine = L.polyline([ownerCoordinates, visitorCoordinates], {
+        className: "home-map-route-line",
         color: "#49b1f5",
-        weight: 2.5,
-        opacity: 0.92,
-        dashArray: "6 6"
+        weight: 2.8,
+        opacity: 0.94,
+        dashArray: "7 7"
       }).addTo(activeMap);
 
       // Place distance label at midpoint of the connecting line
