@@ -108,6 +108,9 @@ export function mountHomeStatus(section, { sinceYear, defaultWeather, ownerLocat
   let mapPromise;
   let map;
   let ownerMarker;
+  let visitorMarker;
+  let distanceLine;
+  let distanceLabel;
   let observer;
 
   function tick() {
@@ -265,11 +268,60 @@ export function mountHomeStatus(section, { sinceYear, defaultWeather, ownerLocat
     navigator.geolocation.getCurrentPosition(({ coords }) => {
       if (lifetime.signal.aborted) return;
       measure.disabled = false;
-      const distance = activeMap.distance(ownerCoordinates, [coords.latitude, coords.longitude]);
+      const L = window.L;
+      const visitorCoordinates = [coords.latitude, coords.longitude];
+      const distance = activeMap.distance(ownerCoordinates, visitorCoordinates);
       const formattedDistance = distance < 1000
         ? `${Math.round(distance)} 米`
         : `${(distance / 1000).toLocaleString("zh-CN", { maximumFractionDigits: 1 })} 公里`;
-      locationMessage.textContent = `你与站主的直线距离约 ${formattedDistance}。`;
+
+      // Mark visitor position
+      visitorMarker?.remove();
+      const visitorTip = document.createElement("span");
+      visitorTip.textContent = "访客 · 你的位置";
+      visitorMarker = L.circleMarker(visitorCoordinates, {
+        radius: 7,
+        color: "#ffffff",
+        weight: 2,
+        fillColor: "#2563eb",
+        fillOpacity: 1
+      }).bindTooltip(visitorTip, { direction: "top" }).addTo(activeMap);
+
+      // Draw dashed connecting line between owner and visitor
+      distanceLine?.remove();
+      distanceLine = L.polyline([ownerCoordinates, visitorCoordinates], {
+        color: "#49b1f5",
+        weight: 2.5,
+        opacity: 0.92,
+        dashArray: "6 6"
+      }).addTo(activeMap);
+
+      // Place distance label at midpoint of the connecting line
+      distanceLabel?.remove();
+      const midLat = (ownerCoordinates[0] + visitorCoordinates[0]) / 2;
+      const midLng = (ownerCoordinates[1] + visitorCoordinates[1]) / 2;
+      const badgeEl = document.createElement("span");
+      badgeEl.className = "home-map-distance-pill";
+      badgeEl.textContent = `约 ${formattedDistance}`;
+      distanceLabel = L.marker([midLat, midLng], {
+        interactive: false,
+        keyboard: false,
+        icon: L.divIcon({
+          className: "home-map-distance-badge",
+          html: badgeEl.outerHTML,
+          iconSize: null
+        })
+      }).addTo(activeMap);
+
+      // Fit both markers and connecting line cleanly into view
+      const bounds = L.latLngBounds([ownerCoordinates, visitorCoordinates]);
+      activeMap.fitBounds(bounds, {
+        padding: [52, 52],
+        maxZoom: Math.min(15, activeMap.getMaxZoom()),
+        animate: true
+      });
+
+      locationMessage.textContent = `你与站主的直线距离约 ${formattedDistance}，已在地图上连线标出！`;
       weatherLocation = { label: "你的位置", latitude: coords.latitude, longitude: coords.longitude };
       void refreshWeather();
     }, (error) => {
@@ -291,7 +343,7 @@ export function mountHomeStatus(section, { sinceYear, defaultWeather, ownerLocat
   measure.addEventListener("click", measureDistance, { signal: lifetime.signal });
   measure.disabled = !ownerCoordinates;
   locationMessage.textContent = ownerCoordinates
-    ? "允许定位后测距，并更新你的当地天气。"
+    ? "来看看你离站主有多远吧！"
     : "站主位置待设置，将用于显示访客与站主的距离。";
   find("site-start").textContent = `自 ${sinceYear}-01-01 起累计`;
   tick();
